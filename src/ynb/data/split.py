@@ -157,6 +157,24 @@ def history_before_target(
     return h[["user_id", "order_id", "order_number", "product_id", "add_to_cart_order"]].reset_index(drop=True)
 
 
+def history_orders(
+    tables: Tables,
+    users: pd.DataFrame,
+    groups: Iterable[str] = SPLIT_GROUPS,
+    include_kaggle_test: bool = False,
+) -> pd.DataFrame:
+    """Order-level metadata (dow, hour, days_since_prior_order) of past orders only.
+
+    Same temporal guard as history_before_target: the target order (and its
+    dow/hour/interval) is never returned (D-016).
+    """
+    allowed = set(groups) | ({KAGGLE_TEST} if include_kaggle_test else set())
+    u = users.loc[users["group"].isin(allowed), ["user_id", "target_order_number"]]
+    cols = ["order_id", "user_id", "order_number", "order_dow", "order_hour_of_day", "days_since_prior_order"]
+    o = tables.orders.loc[tables.orders["eval_set"] == "prior", cols].merge(u, on="user_id", how="inner")
+    return o[o["order_number"] < o["target_order_number"]][cols].reset_index(drop=True)
+
+
 # ---------------------------------------------------------------- targets (labels)
 
 

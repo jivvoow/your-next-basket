@@ -17,7 +17,10 @@ ROOT = Path(__file__).resolve().parents[3]
 
 def load_tables() -> Tables:
     return Tables(
-        load_interim("orders", columns=["order_id", "user_id", "eval_set", "order_number"]),
+        load_interim(
+            "orders",
+            columns=["order_id", "user_id", "eval_set", "order_number", "order_dow", "order_hour_of_day", "days_since_prior_order"],
+        ),
         load_interim("order_products__prior", columns=["order_id", "product_id", "add_to_cart_order"]),
         load_interim("order_products__train", columns=["order_id", "product_id", "add_to_cart_order"]),
     )

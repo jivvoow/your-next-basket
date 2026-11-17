@@ -73,6 +73,31 @@ def check_invariant_to_targets(
     return {"output_rows": int(len(base)), "identical_after_perturbing_targets": same, "ok": same}
 
 
+def perturb_target_order_context(orders: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
+    """Randomise dow / hour / days_since_prior_order of every target order (eval_set != prior)."""
+    rng = np.random.default_rng(seed)
+    o = orders.copy()
+    m = (o["eval_set"] != "prior").to_numpy()
+    n = int(m.sum())
+    for col, hi in (("order_dow", 7), ("order_hour_of_day", 24), ("days_since_prior_order", 31)):
+        if col in o.columns:
+            o.loc[m, col] = rng.integers(0, hi, size=n).astype(o[col].dtype)
+    return o
+
+
+def check_invariant_to_target_context(build_fn, tables: Tables, users: pd.DataFrame, seed: int = 0) -> dict:
+    """Catches: features that read the FUTURE order's weekday, hour or days-since-prior
+    (forbidden by D-016) — output must not change when only those values change."""
+    base = build_fn(tables, users)
+    other = build_fn(Tables(perturb_target_order_context(tables.orders, seed), tables.prior, tables.train), users)
+    try:
+        pd.testing.assert_frame_equal(base, other)
+        same = True
+    except AssertionError:
+        same = False
+    return {"identical_after_perturbing_target_order_context": same, "ok": same}
+
+
 # 3 ---------------------------------------------------------------- split independence
 
 

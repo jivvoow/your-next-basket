@@ -1,0 +1,18 @@
+{
+  "name": "m3_lgbm_v1",
+  "decisions": ["D-016", "D-015", "D-014", "D-013", "D-006"],
+  "fit_pct": 20,
+  "inner_split": {"salt": "ynb-inner-v1", "train_pct": 80, "population": "train 20% sample"},
+  "candidates": "history all + conditional M2-new top 100 (D-015)",
+  "objective": "lambdarank, eval_at 10",
+  "grid": {"learning_rate": [0.05, 0.1], "num_leaves": [31, 63], "min_data_in_leaf": [50, 200]},
+  "num_boost_round": 1000,
+  "early_stopping_rounds": 50,
+  "selection": {"population": "inner validation (20% of train 20% sample)", "metric": "harness ndcg@10 mean", "rule": "argmax per context version"},
+  "context_versions": {"A": "no context group", "B": "history-derived context group (no target-order dow/hour/days)"},
+  "evaluation_split": "val",
+  "k": 10,
+  "n_boot": 1000,
+  "n_boot_selection": 200,
+  "seed": 0
+}
