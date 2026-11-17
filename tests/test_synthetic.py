@@ -104,3 +104,22 @@ def test_generator_code_never_reads_real_data():
         code = re.sub(r'""".*?"""', "", code, flags=re.S)
         for pat in forbidden:
             assert not re.search(pat, code, flags=re.I), f"{f.name} references {pat}"
+
+
+# ---------------------------------------------------------------- synthetic-v1 is frozen (D-021 final)
+V1_RULES_SHA = "03cf1e910090f18e1ca7dac47b29a3cb590f3a1b6fe1b52ef1e03943da708e7b"
+V1_CATALOG_SHA = "b2f3c548ca3382f92aa3adf5d99219082c1972f38d9a7a6ffaf22df53fa3f770"
+
+
+def test_v1_rules_and_catalog_are_frozen():
+    """Fails if any v1 generation rule, seed or catalog entry changes. Changes need a new version (v2)."""
+    import hashlib
+    import json
+
+    cfg = load_config()
+    assert cfg["version"] == "synthetic-v1"
+    rules = {k: v for k, v in cfg.items() if not k.startswith("_")}
+    assert hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest() == V1_RULES_SHA
+    cat = build_catalog(400)
+    payload = json.dumps(cat.products[["product_id", "product_name", "aisle_id", "department_id"]].values.tolist(), ensure_ascii=False) + json.dumps(BUNDLES, ensure_ascii=False)
+    assert hashlib.sha256(payload.encode()).hexdigest() == V1_CATALOG_SHA

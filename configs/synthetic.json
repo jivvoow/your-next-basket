@@ -3,19 +3,52 @@
   "version": "synthetic-v1",
   "seed": 20261117,
   "n_users": 2000,
-  "orders_per_user": {"min": 4, "max": 30, "geometric_p": 0.09},
-  "catalog": {"n_products": 400, "n_categories": 14, "popularity_zipf_exponent": 1.0},
+  "orders_per_user": {
+    "min": 4,
+    "max": 30,
+    "geometric_p": 0.09
+  },
+  "catalog": {
+    "n_products": 400,
+    "n_categories": 14,
+    "popularity_zipf_exponent": 1.0
+  },
   "customer": {
     "category_pref_dirichlet_alpha": 0.6,
     "category_pref_uniform_mix": 0.1,
-    "repeat_propensity_beta": [4.0, 3.0],
-    "bundle_affinity_beta": [2.0, 3.0],
+    "repeat_propensity_beta": [
+      4.0,
+      3.0
+    ],
+    "bundle_affinity_beta": [
+      2.0,
+      3.0
+    ],
     "staples_base": 3,
     "staples_poisson_mean": 5,
-    "basket_mean_lognormal": {"median": 9.0, "sigma": 0.5, "min": 2, "max": 35},
+    "basket_mean_lognormal": {
+      "median": 9.0,
+      "sigma": 0.5,
+      "min": 2,
+      "max": 35
+    },
     "basket_size_max": 60,
-    "cycle_days_choices": [5, 7, 10, 14, 21, 30],
-    "cycle_days_weights": [0.10, 0.25, 0.20, 0.25, 0.12, 0.08],
+    "cycle_days_choices": [
+      5,
+      7,
+      10,
+      14,
+      21,
+      30
+    ],
+    "cycle_days_weights": [
+      0.1,
+      0.25,
+      0.2,
+      0.25,
+      0.12,
+      0.08
+    ],
     "cycle_noise_ratio": 0.35,
     "long_gap_probability": 0.08,
     "habit_dow_probability": 0.6,
@@ -29,5 +62,6 @@
     "max_pick_attempts": 20
   },
   "days_cap": 30,
-  "label_last_order_as": "train"
+  "label_last_order_as": "train",
+  "_frozen": "synthetic-v1 rules and seed FROZEN on 2026-11-17 (D-021 final). Any change requires a new version (v2) with pre-registered rules and purpose."
 }

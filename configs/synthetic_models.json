@@ -1,0 +1,13 @@
+{
+  "_comment": "Model settings for the synthetic-v1 demo (Phase 4-0 selection, re-selected on synthetic data with the same procedures). Architecture: D-018/D-019.",
+  "dataset_version": "synthetic-v1",
+  "m1": {"lambda": 0.9, "selected_on": "synthetic train targets, grid of D-013"},
+  "discovery": {"similarity": "cosine", "weighting": "recency", "decision": "D-019"},
+  "m3_candidates": {"similarity": "conditional", "weighting": "recency", "top_n": 100, "decision": "D-015"},
+  "m3_b": {"learning_rate": 0.1, "num_leaves": 31, "min_data_in_leaf": 50, "num_boost_round": 1000, "early_stopping": 50,
+           "inner_split_salt": "ynb-inner-v1", "inner_train_pct": 80, "selected_on": "synthetic inner validation, grid of D-016"},
+  "item_cf": {"min_support": 30, "n_neighbors": 100},
+  "playground": {"similarity": "cosine", "neighbors_per_product": 20, "decision": "D-018/D-019 (browser)"},
+  "demo_customers": {"per_segment": 6, "population": "synthetic validation users (never used for fitting)"},
+  "k": 10
+}
