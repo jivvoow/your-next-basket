@@ -1,0 +1,42 @@
+{
+  "label": "vercel-cold-3-idle77m",
+  "url": "https://ynb-hosting-spike.vercel.app",
+  "measured_at": "2026-11-17T05:16:44+00:00",
+  "first_request": {
+    "total_ms": 1393.6,
+    "hit_fresh_instance": true,
+    "instance_uptime_s": 0.2,
+    "module_import_ms": 385.89
+  },
+  "warm": {
+    "n": 10,
+    "total_ms_p50": 259.9,
+    "total_ms_p95": 456.4,
+    "total_ms_max": 456.4,
+    "server_ms_p50": 1.23,
+    "distinct_instances": 1
+  },
+  "cpu_bench_ms": 286.38,
+  "health_after": {
+    "status": "ok",
+    "version": "spike-0",
+    "platform": "vercel",
+    "region": "iad1",
+    "python": "3.12.16",
+    "os": "Linux-5.10.255-271-319.1120.amzn2.x86_64-x86_64-with-glibc2.34",
+    "instance_id": "b1fae95d",
+    "request_index": 13,
+    "instance_uptime_s": 3.84,
+    "module_import_ms": 385.89,
+    "memory": {
+      "rss_mb": 48.0,
+      "peak_rss_mb": 48.0,
+      "cgroup_limit_mb": null,
+      "note": null
+    },
+    "cpu": {
+      "os_cpu_count": 2,
+      "usable_cpus": 2
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "label": "local-windows",
+  "url": "http://127.0.0.1:8000",
+  "measured_at": "2026-11-17T03:37:40+00:00",
+  "first_request": {
+    "total_ms": 22.1,
+    "hit_fresh_instance": false,
+    "instance_uptime_s": 1.27,
+    "module_import_ms": 349.15
+  },
+  "warm": {
+    "n": 50,
+    "total_ms_p50": 15.7,
+    "total_ms_p95": 18.5,
+    "total_ms_max": 19.0,
+    "server_ms_p50": 1.06,
+    "distinct_instances": 1
+  },
+  "cpu_bench_ms": 130.2,
+  "health_after": {
+    "status": "ok",
+    "version": "spike-0",
+    "platform": "local",
+    "region": null,
+    "python": "3.13.16",
+    "os": "Windows-11-10.0.26200-SP0",
+    "instance_id": "d3f6ca73",
+    "request_index": 54,
+    "instance_uptime_s": 2.05,
+    "module_import_ms": 349.15,
+    "memory": {
+      "rss_mb": null,
+      "peak_rss_mb": null,
+      "cgroup_limit_mb": null,
+      "note": "unavailable on this OS (measure externally)"
+    },
+    "cpu": {
+      "os_cpu_count": 8,
+      "usable_cpus": null
+    }
+  }
+}

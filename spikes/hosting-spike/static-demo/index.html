@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosting Spike — Fallback Demo</title>
+<style>
+  :root { --bg:#faf7f0; --fg:#1d1b17; --muted:#6b665c; --ok:#2f7d4f; --warn:#b7791f; --err:#b23b3b; --idle:#9a948a; --card:#fff; --line:#e7e1d4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); padding:24px 16px; }
+  main { max-width:640px; margin:0 auto; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+  .status { display:flex; gap:10px; align-items:flex-start; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:16px; }
+  .dot { width:10px; height:10px; border-radius:50%; margin-top:7px; flex:none; background:var(--idle); }
+  .dot.ok{background:var(--ok)} .dot.slow{background:var(--warn)} .dot.down{background:var(--err)}
+  ol { list-style:none; padding:0; margin:0; display:grid; gap:8px; }
+  li { display:flex; justify-content:space-between; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  .badge { font-size:.72rem; font-weight:600; letter-spacing:.04em; padding:2px 8px; border-radius:999px; border:1px solid currentColor; }
+  .badge.precomputed{color:var(--muted)} .badge.dummy{color:var(--warn)}
+  button { min-height:44px; padding:0 16px; border-radius:10px; border:1px solid var(--fg); background:var(--fg); color:var(--bg); font:inherit; cursor:pointer; margin-top:16px; }
+  .meta { color:var(--muted); font-size:.85rem; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fallback demo (spike)</h1>
+  <p class="sub">기본 결과는 정적 파일에서 즉시 표시되고, 백엔드가 응답하면 교체됩니다. 모든 값은 더미입니다.</p>
+
+  <div class="status" role="status" aria-live="polite">
+    <span class="dot" id="dot"></span>
+    <div><strong id="state">백엔드 확인 중</strong><div class="meta" id="detail">정적 결과를 먼저 보여주고 있습니다.</div></div>
+  </div>
+
+  <div>결과 출처: <span class="badge precomputed" id="source">PRECOMPUTED</span></div>
+  <ol id="list" style="margin-top:12px"></ol>
+  <div class="meta" id="version"></div>
+  <button id="retry" hidden>다시 연결</button>
+</main>
+<script>
+  // ?api=https://your-backend.example  (default: local uvicorn)
+  const API = new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8000";
+  const SLOW_MS = 2000, TIMEOUT_MS = 60000;
+  const $ = (id) => document.getElementById(id);
+
+  function render(data, label) {
+    $("source").textContent = label;
+    $("source").className = "badge " + (label === "PRECOMPUTED" ? "precomputed" : "dummy");
+    $("list").replaceChildren(...data.items.map((it) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${it.rank}. ${it.name}</span><span>${it.score}</span>`;
+      return li;
+    }));
+    $("version").textContent = `model_version=${data.model_version} · input=${data.input_key}`;
+  }
+
+  function setState(kind, title, detail) {
+    $("dot").className = "dot " + kind;
+    $("state").textContent = title;
+    $("detail").textContent = detail;
+    $("retry").hidden = kind !== "down";
+  }
+
+  async function connect() {
+    setState("", "백엔드 확인 중", "정적 결과를 먼저 보여주고 있습니다.");
+    const started = performance.now();
+    const slowTimer = setTimeout(() => setState("slow", "서버를 깨우는 중",
+      "지금 보이는 결과는 미리 계산된(정적) 결과입니다."), SLOW_MS);
+    const ctrl = new AbortController();
+    const killTimer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(`${API}/api/recs?customer=demo-1&k=5`, { signal: ctrl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const ms = Math.round(performance.now() - started);
+      // The spike backend only returns dummy data; label it honestly.
+      render(data, data.source === "live" ? "LIVE" : "DUMMY (backend)");
+      setState("ok", "실시간 서버 연결됨", `${ms} ms · instance ${res.headers.get("X-Instance-Id") || "?"}`);
+    } catch (e) {
+      setState("down", "실시간 서버에 연결할 수 없습니다",
+        "미리 계산된 결과로 계속 이용할 수 있습니다. (" + (e.name === "AbortError" ? "timeout" : e.message) + ")");
+    } finally {
+      clearTimeout(slowTimer); clearTimeout(killTimer);
+    }
+  }
+
+  fetch("snapshot.json").then((r) => r.json()).then((d) => render(d, "PRECOMPUTED"))
+    .catch(() => setState("down", "정적 결과를 불러오지 못했습니다", "snapshot.json 확인 필요"));
+  $("retry").addEventListener("click", connect);
+  connect();
+</script>
+</body>
+</html>

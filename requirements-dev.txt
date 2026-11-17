@@ -1,0 +1,5 @@
+# Development: tests + notebooks (EDA). Backend/frontend deps are added in their own phases.
+-r requirements.txt
+pytest>=8
+ipykernel>=6.29
+matplotlib>=3.9

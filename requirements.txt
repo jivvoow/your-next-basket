@@ -1,0 +1,8 @@
+# Your Next Basket — data & ML core (Phase 2–3)
+# 하한만 지정. 실제 설치된 정확한 버전은 requirements-lock.txt에 고정한다.
+numpy>=2.0
+pandas>=2.2
+pyarrow>=17
+scipy>=1.13
+scikit-learn>=1.5
+lightgbm>=4.5

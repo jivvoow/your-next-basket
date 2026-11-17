@@ -1,0 +1,78 @@
+# =====================================================================
+# Your Next Basket — root .gitignore
+# 원칙: 코드·문서·의사결정 로그·공개 가능한 작은 실험 결과만 추적한다.
+#       Kaggle 원본/파생 데이터, 비밀 정보, 대용량 산출물은 추적하지 않는다.
+# =====================================================================
+
+# ---- Data (Kaggle Instacart: 재배포 금지 가능성 → 원본·파생 모두 제외) ----
+# data/ 아래는 README.md만 추적 (raw/, interim/, processed/, samples/, 루트의 CSV 모두 제외)
+/data/*
+!/data/README.md
+# 위치와 무관하게 데이터 원본 형식 제외
+*.csv
+*.csv.zip
+*.zip
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+
+# ---- Model / experiment artifacts ----
+/artifacts/
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.lgb
+*.model
+# LightGBM 텍스트 모델은 artifacts/ 아래에만 저장한다 (위 규칙으로 제외)
+# results/: 작은 JSON 측정·평가 요약은 추적, 대용량·원시 출력은 제외
+results/**/*.log
+results/**/raw/
+results/**/tmp/
+
+# ---- Secrets / platform state ----
+.env
+.env.*
+*.env
+.vercel/
+*.pem
+*.key
+secrets/
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# ---- Node / frontend ----
+node_modules/
+.vite/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp

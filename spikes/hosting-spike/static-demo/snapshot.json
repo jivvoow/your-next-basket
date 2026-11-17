@@ -1,0 +1,13 @@
+{
+  "source": "precomputed",
+  "spike_note": "Spike stand-in for a precomputed snapshot. Values are dummy, not model output.",
+  "model_version": "spike-0",
+  "input_key": "customer=demo-1&k=5",
+  "items": [
+    { "rank": 1, "product_id": "dummy-701", "name": "Dummy product 701", "score": 1.0 },
+    { "rank": 2, "product_id": "dummy-708", "name": "Dummy product 708", "score": 0.5 },
+    { "rank": 3, "product_id": "dummy-715", "name": "Dummy product 715", "score": 0.3333 },
+    { "rank": 4, "product_id": "dummy-722", "name": "Dummy product 722", "score": 0.25 },
+    { "rank": 5, "product_id": "dummy-729", "name": "Dummy product 729", "score": 0.2 }
+  ]
+}
