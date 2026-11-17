@@ -1,0 +1,15 @@
+{
+  "name": "slots_v1",
+  "decisions": ["D-018"],
+  "repeat_models": {"S1": "M1 (lambda 0.8)", "S2": "M3-B", "S3": "M3-A"},
+  "new_model": "M2-new (conditional + recency)",
+  "repeat_new_ratios": [[9, 1], [8, 2], [7, 3]],
+  "order": "repeat block first, then new block",
+  "shortfall_rule": "unused repeat slots -> more M2-new items -> popularity fallback (never-bought only)",
+  "populations": ["inner_val (4,296 users, 20% of train 20% sample)", "val (13,213 users)"],
+  "baselines": ["M1", "M3-A", "M3-B", "M2-new standalone"],
+  "k": 10,
+  "n_boot": 1000,
+  "seed": 0,
+  "note": "ratios fixed in advance (9 configs); no further tuning"
+}
