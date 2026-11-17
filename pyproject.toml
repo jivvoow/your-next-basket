@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ynb"
+version = "0.1.0"
+description = "Your Next Basket — next-basket recommendation pipeline"
+requires-python = ">=3.12"
+# Dependencies are pinned in requirements*.txt / requirements-lock.txt
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

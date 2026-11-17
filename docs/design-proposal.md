@@ -645,6 +645,7 @@ new-basket/                (= your-next-basket)
 |---|---|---|---|
 | 1 | Kaggle 대회 Rules 확인 (비상업·재배포 조건) → D-004 근거 | 오너 | 미완료 |
 | 2 | 데이터 다운로드 → CSV 6개 배치 (Claude는 다운로드·재배포하지 않음) | 오너 | ✅ `data/raw/`에 배치 완료 (오너 승인 후 Claude가 이동) |
+| 6 | 실데이터 결과 비공개 장치: `/reports/*` 무시, 노트북 출력 제거(nbstripout git filter) | Claude | ✅ 완료 (2026-11-17 승인) |
 | 3 | 루트 `.gitignore` 추가 (`/data/*`, `*.csv`, `artifacts/`, `.env*`, `.vercel/`, `.venv/` 등) | Claude | ✅ 완료 |
 | 4 | `git init` (로컬) / 원격 저장소 생성·공개 | 오너 결정 | ✅ 로컬 초기화 완료 / 원격 보류 |
 | 5 | Python 환경: 3.13(현재 로컬) 유지 여부 — LightGBM 등 휠 호환을 설치 단계에서 확인, 문제 시 3.12 | Claude 확인 후 보고 | 대기 |
@@ -652,7 +653,7 @@ new-basket/                (= your-next-basket)
 ### 12.2 Phase 2 작업 순서 (각 단계 종료 시 보고·승인)
 | 단계 | 내용 | 산출물 | 오너가 직접 해볼 부분 (제안) |
 |---|---|---|---|
-| 2-1 | 원본 구조 확인: 행 수·컬럼·dtype·키 관계 실측 (공개 설명값과 대조) | 데이터 검증 리포트 초안 | 테이블 관계도를 직접 그려보고 실측과 비교 |
+| 2-1 ✅ | 원본 구조 확인: 행 수·컬럼·dtype·키 관계 실측 (공개 설명값과 대조) — 2026-11-17 완료. 공개 설명값 9개 항목 모두 일치, 키 유일성·외래키·eval_set 구조 이상 없음 (수치는 로컬 리포트에만, D-004) | `scripts/profile_raw.py`, `src/ynb/data/{raw,profile}.py`, 로컬 `reports/phase2/01_raw_profile.*` | 테이블 관계도를 직접 그려보고 실측과 비교 |
 | 2-2 | CSV → Parquet 변환 (dtype 축소, 재현 가능한 스크립트) | `scripts/prepare_data.py`, `data/interim/` | 메모리 사용량 전후 비교 해석 |
 | 2-3 | 데이터 품질 점검: 결측(`days_since_prior_order` 첫 주문), 중복, 30일 상한, eval_set 구조, `reordered`와 이력 기반 재구매 일치 여부 | 검증 리포트 + 자동 검사 | 이상값 처리 기준 결정 |
 | 2-4 | 고객 분할 (D-001: 해시 80/10/10) + 누출 테스트 5종 | `src/ynb/data/split.py`, `tests/test_leakage.py` | 정답 교란 테스트를 직접 읽고 의미 설명 |

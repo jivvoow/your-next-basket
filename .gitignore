@@ -18,6 +18,12 @@
 *.h5
 *.hdf5
 
+# ---- Real-data outputs (D-004: 확인 전 집계 통계·리포트도 비공개, private 저장소 포함) ----
+# reports/ 아래는 README만 추적. 실데이터로 만든 검증 리포트·EDA 결과·평가 지표는 로컬에만 둔다.
+/reports/*
+!/reports/README.md
+# 노트북은 출력 셀을 제거한 뒤에만 커밋 (nbstripout git filter, .gitattributes 참고)
+
 # ---- Model / experiment artifacts ----
 /artifacts/
 *.pkl
