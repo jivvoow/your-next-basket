@@ -1,0 +1,12 @@
+{
+  "name": "m0_m1_v1",
+  "decisions": ["D-003", "D-006", "D-013"],
+  "fit_population": "train development sample",
+  "fit_pct": 20,
+  "lambda_grid": [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0],
+  "lambda_selection": {"population": "train 20% sample targets", "metric": "ndcg@10", "rule": "argmax mean; validation NOT used"},
+  "evaluation_split": "val",
+  "k": 10,
+  "n_boot": 1000,
+  "seed": 0
+}

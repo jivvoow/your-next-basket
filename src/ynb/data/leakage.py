@@ -87,11 +87,16 @@ def check_split_independence(
     tables: Tables,
     users: pd.DataFrame,
     fit_groups: tuple[str, ...] = ("train",),
+    fit_user_ids: pd.Index | None = None,
 ) -> dict:
     """Catches: 'global' statistics (popularity, co-purchase similarity, scalers)
     that silently use validation/test/kaggle_test users' data. The result must be
     identical when every non-fit user is deleted from the data."""
-    fit_users = pd.Index(users.loc[users["group"].isin(fit_groups), "user_id"])
+    fit_users = (
+        pd.Index(fit_user_ids)
+        if fit_user_ids is not None
+        else pd.Index(users.loc[users["group"].isin(fit_groups), "user_id"])
+    )
     full = fit_fn(tables, users)
     restricted = fit_fn(restrict_to_users(tables, fit_users), users[users["user_id"].isin(fit_users)])
     try:
@@ -102,7 +107,12 @@ def check_split_independence(
         same = True
     except AssertionError:
         same = False
-    return {"fit_groups": list(fit_groups), "fit_users": int(len(fit_users)), "identical_without_other_users": same, "ok": same}
+    return {
+        "fit_population": "explicit user ids" if fit_user_ids is not None else list(fit_groups),
+        "fit_users": int(len(fit_users)),
+        "identical_without_other_users": same,
+        "ok": same,
+    }
 
 
 # 4 ---------------------------------------------------------------- split overlap
