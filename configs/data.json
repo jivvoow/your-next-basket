@@ -1,0 +1,20 @@
+{
+  "_comment": "Data split / sampling configuration. Salts are not secrets; changing any value changes every downstream result (record the change in docs/decision-log.md).",
+  "split": {
+    "decision": "D-001",
+    "hash": "sha256(salt + ':' + user_id) -> first 8 bytes big-endian -> mod buckets",
+    "salt": "ynb-split-v1",
+    "buckets": 100,
+    "train_pct": 80,
+    "val_pct": 10,
+    "test_pct": 10
+  },
+  "sample": {
+    "decision": "D-005",
+    "status": "PENDING owner approval of revised design (sample drawn from train group only)",
+    "salt": "ynb-sample-v1",
+    "pct": 20
+  },
+  "kaggle_test_history_in_stats": false,
+  "_kaggle_test_note": "D-012 option A (provisional): Kaggle test users are labelled 'kaggle_test' and their prior history is excluded from model training and recommendation statistics. Set true only after a Phase 3 comparison is approved."
+}
