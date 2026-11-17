@@ -656,7 +656,7 @@ new-basket/                (= your-next-basket)
 |---|---|---|---|
 | 2-1 ✅ | 원본 구조 확인: 행 수·컬럼·dtype·키 관계 실측 (공개 설명값과 대조) — 2026-11-17 완료. 공개 설명값 9개 항목 모두 일치, 키 유일성·외래키·eval_set 구조 이상 없음 (수치는 로컬 리포트에만, D-004) | `scripts/profile_raw.py`, `src/ynb/data/{raw,profile}.py`, 로컬 `reports/phase2/01_raw_profile.*` | 테이블 관계도를 직접 그려보고 실측과 비교 |
 | 2-2 ✅ | CSV → Parquet 변환 (dtype 축소, 재현 가능한 스크립트) — 2026-11-17 완료. 무손실 검증(범위 검사·역변환 비교·Parquet 왕복 비교) 통과, 원본 CSV SHA-256 변환 전후 동일. 수치는 로컬 리포트 | `scripts/prepare_data.py`, `src/ynb/data/{schema,convert}.py`, 로컬 `data/interim/*.parquet` + `_manifest.json`, `reports/phase2/02_parquet_conversion.*` | 메모리 사용량 전후 비교 해석, dtype 선택 근거 검토 |
-| 2-3 | 데이터 품질 점검: 결측(`days_since_prior_order` 첫 주문), 중복, 30일 상한, eval_set 구조, `reordered`와 이력 기반 재구매 일치 여부 | 검증 리포트 + 자동 검사 | 이상값 처리 기준 결정 |
+| 2-3 ✅ | 데이터 품질 점검 — 2026-11-17 완료. 30일 상한 확인, 'missing' 범주 발견, `reordered`와 이력 기반 재구매 전 행 일치. 처리 기준은 D-010(대기). 수치는 로컬 리포트 | `scripts/check_quality.py`, `src/ynb/data/{interim,quality}.py`, 로컬 `reports/phase2/03_quality.*` | 이상값 처리 기준 결정 (D-010) |
 | 2-4 | 고객 분할 (D-001: 해시 80/10/10) + 누출 테스트 5종 | `src/ynb/data/split.py`, `tests/test_leakage.py` | 정답 교란 테스트를 직접 읽고 의미 설명 |
 | 2-5 | 설계 결정을 위한 EDA (재구매 비중, 이력 길이, 장바구니 크기, 신규 상품 비중, 후보 recall 미리보기) | `notebooks/01_eda.ipynb` | 그래프마다 "그래서 추천 설계에 무엇을 바꾸는가" 작성 |
 
@@ -665,7 +665,7 @@ new-basket/                (= your-next-basket)
 |---|---|---|
 | D-004 | 데모 공개 데이터 범위 | Rules 확인 직후 |
 | D-005 | 샘플링 전략 | ✅ 결정됨 — 해시 20% 샘플 반복 + 전체 최종 평가, 부족 시 40%/60% |
-| D-010 | 이상값·결측 처리 기준 | 2-3 결과 후 |
+| D-010 | 이상값·결측 처리 기준 | **지금** (2-3 완료) |
 | D-003 | 최종 모델 구성 (Personal 기준선 추가) | 2-5 EDA 후 |
 
 ### 12.4 Phase 2 완료 기준
