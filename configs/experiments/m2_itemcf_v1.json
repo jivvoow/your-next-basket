@@ -1,0 +1,20 @@
+{
+  "name": "m2_itemcf_v1",
+  "decisions": ["D-014", "D-006", "D-013"],
+  "fit_population": "train development sample",
+  "fit_pct": 20,
+  "similarities": ["cosine", "conditional", "lift"],
+  "weightings": ["binary", "recency"],
+  "recency_lambda": 0.8,
+  "min_support": 30,
+  "n_neighbors": 100,
+  "selection": {
+    "population": "train 20% sample targets (validation NOT used)",
+    "m2_all": {"metric": "ndcg@10", "rule": "argmax mean"},
+    "m2_new": {"metric": "new candidate recall@N", "N": 100, "rule": "argmax mean", "sensitivity_only": [50, 200]}
+  },
+  "evaluation_split": "val",
+  "k": 10,
+  "n_boot": 1000,
+  "seed": 0
+}

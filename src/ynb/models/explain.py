@@ -8,8 +8,12 @@ from __future__ import annotations
 import pandas as pd
 
 
-def explain_row(row: pd.Series) -> str:
+def explain_row(row: pd.Series, names: dict[int, str] | None = None) -> str:
     src = row["source"]
+    if src == "item_cf":
+        i = int(row["because_of"])
+        label = (names or {}).get(i, f"상품 {i}")
+        return f"'{label}'을(를) 구매한 고객이 함께 구매 (이 상품 추천 점수 중 {row['because_share']:.0%} 기여) · 추천 점수 {row['score']:.3f}"
     if src == "personal":
         when = "직전 주문" if int(row["orders_since_last"]) == 1 else f"{int(row['orders_since_last'])}번 전 주문"
         return (

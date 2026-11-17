@@ -8,12 +8,20 @@ import pandas as pd
 from ynb.evaluation.schema import FALLBACK_SOURCE
 
 
-def fill_with_fallback(partial: pd.DataFrame, users: pd.Index, ranking: np.ndarray, k: int) -> pd.DataFrame:
+def fill_with_fallback(
+    partial: pd.DataFrame,
+    users: pd.Index,
+    ranking: np.ndarray,
+    k: int,
+    exclude: dict[int, set[int]] | None = None,
+) -> pd.DataFrame:
     """Keep each user's first K rows of `partial` (already in rank order) and append
     popularity-ranked products not yet listed until the user has exactly K rows.
 
     partial: user_id, product_id, score, source (+ optional explanation columns).
     ranking: product ids, most popular first. Appended rows get source='popularity_fallback'.
+    exclude: optional per-user products the fallback must also skip (e.g. M2-new
+             keeps its "never bought" constraint for fallback slots).
     """
     users = pd.Index(users)
     p = partial[partial["user_id"].isin(users)].copy()
@@ -26,9 +34,11 @@ def fill_with_fallback(partial: pd.DataFrame, users: pd.Index, ranking: np.ndarr
     head = ranking[: 2 * k]
     for u, n in need.items():
         seen = listed.get(u, set())
+        if exclude is not None:
+            seen = seen | exclude.get(u, set())
         pool = head if len(seen) <= k else ranking
         picked = [int(x) for x in pool if x not in seen][: k - n]
-        if len(picked) < k - n:  # extremely long lists: scan the full ranking
+        if len(picked) < k - n:  # long exclusion lists: scan the full ranking
             picked = [int(x) for x in ranking if x not in seen][: k - n]
         rows.extend((u, n + i + 1, x, 0.0, FALLBACK_SOURCE) for i, x in enumerate(picked))
     fb = pd.DataFrame(rows, columns=["user_id", "rank", "product_id", "score", "source"])
