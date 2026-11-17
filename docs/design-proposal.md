@@ -1,6 +1,6 @@
 # Your Next Basket — 설계 제안서
 
-> 버전 v0.6 · 2026-11-17 · **상태: Phase 2 완료 · Phase 3 계획 승인 대기** (Phase 2 보고서 `docs/phase2-report.md`, Phase 3 계획 `docs/phase3-plan.md`)
+> 버전 v0.7 · 2026-11-17 · **상태: Phase 3 주요 실험 완료(잔여 병행) · Phase 4 계획 승인 대기** (Phase 4 계획 `docs/phase4-plan.md`) · D-018 최종 아키텍처, D-011 공개 데모 = 합성 데이터
 > 변경 이력: v0.1 초안 → v0.2 D-001(A안) 반영 (3장 개정) → v0.3 D-002(B안) 및 보완 요구 5개 반영, HF Spaces 무료 전제 정정 (7·8장 전면 개정) → v0.4 호스팅 스파이크 실측 반영 (7.1, 7.3), Phase 2 준비 (12장) → v0.5 D-002a 최종 승인, Git 초기화 반영
 > 이 문서는 Phase 1(Research & Planning)의 산출물 초안이다. 확정된 결정은 [decision-log.md](decision-log.md)에만 기록하며, 이 문서의 "추천"은 아직 결정이 아니다.
 

@@ -24,6 +24,9 @@
 !/reports/README.md
 # 노트북은 출력 셀을 제거한 뒤에만 커밋 (nbstripout git filter, .gitattributes 참고)
 
+# ---- Serving artifacts copied into the frontend build (regenerated, D-011) ----
+/frontend/public/data/
+
 # ---- Model / experiment artifacts ----
 /artifacts/
 *.pkl

@@ -1,0 +1,24 @@
+{
+  "name": "discovery_v1",
+  "decisions": ["D-019", "D-018"],
+  "variants": {
+    "V1": {"similarity": "conditional", "weighting": "recency", "note": "current M2-new"},
+    "V2": {"similarity": "cosine", "weighting": "binary"},
+    "V3": {"similarity": "cosine", "weighting": "recency"}
+  },
+  "lambda": 0.8,
+  "min_support": 30,
+  "n_neighbors": 100,
+  "shelf_k": 10,
+  "candidate_n": 100,
+  "selection": {
+    "population": "train 20% sample targets",
+    "rule": "keep variants with new recall@10 >= 0.80 x V1; among them pick the lowest top-1% popular share; if none, keep V1",
+    "fixed_before_running": true
+  },
+  "jaccard_pairs": 5000,
+  "exposure_top": 10,
+  "evaluation_split": "val (final comparison only, all variants)",
+  "n_boot": 1000,
+  "seed": 0
+}

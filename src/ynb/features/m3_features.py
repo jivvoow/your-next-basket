@@ -111,7 +111,24 @@ def build_features(
     groups = tuple(sorted(set(cu["group"].astype(str))))
     hist = history_before_target(tables, cu, groups=groups)
     horders = history_orders(tables, cu, groups=groups)
+    pstats, p_dow, p_hour = product_stats(tables, users, stats_user_ids, products, unknown)
+    return features_from_history(hist, horders, uidx, cf_model, pstats, p_dow, p_hour, with_context)
 
+
+def features_from_history(
+    hist: pd.DataFrame,
+    horders: pd.DataFrame,
+    uidx: pd.Index,
+    cf_model,
+    pstats: pd.DataFrame,
+    p_dow: pd.Series,
+    p_hour: pd.Series,
+    with_context: bool,
+) -> pd.DataFrame:
+    """Shared core of batch training and per-request serving (same code path, D-020).
+
+    hist / horders must already be restricted to orders before the target.
+    """
     # candidates (D-015): history all + conditional M2-new top 100
     hc = history_candidates(hist, uidx, LAMBDA, None)
     cf = cf_model.top_n(hist, uidx, CF_TOP_N, "recency", exclude_history=True, lam=LAMBDA)
@@ -130,7 +147,6 @@ def build_features(
     x["up_freq_ratio"] = x["up_freq"] / x["u_n_orders"]
     x["up_in_history"] = (x["up_freq"] > 0).astype("uint8")
 
-    pstats, p_dow, p_hour = product_stats(tables, users, stats_user_ids, products, unknown)
     x = x.merge(pstats, left_on="product_id", right_index=True, how="left")
     x["p_popularity"] = x["p_popularity"].fillna(0)
 
