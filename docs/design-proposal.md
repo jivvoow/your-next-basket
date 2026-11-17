@@ -15,7 +15,7 @@
 | Instacart 데이터 | **미다운로드** — Kaggle 대회 규칙 동의 후 직접 받아야 함 |
 | 확정된 결정 | D-001 고객 단위 홀드아웃 (A안), D-002 하이브리드 아키텍처 (B안), D-002a Vercel Hobby + 정적·로컬 FastAPI |
 
-→ 현재 위치: **Phase 1 완료, Phase 2 착수 준비.** 로컬 Git 초기화 완료(원격 저장소 보류). Instacart 원본 CSV 6개는 오너가 `data/`에 배치함 (Git 미추적).
+→ 현재 위치: **Phase 1 완료, Phase 2 착수 준비.** 로컬 Git 초기화 완료(원격 저장소 보류). Instacart 원본 CSV 6개는 `data/raw/`에 있음 (Git 미추적).
 
 ---
 
@@ -641,7 +641,7 @@ new-basket/                (= your-next-basket)
 | # | 항목 | 담당 | 상태 |
 |---|---|---|---|
 | 1 | Kaggle 대회 Rules 확인 (비상업·재배포 조건) → D-004 근거 | 오너 | 미완료 |
-| 2 | 데이터 다운로드 → CSV 6개 배치 (Claude는 다운로드·재배포하지 않음) | 오너 | ✅ `data/`에 배치됨 — `data/raw/`로 이동 여부 확인 필요 |
+| 2 | 데이터 다운로드 → CSV 6개 배치 (Claude는 다운로드·재배포하지 않음) | 오너 | ✅ `data/raw/`에 배치 완료 (오너 승인 후 Claude가 이동) |
 | 3 | 루트 `.gitignore` 추가 (`/data/*`, `*.csv`, `artifacts/`, `.env*`, `.vercel/`, `.venv/` 등) | Claude | ✅ 완료 |
 | 4 | `git init` (로컬) / 원격 저장소 생성·공개 | 오너 결정 | ✅ 로컬 초기화 완료 / 원격 보류 |
 | 5 | Python 환경: 3.13(현재 로컬) 유지 여부 — LightGBM 등 휠 호환을 설치 단계에서 확인, 문제 시 3.12 | Claude 확인 후 보고 | 대기 |
