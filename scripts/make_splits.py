@@ -8,7 +8,7 @@ Outputs (all git-ignored, D-004):
     data/processed/targets.parquet    target basket rows with is_repeat (labelled users only)
     data/processed/_manifest.json     config, input/output hashes, counts
     reports/phase2/04_split.{json,md}
-The development sample (D-005) is NOT materialised: its design revision awaits approval.
+users.parquet carries sample_bucket (train users only, D-005a); dev_train_users(users, pct) selects a level.
 """
 
 from __future__ import annotations
@@ -43,8 +43,10 @@ from ynb.data.split import (
     build_targets,
     build_users,
     history_before_target,
+    add_sample_bucket,
+    dev_train_users,
+    load_sample_config,
     load_split_config,
-    stable_bucket,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,8 +77,9 @@ def main() -> None:
     n_products = len(load_interim("products", columns=["product_id"]))
 
     # --- users / reproducibility
-    users = build_users(tables, cfg)
-    users_again = build_users(tables, cfg)
+    scfg = load_sample_config()
+    users = add_sample_bucket(build_users(tables, cfg), scfg)
+    users_again = add_sample_bucket(build_users(tables, cfg), scfg)
     reproducible_in_run = frame_hash(users) == frame_hash(users_again)
     del users_again
 
@@ -128,17 +131,16 @@ def main() -> None:
         for g, sub in labelled.groupby("group", observed=True)
     }
 
-    # --- development sample sizes under both designs (counts only, nothing saved)
-    sample_bucket = stable_bucket(labelled["user_id"], "ynb-sample-v1", 100)
-    in20 = pd.Series(sample_bucket < 20, index=labelled.index)
-    sample_designs = {
-        "D-005_original_20pct_of_all_labelled": labelled[in20].groupby("group", observed=True).size().astype(int).to_dict(),
-        "revised_20pct_of_train_only": {
-            "train": int(((labelled["group"] == "train") & in20).sum()),
-            "val": int((labelled["group"] == "val").sum()),
-            "test": int((labelled["group"] == "test").sum()),
-        },
+    # --- development sample (D-005a: train users only, nested levels)
+    n_train = int((users["group"] == "train").sum())
+    sample_levels = {
+        str(p): {"train_users": int(len(dev_train_users(users, p))), "share_of_train": round(len(dev_train_users(users, p)) / n_train, 4)}
+        for p in (20, 40, 60, 100)
     }
+    nested = all(
+        set(dev_train_users(users, a)) <= set(dev_train_users(users, b)) for a, b in ((20, 40), (40, 60), (60, 100))
+    )
+    non_train_in_sample = int(((users["group"] != "train") & (users["sample_bucket"] >= 0)).sum())
 
     # --- write outputs
     OUT.mkdir(parents=True, exist_ok=True)
@@ -158,7 +160,7 @@ def main() -> None:
         "config_sha256": sha256_file(CONFIG_PATH),
         "split_config": cfg.__dict__,
         "kaggle_test_history_in_stats": False,
-        "development_sample": "not materialised (D-005 revision pending)",
+        "sample_config": scfg.__dict__,
         "inputs": {"interim_manifest_sources": interim_manifest["sources"]},
         "outputs": {
             "users.parquet": {"rows": int(len(users)), "sha256": sha256_file(OUT / "users.parquet")},
@@ -190,7 +192,7 @@ def main() -> None:
         "repeat_new": rep,
         "leakage_checks": leakage,
         "leakage_seconds": leakage_seconds,
-        "development_sample_sizes_by_design": sample_designs,
+        "development_sample": {"levels": sample_levels, "nested_20_40_60_100": nested, "non_train_users_with_sample_bucket": non_train_in_sample},
     }
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     (REPORT_DIR / "04_split.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

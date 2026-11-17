@@ -10,10 +10,18 @@
     "test_pct": 10
   },
   "sample": {
-    "decision": "D-005",
-    "status": "PENDING owner approval of revised design (sample drawn from train group only)",
+    "decision": "D-005 + D-005a",
+    "population": "train group only (validation/test are never sampled)",
+    "hash": "sha256(salt + ':' + user_id) -> first 8 bytes big-endian -> mod buckets (independent of split salt)",
     "salt": "ynb-sample-v1",
-    "pct": 20
+    "buckets": 100,
+    "pct": 20,
+    "pct_levels_for_C4": [
+      20,
+      40,
+      60,
+      100
+    ]
   },
   "kaggle_test_history_in_stats": false,
   "_kaggle_test_note": "D-012 option A (provisional): Kaggle test users are labelled 'kaggle_test' and their prior history is excluded from model training and recommendation statistics. Set true only after a Phase 3 comparison is approved."

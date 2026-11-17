@@ -187,3 +187,26 @@ def test_unlabeled_catches_kaggle_test_user_in_eval_group(tables, users, targets
     bad.loc[idx, "group"] = "test"
     r = check_unlabeled_excluded(bad, targets, tables.orders)
     assert not r["ok"] and r["kaggle_test_users_not_in_kaggle_test_group"] == 1
+
+
+# ---------------------------------------------------------------- development sample (D-005a)
+
+
+def test_dev_sample_only_train_and_nested(users):
+    from ynb.data.split import SampleConfig, add_sample_bucket, dev_train_users
+
+    u = add_sample_bucket(users, SampleConfig(salt="sample-salt", buckets=100, pct=20))
+    assert (u.loc[u["group"] != "train", "sample_bucket"] == -1).all()
+    s20, s40, s100 = (set(dev_train_users(u, p)) for p in (20, 40, 100))
+    assert s20 <= s40 <= s100
+    assert s100 == set(u.loc[u["group"] == "train", "user_id"])
+    assert not s100 & set(u.loc[u["group"] != "train", "user_id"])
+
+
+def test_dev_sample_independent_of_split_bucket(users):
+    from ynb.data.split import SampleConfig, add_sample_bucket
+
+    u = add_sample_bucket(users, SampleConfig(salt="sample-salt", buckets=100, pct=20))
+    tr = u[u["group"] == "train"]
+    # if the sample reused the split hash, sample_bucket would equal split_bucket
+    assert (tr["sample_bucket"] != tr["split_bucket"]).any()

@@ -45,6 +45,18 @@ class SplitConfig:
             raise ValueError("train_pct + val_pct + test_pct must equal buckets")
 
 
+@dataclass(frozen=True)
+class SampleConfig:
+    salt: str
+    buckets: int
+    pct: int
+
+
+def load_sample_config(path: Path = CONFIG_PATH) -> SampleConfig:
+    raw = json.loads(path.read_text(encoding="utf-8"))["sample"]
+    return SampleConfig(raw["salt"], raw["buckets"], raw["pct"])
+
+
 def load_split_config(path: Path = CONFIG_PATH) -> SplitConfig:
     raw = json.loads(path.read_text(encoding="utf-8"))["split"]
     return SplitConfig(raw["salt"], raw["buckets"], raw["train_pct"], raw["val_pct"], raw["test_pct"])
@@ -93,6 +105,30 @@ def build_users(tables: Tables, cfg: SplitConfig) -> pd.DataFrame:
     return users[
         ["user_id", "group", "split_bucket", "kaggle_eval_set", "target_order_id", "target_order_number", "n_prior_orders"]
     ]
+
+
+# ---------------------------------------------------------------- development sample (D-005 + D-005a)
+
+
+def add_sample_bucket(users: pd.DataFrame, cfg: SampleConfig) -> pd.DataFrame:
+    """Sample bucket for TRAIN-group users only (-1 for val/test/kaggle_test).
+
+    Uses its own salt, independent of the split hash, so pct levels nest:
+    20% subset of 40% subset of 60% subset of all train users.
+    """
+    out = users.copy()
+    is_train = (out["group"] == "train").to_numpy()
+    bucket = stable_bucket(out["user_id"], cfg.salt, cfg.buckets)
+    out["sample_bucket"] = pd.array(np.where(is_train, bucket, -1), dtype="int16")
+    return out
+
+
+def dev_train_users(users: pd.DataFrame, pct: int) -> pd.Index:
+    """Train users inside the development sample at `pct` percent (100 = all train users)."""
+    if not 0 < pct <= 100:
+        raise ValueError("pct must be in (0, 100]")
+    mask = (users["group"] == "train") & (users["sample_bucket"] >= 0) & (users["sample_bucket"] < pct)
+    return pd.Index(users.loc[mask, "user_id"], name="user_id")
 
 
 # ---------------------------------------------------------------- history (feature input)
