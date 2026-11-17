@@ -1,0 +1,19 @@
+{
+  "name": "candidates_v1",
+  "decisions": ["D-015", "D-014", "D-013"],
+  "fit_pct": 20,
+  "lambda": 0.8,
+  "history_top_h": [50, 100, null],
+  "cond_top_n": [50, 100, 200],
+  "budget_mean_pool": 250,
+  "selection_rule": "max mean candidate recall (overall) among mean pool <= budget; tie -> smaller mean pool",
+  "cond_variant": {"similarity": "conditional", "weighting": "recency"},
+  "cos_variant": {"similarity": "cosine", "weighting": "binary", "added_n": [50, 100]},
+  "size_matched_cond_max_n": 400,
+  "eda_baseline": {"hist": "all", "cos_top": 100, "pop_top": 100},
+  "min_support": 30,
+  "n_neighbors": 100,
+  "old_repeat_buckets": [[1, 1], [2, 3], [4, 10], [11, 30], [31, 999]],
+  "n_boot": 1000,
+  "seed": 0
+}
