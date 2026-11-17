@@ -156,15 +156,19 @@ def _git_commit() -> str | None:
         return None
 
 
-def run_id_for(config: dict) -> str:
-    manifest = ROOT / "data" / "processed" / "_manifest.json"
+def run_id_for(config: dict, data_manifest: Path | None = None) -> str:
+    """Run id = config + the evaluated dataset's manifest + git commit.
+    Pass `data_manifest` for non-default datasets (e.g. synthetic) so their ids never touch real-data files."""
+    manifest = data_manifest or ROOT / "data" / "processed" / "_manifest.json"
     data_sha = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.exists() else "no-manifest"
     payload = json.dumps(config, sort_keys=True) + data_sha + (_git_commit() or "no-git")
     return hashlib.sha256(payload.encode()).hexdigest()[:12]
 
 
-def save_run(summary: dict, per_user: pd.DataFrame, config: dict, runs_dir: Path = RUNS_DIR) -> Path:
-    rid = run_id_for(config)
+def save_run(
+    summary: dict, per_user: pd.DataFrame, config: dict, runs_dir: Path = RUNS_DIR, data_manifest: Path | None = None
+) -> Path:
+    rid = run_id_for(config, data_manifest)
     out = runs_dir / rid
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=str), encoding="utf-8")

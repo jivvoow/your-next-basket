@@ -1,0 +1,33 @@
+{
+  "_comment": "Human-defined generation rules (D-021). No value here comes from the Instacart data or statistics derived from it.",
+  "version": "synthetic-v1",
+  "seed": 20261117,
+  "n_users": 2000,
+  "orders_per_user": {"min": 4, "max": 30, "geometric_p": 0.09},
+  "catalog": {"n_products": 400, "n_categories": 14, "popularity_zipf_exponent": 1.0},
+  "customer": {
+    "category_pref_dirichlet_alpha": 0.6,
+    "category_pref_uniform_mix": 0.1,
+    "repeat_propensity_beta": [4.0, 3.0],
+    "bundle_affinity_beta": [2.0, 3.0],
+    "staples_base": 3,
+    "staples_poisson_mean": 5,
+    "basket_mean_lognormal": {"median": 9.0, "sigma": 0.5, "min": 2, "max": 35},
+    "basket_size_max": 60,
+    "cycle_days_choices": [5, 7, 10, 14, 21, 30],
+    "cycle_days_weights": [0.10, 0.25, 0.20, 0.25, 0.12, 0.08],
+    "cycle_noise_ratio": 0.35,
+    "long_gap_probability": 0.08,
+    "habit_dow_probability": 0.6,
+    "habit_hour_probability": 0.6
+  },
+  "basket": {
+    "repeat_ramp_orders": 3,
+    "history_decay": 0.85,
+    "staple_weight_bonus": 2.0,
+    "first_order_staple_share": 0.5,
+    "max_pick_attempts": 20
+  },
+  "days_cap": 30,
+  "label_last_order_as": "train"
+}
