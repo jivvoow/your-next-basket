@@ -17,23 +17,23 @@ interface Props {
 export function ModelSwitch({ value, onChange, options = REPEAT_MODELS, label = '추천 방식' }: Props) {
   return (
     <div className="flex w-full items-start gap-2 sm:w-auto">
-      <div role="group" aria-label={label} className="flex min-w-0 flex-1 border border-ink sm:flex-none">
+      <div role="group" aria-label={label} className="flex min-w-0 flex-1 border border-sage sm:flex-none">
         {options.map((m, i) => {
           const on = m === value;
           const tip = `model-tip-${label.replace(/\s/g, '')}-${m}`;
           return (
-            <div key={m} className={`group relative flex flex-1 sm:flex-none ${i ? 'border-l border-ink' : ''}`}>
+            <div key={m} className={`group relative flex flex-1 sm:flex-none ${i ? 'border-l border-sage' : ''}`}>
               <button
                 type="button"
                 aria-pressed={on}
                 aria-describedby={tip}
                 onClick={() => !on && onChange(m)}
                 className={`flex min-h-12 w-full flex-col items-start gap-0.5 px-2.5 py-1.5 text-left transition-colors duration-[var(--t-hover)] sm:px-4 ${
-                  on ? 'bg-ink text-paper' : 'bg-transparent hover:bg-tile'
+                  on ? 'bg-sage text-paper' : 'bg-transparent text-ink hover:bg-sage-wash'
                 }`}
               >
-                <span className="text-small sm:text-sm">{MODEL_INFO[m].name}</span>
-                <small className={`font-mono text-tag tracking-[0.03em] ${on ? 'text-paper' : 'text-ink-2'}`}>{MODEL_INFO[m].code}</small>
+                <span className="text-small font-medium sm:text-sm">{MODEL_INFO[m].name}</span>
+                <small className={`font-mono text-tag tracking-[0.03em] ${on ? 'text-paper/80' : 'text-muted'}`}>{MODEL_INFO[m].code}</small>
               </button>
               <span
                 role="tooltip"
