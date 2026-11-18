@@ -1,0 +1,520 @@
+<title>Your Next Basket</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Phase 4-4 main-screen mockup — tokens mirror docs/design-system.md (light theme). */
+:root{
+  color-scheme:light;
+  --paper:#F6F2EA; --raised:#FBF9F5; --tile:#EFEAE0; --tile-hover:#E8E1D4; --tile-sage:#E4EBE2; --tile-sage-hover:#DAE3D7;
+  --ink:#1F1E1C; --ink-2:#3A3834; --muted:#6B675F; --line:#D9D2C5; --line-soft:#E6E0D5;
+  --sage:#4F6B52; --sage-ink:#3E5641; --sage-wash:#E4EBE2;
+  --f-display:'Noto Serif KR',serif; --f-latin:'Instrument Serif',serif; --f-ui:'IBM Plex Sans KR',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --gutter:24px; --ease:cubic-bezier(.2,.7,.2,1); --t-move:420ms; --t-fade:320ms; --t-hover:220ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.6;font-feature-settings:"tnum" 1;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(clamp(16px,3.2vw,44px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3.2vw,44px),env(safe-area-inset-right,0px))}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);height:64px}
+.logo{font-family:var(--f-latin);font-size:26px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav a[aria-current]{border-color:var(--ink)}
+.nav a:hover{border-color:var(--line)}
+.synbtn{font-size:12px;color:var(--muted);background:none;border:1px solid var(--line);padding:6px 10px;cursor:pointer;white-space:nowrap}
+.synbtn:hover{color:var(--ink);border-color:var(--muted)}
+.synpop{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:58px;width:min(360px,calc(100vw - 32px));background:var(--raised);border:1px solid var(--ink);padding:var(--s4) var(--s5);font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:var(--s2)}
+.synpop[hidden]{display:none}
+
+/* hero */
+.hero{padding:var(--s8) 0 var(--s7);row-gap:var(--s6);align-items:end}
+.hero .l{grid-column:1/span 6;display:flex;flex-direction:column;gap:var(--s5)}
+.hero .r{grid-column:7/span 6}
+.eyebrow{margin:0;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(36px,4.3vw,62px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.lede{margin:0;font-size:16px;line-height:1.75;color:var(--ink-2);max-width:44ch}
+.ctas{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s2)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;font-size:14px;text-decoration:none;border:1px solid var(--ink);background:transparent;cursor:pointer;transition:background var(--t-hover),color var(--t-hover)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--ink-2)}
+.still{position:relative;aspect-ratio:5/4;background:var(--tile);overflow:hidden}
+.still .pk{position:absolute;bottom:9%;transition:opacity var(--t-fade)}
+.still .pk svg{display:block;width:100%;height:auto}
+.still .p1{left:31%;width:38%;z-index:3}
+.still .p2{left:6%;width:30%;z-index:2;bottom:11%}
+.still .p3{right:6%;width:30%;z-index:2;bottom:11%}
+.still .cap{position:absolute;left:var(--s4);bottom:var(--s3);right:var(--s4);display:flex;justify-content:space-between;gap:var(--s3)}
+.still .num{position:absolute;top:var(--s4);left:var(--s4);font-family:var(--f-latin);font-style:italic;font-size:20px;color:var(--ink-2)}
+
+/* customer strip (Swiss) */
+.cust{border-top:1px solid var(--ink)}
+.segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter)}
+.seg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:var(--s4) 0 var(--s4);cursor:pointer;color:var(--muted);min-height:64px}
+.seg b{font-weight:500;font-size:15px}
+.seg:hover{color:var(--ink)}
+.seg[aria-pressed="true"]{border-top-color:var(--ink);color:var(--ink)}
+.stats{border-top:1px solid var(--line);padding:var(--s5) 0 var(--s6);align-items:end;row-gap:var(--s4)}
+.stat{grid-column:span 2;display:flex;flex-direction:column;gap:6px}
+.stat.wide{grid-column:span 4}
+.stat .v{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.stat .v small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--ink-2);margin-left:3px}
+.stat.wide .v{font-size:20px}
+.next{grid-column:11/span 2;justify-self:end;background:none;border:0;border-bottom:1px solid var(--muted);padding:6px 0;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.next:hover{border-color:var(--ink);color:var(--ink)}
+
+/* section head */
+.sec{border-top:1px solid var(--ink);padding:var(--s7) 0 var(--s8)}
+.sec-idx{grid-column:1/span 2;margin:6px 0 0;line-height:1.7}
+.sec-body{grid-column:3/span 10;min-width:0}
+.sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);flex-wrap:wrap}
+h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3.1vw,40px);line-height:1.18;letter-spacing:-.025em}
+h2 i{font-family:var(--f-latin);color:var(--sage);font-weight:400}
+.controls{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3)}
+.mswitch{display:flex;border:1px solid var(--ink)}
+.mswitch button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;min-height:48px;padding:7px 16px;background:transparent;border:0;cursor:pointer;transition:background var(--t-hover),color var(--t-hover)}
+.mswitch button+button{border-left:1px solid var(--ink)}
+.mswitch button span{font-size:14px}
+.mswitch button small{font-family:var(--f-mono);font-size:10px;letter-spacing:.04em;opacity:.7}
+.mswitch button:hover{background:var(--tile)}
+.mswitch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.toggle{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+.toggle input{appearance:none;width:34px;height:18px;border:1px solid var(--ink);background:var(--paper);position:relative;cursor:pointer;margin:0;transition:background var(--t-hover)}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;background:var(--ink);transition:transform var(--t-hover) var(--ease)}
+.toggle input:checked{background:var(--sage-wash);border-color:var(--sage)}
+.toggle input:checked::after{transform:translateX(16px);background:var(--sage)}
+.desc{margin:var(--s4) 0 0;font-size:14px;line-height:1.7;color:var(--ink-2);max-width:68ch}
+.infobar{display:flex;justify-content:space-between;gap:var(--s3) var(--s5);flex-wrap:wrap;margin:var(--s5) 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--line);min-height:34px;align-items:flex-end}
+.infobar .chg{font-size:13px;color:var(--ink-2)}
+.infobar .chg b{font-weight:500;color:var(--sage-ink)}
+.note-m3{margin:0 0 var(--s4);font-size:12.5px;color:var(--muted)}
+.hits{font-size:13px;color:var(--sage-ink)}
+
+/* featured cards */
+.feat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s7) var(--gutter)}
+.card{display:flex;flex-direction:column;gap:var(--s3);text-align:left;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.tile{position:relative;display:block;aspect-ratio:4/5;background:var(--tile);overflow:hidden;transition:background var(--t-hover)}
+.tile svg{position:absolute;inset:6% 4% 0;width:92%;height:94%;transition:transform 480ms var(--ease)}
+.card:hover .tile{background:var(--tile-hover)}
+.card:hover .tile svg{transform:translateY(-4px) scale(1.025)}
+.card:hover .nm{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rank{position:absolute;top:10px;left:14px;font-family:var(--f-latin);font-size:28px;line-height:1}
+.tag{position:absolute;top:14px;right:14px;font-size:11px;letter-spacing:.02em;color:var(--sage-ink);border-bottom:1px solid currentColor;line-height:1.3}
+.tag.pop{color:var(--muted)}
+.tag.fill{color:var(--muted);border-bottom-style:dashed}
+.hitmark{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;font-size:12px;color:var(--paper);background:var(--sage)}
+.card.hit .tile{outline:1.5px solid var(--sage);outline-offset:-1.5px}
+.meta{display:grid;grid-template-rows:auto auto auto auto;row-gap:3px}
+.nm{font-size:15px;font-weight:500;line-height:1.4}
+.ai{font-size:12px;color:var(--muted)}
+.rs{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(13px*1.55*2 + 10px)}
+.mv{font-size:12px;color:var(--muted);min-height:18px}
+.mv.up,.mv.new{color:var(--sage-ink)}
+
+/* expand + rows */
+.more{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:var(--s7);padding:var(--s4) 0;background:none;border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font-size:14px}
+.more:hover{background:var(--tile)}
+.more .pm{font-family:var(--f-mono);font-size:16px;width:24px;text-align:center}
+.coll{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--t-move) var(--ease)}
+.coll.open{grid-template-rows:1fr}
+.coll>div{overflow:hidden;min-height:0}
+.row{display:grid;grid-template-columns:44px 64px minmax(0,1fr) minmax(0,1.5fr) 110px;column-gap:var(--s5);align-items:center;width:100%;padding:var(--s3) 0;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left}
+.row:hover{background:var(--tile)}
+.row .r{font-family:var(--f-latin);font-size:24px;line-height:1;padding-left:4px}
+.row .th{width:64px;height:64px;background:var(--tile);position:relative}
+.row .th svg{position:absolute;inset:4px;width:56px;height:56px}
+.row.hit .th{outline:1.5px solid var(--sage);outline-offset:-1.5px}
+.row .nmc{display:flex;flex-direction:column;min-width:0}
+.row .rsx{font-size:13px;color:var(--ink-2)}
+.row .mv{text-align:right;padding-right:4px}
+.prov{margin:var(--s5) 0 0}
+
+/* discovery */
+.disc .side{grid-column:1/span 3;display:flex;flex-direction:column;gap:var(--s4)}
+.disc .main{grid-column:4/span 9;min-width:0}
+.disc .feat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.disc .tile{background:var(--tile-sage);aspect-ratio:1/1}
+.disc .card:hover .tile{background:var(--tile-sage-hover)}
+.disc .row .th{background:var(--tile-sage)}
+.disc .row{grid-template-columns:44px 64px minmax(0,1fr) minmax(0,1.6fr)}
+.sidecopy{margin:0;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.sidestat{margin:0;padding-top:var(--s3);border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+
+/* compare teaser + footer */
+.teaser{border-top:1px solid var(--ink);padding:var(--s6) 0;align-items:baseline;row-gap:var(--s3)}
+.teaser p{grid-column:3/span 7;margin:0;font-size:14px;color:var(--ink-2)}
+.teaser a{grid-column:10/span 3;justify-self:end;font-size:14px;text-decoration:none;border-bottom:1px solid var(--sage);color:var(--sage-ink)}
+.foot{border-top:1px solid var(--line);padding:var(--s5) 0 var(--s7);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:var(--s3) var(--s6);flex-wrap:wrap}
+.foot p{margin:0;max-width:72ch}
+
+/* detail drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,30,28,.28);z-index:40;opacity:0;transition:opacity var(--t-fade)}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:41;background:var(--raised);border-left:1px solid var(--ink);overflow:auto;padding:var(--s5) var(--s6) var(--s7);transform:translateX(100%);transition:transform var(--t-move) var(--ease);display:flex;flex-direction:column;gap:var(--s4)}
+.drawer.on{transform:none}
+.drawer .x{align-self:flex-end;width:44px;height:44px;background:none;border:1px solid var(--line);cursor:pointer;font-size:18px}
+.drawer .x:hover{border-color:var(--ink)}
+.dtile{aspect-ratio:4/3;background:var(--tile);position:relative}
+.dtile svg{position:absolute;inset:6% 22% 0;width:56%;height:94%}
+.drawer h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.25}
+.drawer .full{margin:0;font-size:14px;line-height:1.7;padding:var(--s3) var(--s4);background:var(--paper);border-left:2px solid var(--sage)}
+.drawer dl{display:grid;grid-template-columns:auto 1fr;gap:8px var(--s5);margin:0;font-size:13.5px}
+.drawer dt{color:var(--muted)}
+.drawer dd{margin:0}
+.bar{height:4px;background:var(--line);margin-top:6px}
+.bar>span{display:block;height:4px;background:var(--sage)}
+.contrib{display:flex;flex-direction:column;gap:var(--s3);font-size:13px}
+.contrib .h{display:flex;justify-content:space-between;gap:var(--s3)}
+.hr{border:0;border-top:1px solid var(--line);margin:var(--s2) 0}
+
+@media (max-width:1080px){
+  .feat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .disc .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{grid-column:span 3}.stat.wide{grid-column:span 6}.next{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .hero .l,.hero .r,.sec-idx,.sec-body,.disc .side,.disc .main,.teaser p,.teaser a{grid-column:1/-1;justify-self:start}
+  .hero{padding-top:var(--s7)}
+  .sec-idx{margin-bottom:var(--s3)}
+  .segs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls{align-items:flex-start}
+  .feat{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s6)}
+  .feat>.card:first-child{grid-column:1/-1}
+  .feat>.card:first-child .tile{aspect-ratio:4/3}
+  .row{grid-template-columns:36px 56px minmax(0,1fr) 72px}
+  .row .rsx{display:none}
+  .row .th{width:56px;height:56px}.row .th svg{width:48px;height:48px}
+  .disc .row{grid-template-columns:36px 56px minmax(0,1fr)}
+  .drawer{top:auto;left:0;width:100%;max-height:88vh;border-left:0;border-top:1px solid var(--ink);transform:translateY(100%)}
+}
+@media (max-width:520px){
+  .mswitch{width:100%}.mswitch button{flex:1;padding:7px 10px}.mswitch button span{font-size:13px}
+  .stat{grid-column:span 6}.stat.wide{grid-column:1/-1}
+  .synbtn{font-size:11px;padding:5px 8px}
+  .logo{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="hl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".28" stop-color="#fff" stop-opacity=".07"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+  <radialGradient id="orb" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient>
+  <filter id="soft" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs></svg>
+
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#top">Your Next Basket</a>
+  <nav class="nav" aria-label="주 메뉴"><a href="#top" aria-current="page">추천 체험</a><a href="#teaser">장바구니 놀이터</a><a href="#teaser">추천 방식 비교</a><a href="#foot">데이터와 평가</a></nav>
+  <button class="synbtn" id="synbtn" type="button" aria-expanded="false" aria-controls="synpop">합성 데이터 데모</button>
+  <div class="synpop" id="synpop" hidden></div>
+</div></header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero g12" aria-labelledby="h1">
+      <div class="l">
+        <p class="eyebrow">Personalized grocery discovery</p>
+        <h1 id="h1">다음 장바구니에 담길 상품을, 지난 장보기에서 찾습니다.</h1>
+        <p class="lede">자주 사는 상품은 다시 담기 좋은 순서로, 아직 사 보지 않은 상품은 함께 구매하는 패턴으로 제안합니다. 모든 추천에는 고른 이유가 함께 표시됩니다.</p>
+        <div class="ctas"><a class="btn solid" href="#repeat">추천 체험하기 <span aria-hidden="true">↓</span></a><a class="btn" href="#teaser">어떻게 추천하나요</a></div>
+      </div>
+      <div class="r"><div class="still" id="still" aria-hidden="true"></div></div>
+    </section>
+
+    <section class="cust" aria-label="고객 선택">
+      <div class="segs" id="segs"></div>
+      <div class="stats g12" id="stats"></div>
+    </section>
+
+    <section class="sec g12" id="repeat" aria-labelledby="h-repeat">
+      <p class="sec-idx mono">01<br>다시 구매</p>
+      <div class="sec-body">
+        <div class="sec-top">
+          <h2 id="h-repeat">다시 구매할 상품 <i>Top 10</i></h2>
+          <div class="controls">
+            <div class="mswitch" id="mswitch" role="group" aria-label="추천 방식"></div>
+            <label class="toggle"><input type="checkbox" id="cmp"> 실제 다음 장바구니와 비교</label>
+          </div>
+        </div>
+        <p class="desc" id="mdesc"></p>
+        <div class="infobar"><span class="chg" id="chg" aria-live="polite"></span><span class="hits" id="hits"></span></div>
+        <p class="note-m3" id="note-m3" hidden></p>
+        <div class="feat" id="feat"></div>
+        <button class="more" id="more" type="button" aria-expanded="false" aria-controls="rest-wrap"><span id="more-t">Top 10 전체 보기 · 6–10위</span><span class="pm" id="more-pm" aria-hidden="true">+</span></button>
+        <div class="coll" id="rest-wrap"><div id="rest"></div></div>
+        <p class="prov mono" id="prov"></p>
+      </div>
+    </section>
+
+    <section class="sec disc g12" id="discover" aria-labelledby="h-disc">
+      <div class="side">
+        <p class="mono" style="margin:6px 0 0;line-height:1.7">02<br>새롭게 발견</p>
+        <h2 id="h-disc">함께 구매하는 상품</h2>
+        <p class="sidecopy">아직 사 본 적 없는 상품 중, 이 고객이 자주 사는 상품과 함께 담기는 상품을 골랐습니다.</p>
+        <p class="sidestat" id="dstat"></p>
+      </div>
+      <div class="main">
+        <div class="feat" id="dfeat"></div>
+        <button class="more" id="dmore" type="button" aria-expanded="false" aria-controls="drest-wrap"><span id="dmore-t">전체 보기 · 5–10위</span><span class="pm" id="dmore-pm" aria-hidden="true">+</span></button>
+        <div class="coll" id="drest-wrap"><div id="drest"></div></div>
+        <p class="prov mono" id="dprov"></p>
+      </div>
+    </section>
+
+    <section class="teaser g12" id="teaser" aria-label="더 알아보기">
+      <p class="mono" style="grid-column:1/span 2;margin:0">03<br>더 알아보기</p>
+      <p>추천 방식별 정확도와 다양성, 그리고 장바구니에 직접 담아 보는 놀이터는 다음 화면에서 볼 수 있습니다. 첫 화면에는 결과와 이유만 둡니다.</p>
+      <a href="#teaser">추천 방식 비교 →</a>
+    </section>
+
+    <footer class="foot" id="foot"></footer>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden></aside>
+
+<script>
+const D = /*__DATA__*/null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = id => { const p = D.products[String(id)]; return {id, name:p[0], aisle:p[1], dept:p[2], icon:p[3], pop:p[4]}; };
+
+/* D-023: user-facing model names; technical names are secondary */
+const MODEL = {
+  M1:{name:'구매 습관 기반', code:'M1 · 기본', desc:'이 고객이 지난 주문에서 자주, 그리고 최근에 산 상품일수록 위에 놓습니다. 가장 단순하고 설명하기 쉬운 방식이라 기본으로 사용합니다.'},
+  M3_B:{name:'구매 패턴 AI', code:'M3-B · LightGBM', desc:'구매 습관에 상품의 재구매율, 함께 구매하는 상품, 주문 주기 같은 신호를 더해 학습한 모델이 순서를 다시 매깁니다. 이유는 점수를 높인 요인으로 보여줍니다.'},
+  M0:{name:'인기 상품 기반', code:'M0 · 기준선', desc:'모든 고객에게 같은 목록입니다. 개인화가 어떤 차이를 만드는지 비교하기 위한 기준선입니다.'},
+  M2_cosine:{name:'함께 구매하는 상품', code:'M2 · 코사인 유사도'}
+};
+const SEG = [['loyal','자주 사는 단골'],['explorer','새로운 걸 찾는 고객'],['short','이제 막 시작한 고객'],['long','오래 이용한 고객']];
+const SOURCE_TAG = {personal:['다시 구매',''], item_cf:['함께 구매',''], popularity:['인기 상품','pop'], popularity_fallback:['보충 · 인기 상품','fill']};
+const FEAT = {up_m1_score:'구매 습관 점수', up_freq_ratio:'주문 포함 비율', up_freq:'구매 횟수', up_orders_since_last:'마지막 구매 시점', ctx_up_days_since_last:'마지막 구매 후 경과', ctx_up_gap_ratio:'평소 재구매 간격 대비', cf_score:'함께 구매 점수', cf_rank:'함께 구매 순위', p_popularity:'상품 인기도', p_repeat_buyer_rate:'재구매 고객 비율'};
+
+/* Card display rule (docs/design-system.md §6): drop score segments and parentheticals; the drawer shows the original. */
+const shortReason = r => r.split(' · ').filter(s => !/^(최근성 가중 )?추천 점수/.test(s)).map(s => s.replace(/\s*\([^)]*\)/g, '')).join(' · ');
+
+/* ---------- package graphics (minimal product still-life) ---------- */
+const TONE = {
+  ink:{body:'#2B2A27', side:'#1C1B19', cap:'#1C1B19', label:'#F3EEE4', text:'#1F1E1C'},
+  paper:{body:'#FBF9F5', side:'#E3DCCF', cap:'#2B2A27', label:'#2B2A27', text:'#F3EEE4'},
+  oat:{body:'#E0D3BE', side:'#CDBEA6', cap:'#2B2A27', label:'#FBF9F5', text:'#1F1E1C'},
+  sage:{body:'#A9BBA6', side:'#93A790', cap:'#2B2A27', label:'#FBF9F5', text:'#1F1E1C'},
+  clay:{body:'#D3BBA8', side:'#BFA38E', cap:'#2B2A27', label:'#FBF9F5', text:'#1F1E1C'}
+};
+const ICON_TONES = {beverage:['ink','sage'], dairy:['paper','oat'], household:['paper','sage'], frozen:['paper','ink'], breakfast:['oat','clay'], bakery:['oat','clay'], grain:['oat','paper'], baby_pet:['sage','oat'], snack:['clay','ink'], canned:['ink','clay'], sauce:['clay','ink'], meat:['paper','oat'], fruit:['sage','clay'], vegetable:['sage','oat']};
+function lines(name){
+  const words = name.split(' '), out = []; let cur = '';
+  for (const w of words){ if (!cur) cur = w; else if ((cur + ' ' + w).length <= 7) cur += ' ' + w; else { out.push(cur); cur = w; } }
+  if (cur) out.push(cur);
+  if (out.length > 2) return [out[0], out.slice(1).join(' ').slice(0, 7) + '…'];
+  return out.map(l => l.length > 8 ? l.slice(0, 7) + '…' : l);
+}
+function labelText(p, t, L){
+  const ls = lines(p.name), longest = Math.max(...ls.map(s => s.length));
+  const fs = Math.min(13, Math.max(8.5, (L.w - 12) / Math.max(longest, 3)));
+  const lh = fs * 1.25, cy = L.y + L.h / 2 - 5, y0 = cy - (ls.length - 1) * lh / 2;
+  return `<rect x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" fill="${t.label}"/>` +
+    ls.map((s, i) => `<text x="${L.x + L.w / 2}" y="${(y0 + i * lh).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Noto Serif KR,serif" font-weight="500" font-size="${fs.toFixed(1)}" fill="${t.text}">${esc(s)}</text>`).join('') +
+    `<line x1="${L.x + L.w / 2 - 8}" x2="${L.x + L.w / 2 + 8}" y1="${L.y + L.h - 15}" y2="${L.y + L.h - 15}" stroke="${t.text}" stroke-opacity=".5" stroke-width=".8"/>` +
+    `<text x="${L.x + L.w / 2}" y="${L.y + L.h - 7}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing=".6" fill="${t.text}" fill-opacity=".7">N°${p.id}</text>`;
+}
+function shape(icon, t){
+  const B = t.body, S = t.side, C = t.cap;
+  switch (icon){
+    case 'beverage': { const d = 'M84 132 Q84 110 104 102 V68 H136 V102 Q156 110 156 132 V260 Q156 268 148 268 H92 Q84 268 84 260 Z';
+      return {g:`<path d="${d}" fill="${B}"/><rect x="101" y="50" width="38" height="20" rx="2" fill="${C}"/><path d="${d}" fill="url(#hl)"/>`, L:{x:84,y:156,w:72,h:80}}; }
+    case 'dairy':
+      return {g:`<path d="M168 112 L188 100 V256 L168 268 Z" fill="${S}"/><path d="M120 80 L140 70 L188 100 L168 112 Z" fill="${S}"/><path d="M72 112 L120 80 L168 112 V268 H72 Z" fill="${B}"/><rect x="112" y="64" width="18" height="18" fill="${B}"/><path d="M72 112 L120 80 L168 112 V268 H72 Z" fill="url(#hl)"/><path d="M72 112 H168" stroke="${S}" stroke-width="1"/>`, L:{x:80,y:150,w:80,h:84}};
+    case 'breakfast':
+      return {g:`<path d="M166 72 L186 60 V256 L166 268 Z" fill="${S}"/><path d="M66 72 L86 60 H186 L166 72 Z" fill="${S}"/><rect x="66" y="72" width="100" height="196" fill="${B}"/><rect x="66" y="72" width="100" height="196" fill="url(#hl)"/>`, L:{x:74,y:138,w:84,h:90}};
+    case 'frozen':
+      return {g:`<path d="M176 158 L196 146 V256 L176 268 Z" fill="${S}"/><path d="M52 158 L72 146 H196 L176 158 Z" fill="${S}"/><rect x="52" y="158" width="124" height="110" fill="${B}"/><rect x="52" y="158" width="124" height="110" fill="url(#hl)"/>`, L:{x:62,y:172,w:104,h:76}};
+    case 'canned':
+      return {g:`<rect x="78" y="118" width="84" height="148" fill="${B}"/><ellipse cx="120" cy="266" rx="42" ry="6" fill="${B}"/><rect x="78" y="118" width="84" height="148" fill="url(#hl)"/><ellipse cx="120" cy="118" rx="42" ry="8" fill="${S}"/><ellipse cx="120" cy="118" rx="34" ry="5" fill="none" stroke="${B}" stroke-opacity=".5"/>`, L:{x:78,y:150,w:84,h:84}};
+    case 'sauce':
+      return {g:`<rect x="78" y="118" width="84" height="150" rx="18" fill="${B}"/><rect x="78" y="118" width="84" height="150" rx="18" fill="url(#hl)"/><rect x="84" y="94" width="72" height="28" rx="3" fill="${C}"/><path d="M84 102 H156 M84 110 H156" stroke="#fff" stroke-opacity=".12"/>`, L:{x:80,y:156,w:80,h:76}};
+    case 'snack':
+      return {g:`<path d="M74 86 H166 L160 262 H80 Z" fill="${B}"/><path d="M74 86 H166 L160 262 H80 Z" fill="url(#hl)"/><path d="M74 86 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 l6 8 l6 -8 V96 H74 Z" fill="${S}"/><rect x="80" y="256" width="80" height="12" fill="${S}"/>`, L:{x:86,y:140,w:68,h:84}};
+    case 'bakery':
+      return {g:`<rect x="70" y="112" width="100" height="156" fill="${B}"/><path d="M70 112 L78 92 H162 L170 112 Z" fill="${S}"/><path d="M78 92 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6" fill="none" stroke="${B}" stroke-width="1.2"/><rect x="70" y="112" width="100" height="156" fill="url(#hl)"/>`, L:{x:80,y:152,w:80,h:80}};
+    case 'grain': { const d = 'M70 122 Q66 100 86 92 L96 86 H144 L154 92 Q174 100 170 122 V262 Q170 268 162 268 H78 Q70 268 70 262 Z';
+      return {g:`<path d="${d}" fill="${B}"/><path d="${d}" fill="url(#hl)"/><path d="M96 86 Q120 96 144 86" fill="none" stroke="${S}" stroke-width="3"/><rect x="104" y="80" width="32" height="7" fill="${C}"/>`, L:{x:80,y:148,w:80,h:86}}; }
+    case 'baby_pet':
+      return {g:`<rect x="58" y="84" width="124" height="184" rx="4" fill="${B}"/><rect x="58" y="84" width="124" height="184" rx="4" fill="url(#hl)"/><rect x="58" y="84" width="124" height="20" fill="${S}"/>`, L:{x:70,y:138,w:100,h:92}};
+    case 'household':
+      return {g:`<rect x="84" y="102" width="72" height="166" rx="14" fill="${B}"/><rect x="84" y="102" width="72" height="166" rx="14" fill="url(#hl)"/><rect x="104" y="86" width="32" height="18" fill="${C}"/><rect x="112" y="60" width="16" height="28" fill="${C}"/><rect x="112" y="60" width="38" height="9" fill="${C}"/>`, L:{x:88,y:150,w:64,h:84}};
+    case 'meat':
+      return {g:`<rect x="44" y="196" width="152" height="72" rx="10" fill="${B}"/><ellipse cx="120" cy="226" rx="60" ry="22" fill="#B98F7C"/><ellipse cx="120" cy="226" rx="60" ry="22" fill="url(#orb)"/><rect x="44" y="196" width="152" height="72" rx="10" fill="url(#hl)"/><rect x="50" y="200" width="140" height="10" rx="4" fill="#fff" fill-opacity=".35"/>`, L:{x:116,y:212,w:72,h:50}};
+    case 'vegetable': {
+      const leaves = [[-26,104],[-12,92],[0,86],[12,92],[26,104]].map(([dx,ry],i)=>`<ellipse cx="${120+dx}" cy="${236-ry}" rx="${14 - Math.abs(dx)/6}" ry="${ry/2}" transform="rotate(${dx/2} ${120+dx} 236)" fill="${i%2?S:B}"/>`).join('');
+      return {g:`${leaves}<g opacity=".25">${leaves.replace(/fill="[^"]+"/g,'fill="url(#orb)"')}</g><path d="M106 236 L114 268 M120 236 V268 M134 236 L126 268" stroke="${S}" stroke-width="4"/><rect x="104" y="240" width="32" height="9" fill="#2B2A27"/>`, L:{x:146,y:118,w:74,h:46}, tag:true}; }
+    default: { /* fruit */
+      const orb = (cx, cy, r, f) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#orb)"/>`;
+      return {g:`${orb(150,232,34,S)}${orb(92,230,38,B)}${orb(124,196,34,B)}<path d="M124 162 q2 -8 8 -11" stroke="#2B2A27" stroke-width="2" fill="none"/>`, L:{x:146,y:110,w:74,h:46}, tag:true}; }
+  }
+}
+function pkg(p){
+  const pair = ICON_TONES[p.icon] || ['oat','clay'];
+  const t = TONE[pair[p.id % 2]];
+  const s = shape(p.icon, t);
+  const big = p.name.startsWith('대용량') ? 1.07 : p.name.startsWith('1인분') || p.name.startsWith('소포장') ? .92 : 1;
+  const tag = s.tag ? `<path d="M${s.L.x + 8} ${s.L.y + s.L.h / 2} L126 ${s.L.y + s.L.h + 22}" stroke="#6B675F" stroke-width=".8"/>` : '';
+  return `<svg viewBox="0 0 240 300" role="img" aria-label="${esc(p.name)} 패키지 그래픽"><ellipse cx="120" cy="271" rx="${74*big}" ry="7" fill="#1F1E1C" opacity=".16" filter="url(#soft)"/><g transform="translate(120 268) scale(${big}) translate(-120 -268)">${s.g}${tag}${labelText(p, s.tag ? TONE.paper : t, s.L)}</g></svg>`;
+}
+
+/* ---------- state ---------- */
+const bySeg = Object.fromEntries(SEG.map(([k]) => [k, D.customers.filter(c => c.segment === k)]));
+const st = {seg:'loyal', idx:0, model:'M1', prev:null, compare:false, open:false, dopen:false};
+const cust = () => bySeg[st.seg][st.idx];
+const nextSet = () => new Set(cust().next_basket.map(x => x.product_id));
+
+function header(){
+  $('synpop').innerHTML = `<b style="font-weight:500;color:var(--ink)">합성 데이터 데모</b><span>${esc(D.customer_note)}</span><span>${esc(D.score_note)}</span><span class="mono">${esc(D.manifest.dataset_version)} · manifest ${esc(D.manifest.created_at.slice(0,10))}</span>`;
+  $('synbtn').onclick = () => { const h = $('synpop').hidden; $('synpop').hidden = !h; $('synbtn').setAttribute('aria-expanded', String(h)); };
+}
+function still(){
+  const top = D.recs[cust().demo_id].repeat[st.model].slice(0, 3).map(r => P(r.product_id));
+  const order = [top[1], top[0], top[2]], cls = ['p2','p1','p3'];
+  $('still').innerHTML = `<span class="num">No. ${esc(cust().demo_id)}</span>` + order.map((p, i) => p ? `<div class="pk ${cls[i]}">${pkg(p)}</div>` : '').join('') +
+    `<div class="cap"><span class="mono">${esc(MODEL[st.model].name)} · 1–3위</span><span class="mono">${esc(top.map(p => p.name).join(' / '))}</span></div>`;
+}
+function custStrip(){
+  $('segs').innerHTML = SEG.map(([k, label], i) => `<button type="button" class="seg" aria-pressed="${st.seg === k}" data-seg="${k}"><span class="mono">0${i + 1}</span><b>${label}</b></button>`).join('');
+  document.querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { st.seg = b.dataset.seg; st.idx = 0; st.prev = null; renderAll(); });
+  const c = cust(), n = bySeg[st.seg].length;
+  const cats = c.top_categories.map(x => D.categories[String(x.department_id)]).join(' · ');
+  $('stats').innerHTML = `
+    <div class="stat"><span class="mono">지난 주문</span><span class="v">${c.n_past_orders}<small>회</small></span></div>
+    <div class="stat"><span class="mono">주문 간격 (중앙값)</span><span class="v">${c.median_interval_days}<small>일</small></span></div>
+    <div class="stat"><span class="mono">평균 장바구니</span><span class="v">${c.mean_basket_size.toFixed(1)}<small>개</small></span></div>
+    <div class="stat wide"><span class="mono">자주 담는 카테고리</span><span class="v">${esc(cats)}</span></div>
+    <button type="button" class="next" id="nextc">같은 유형의 다른 고객 (${st.idx + 1}/${n}) →</button>`;
+  $('nextc').onclick = () => { st.idx = (st.idx + 1) % n; st.prev = null; renderAll(); };
+}
+function marker(r, prevRank){
+  if (!prevRank) return ['', ''];
+  const b = prevRank[r.product_id];
+  if (b === undefined) return ['새로 들어옴', 'new'];
+  if (b > r.rank) return [`▲ ${b - r.rank}`, 'up'];
+  if (b < r.rank) return [`▼ ${r.rank - b}`, 'down'];
+  return ['같은 순위', ''];
+}
+function cardHTML(r, prevRank, sec, hits){
+  const p = P(r.product_id), [tg, tc] = SOURCE_TAG[r.source] || [r.source, ''], hit = hits && hits.has(r.product_id), [mv, mc] = marker(r, prevRank);
+  return `<button type="button" class="card${hit ? ' hit' : ''}" data-key="${sec}-${r.product_id}" data-open="${sec}:${r.rank}">
+    <span class="tile">${pkg(p)}<span class="rank">${r.rank}</span><span class="tag ${tc}">${sec === 'd' ? '처음 만나는 상품' : tg}</span>${hit ? '<span class="hitmark">✓ 실제로 담았어요</span>' : ''}</span>
+    <span class="meta"><span class="nm">${esc(p.name)}</span><span class="ai">${esc(p.dept)} · ${esc(p.aisle)}</span><span class="rs">${esc(shortReason(r.reason))}</span>${sec === 'r' ? `<span class="mv ${mc}">${mv}</span>` : ''}</span></button>`;
+}
+function rowHTML(r, prevRank, sec, hits){
+  const p = P(r.product_id), hit = hits && hits.has(r.product_id), [mv, mc] = marker(r, prevRank);
+  return `<button type="button" class="row${hit ? ' hit' : ''}" data-key="${sec}-${r.product_id}" data-open="${sec}:${r.rank}">
+    <span class="r">${r.rank}</span><span class="th">${pkg(p)}</span>
+    <span class="nmc"><span class="nm">${esc(p.name)}${hit ? ' <span style="font-size:12px;color:var(--sage-ink);font-weight:400">✓ 실제로 담았어요</span>' : ''}</span><span class="ai">${esc(p.dept)} · ${esc(p.aisle)}</span></span>
+    <span class="rsx">${esc(shortReason(r.reason))}</span>${sec === 'r' ? `<span class="mv ${mc}">${mv}</span>` : ''}</button>`;
+}
+function flip(scope, before){
+  if (reduce || !before) return;
+  scope.querySelectorAll('[data-key]').forEach(el => {
+    const n = el.getBoundingClientRect(); if (!n.width) return;
+    const o = before[el.dataset.key];
+    if (o) { const dx = o.left - n.left, dy = o.top - n.top;
+      if (Math.abs(dx) + Math.abs(dy) > 1) el.animate([{transform:`translate(${dx}px,${dy}px)`}, {transform:'none'}], {duration:420, easing:'cubic-bezier(.2,.7,.2,1)'}); }
+    else el.animate([{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}], {duration:360, delay:160, easing:'ease-out', fill:'backwards'});
+  });
+}
+function snapshot(scope){ const m = {}; scope.querySelectorAll('[data-key]').forEach(el => { const r = el.getBoundingClientRect(); if (r.width) m[el.dataset.key] = r; }); return m; }
+
+function renderRepeat(animate){
+  const sec = $('repeat'), before = animate ? snapshot(sec) : null;
+  const recs = D.recs[cust().demo_id].repeat, list = recs[st.model];
+  const prevList = st.prev ? recs[st.prev] : null, prevRank = prevList ? Object.fromEntries(prevList.map(r => [r.product_id, r.rank])) : null;
+  const hits = st.compare ? nextSet() : null;
+  $('mswitch').innerHTML = ['M1','M3_B','M0'].map(k => `<button type="button" aria-pressed="${st.model === k}" data-m="${k}"><span>${MODEL[k].name}</span><small>${MODEL[k].code}</small></button>`).join('');
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === st.model) return; st.prev = st.model; st.model = b.dataset.m; renderRepeat(true); still(); });
+  $('mdesc').textContent = MODEL[st.model].desc;
+  if (prevList){
+    const now = new Set(list.map(r => r.product_id)), out = prevList.filter(r => !now.has(r.product_id)).map(r => P(r.product_id).name);
+    const moved = list.filter(r => prevRank[r.product_id] !== undefined && prevRank[r.product_id] !== r.rank).length, added = list.filter(r => prevRank[r.product_id] === undefined).length;
+    $('chg').innerHTML = `‘${esc(MODEL[st.prev].name)}’ 대비 · 순위 변경 <b>${moved}</b> · 새로 들어옴 <b>${added}</b>${out.length ? ` · 빠짐: ${esc(out.join(', '))}` : ''}`;
+  } else $('chg').textContent = '추천 방식을 바꾸면 무엇이 달라졌는지 여기에 표시됩니다.';
+  $('hits').textContent = hits ? `추천 10개 중 ${list.filter(r => hits.has(r.product_id)).length}개를 실제로 담았어요 (합성 정답 ${hits.size}개)` : '';
+  const m3 = st.model === 'M3_B'; $('note-m3').hidden = !m3; if (m3) $('note-m3').textContent = D.metrics_notes[1];
+  $('feat').innerHTML = list.slice(0, 5).map(r => cardHTML(r, prevRank, 'r', hits)).join('');
+  $('rest').innerHTML = list.slice(5).map(r => rowHTML(r, prevRank, 'r', hits)).join('');
+  $('prov').textContent = `${list[0].provenance} · ${list[0].model_version} ✓ manifest 확인 · ${D.score_note}`;
+  bindOpen(sec, list, st.model);
+  flip(sec, before);
+}
+function renderDisc(){
+  const list = D.recs[cust().demo_id].discovery.M2_cosine;
+  $('dfeat').innerHTML = list.slice(0, 4).map(r => cardHTML(r, null, 'd', null)).join('');
+  $('drest').innerHTML = list.slice(4).map(r => rowHTML(r, null, 'd', null)).join('');
+  const depts = new Set(list.map(r => P(r.product_id).dept));
+  $('dstat').innerHTML = `이 목록 · 카테고리 <b style="font-weight:500">${depts.size}</b>종 · 이미 산 상품 제외`;
+  $('dprov').textContent = `${list[0].provenance} · ${list[0].model_version} ✓ manifest 확인 · ${MODEL.M2_cosine.code}`;
+  bindOpen($('discover'), list, 'M2_cosine');
+}
+function bindOpen(scope, list, model){ scope.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openDrawer(list[+b.dataset.open.split(':')[1] - 1], model, b)); }
+
+/* ---------- detail drawer ---------- */
+let lastFocus = null;
+function openDrawer(r, model, from){
+  lastFocus = from; const p = P(r.product_id), d = r.reason_detail, hits = nextSet();
+  let rows = '';
+  if (model === 'M1') rows = `<dt>지난 주문</dt><dd>${d.n_orders}번 중 ${d.freq}번 구매</dd><dt>마지막 구매</dt><dd>${d.orders_since_last === 1 ? '직전 주문' : d.orders_since_last + '번 전 주문'}</dd><dt>최근 가중치</dt><dd>λ ${d.lambda}</dd>`;
+  if (model === 'M0') rows = `<dt>전체 순위</dt><dd>${d.pop_rank}위</dd><dt>포함된 주문</dt><dd>${d.pop_count.toLocaleString()}건 (학습 고객)</dd>`;
+  if (model === 'M2_cosine') rows = `<dt>기여 상품</dt><dd>${esc(P(d.because_of).name)}</dd><dt>기여 비중</dt><dd>${Math.round(d.because_share * 100)}%</dd>`;
+  let contrib = '';
+  if (d.top_contributions){
+    const mx = Math.max(...d.top_contributions.map(c => c.value));
+    contrib = `<div class="contrib"><span class="mono">점수를 높인 요인 · ${esc(d.method)}</span>${d.top_contributions.map(c => `<div><div class="h"><span>${esc(FEAT[c.feature] || c.feature)} <span class="mono">${esc(c.feature)}</span></span><span class="mono">+${c.value.toFixed(2)}</span></div><div class="bar"><span style="width:${Math.round(c.value / mx * 100)}%"></span></div></div>`).join('')}<span style="font-size:12px;color:var(--muted)">점수를 높인 요인만 표시합니다. 막대는 이 상품 안에서의 상대 크기입니다.</span></div>`;
+  }
+  $('drawer').innerHTML = `<button class="x" type="button" id="dx" aria-label="닫기">×</button>
+    <div class="dtile" style="${model === 'M2_cosine' ? 'background:var(--tile-sage)' : ''}">${pkg(p)}</div>
+    <div><p class="mono" style="margin:0 0 6px">${esc(MODEL[model].name)} · ${r.rank}위</p><h3 id="d-title">${esc(p.name)}</h3><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${esc(p.dept)} · ${esc(p.aisle)}</p></div>
+    ${st.compare ? `<p style="margin:0;font-size:13px;color:${hits.has(p.id) ? 'var(--sage-ink)' : 'var(--muted)'}">${hits.has(p.id) ? '✓ 실제 다음 장바구니에 있었어요 (합성 정답)' : '실제 다음 장바구니에는 없었어요 (합성 정답)'}</p>` : ''}
+    <p class="mono" style="margin:var(--s2) 0 0">추천 이유 (원문)</p><p class="full">${esc(r.reason)}</p>
+    ${rows ? `<dl>${rows}</dl>` : ''}${contrib}
+    <hr class="hr"><dl><dt>추천 점수</dt><dd>${r.score.toFixed(2)} <span style="color:var(--muted)">(구매 확률 아님)</span></dd><dt>출처</dt><dd>${esc(r.provenance)}</dd><dt>모델 버전</dt><dd class="mono" style="color:var(--ink)">${esc(r.model_version)} ✓</dd></dl>`;
+  $('scrim').hidden = false; $('drawer').hidden = false;
+  requestAnimationFrame(() => { $('scrim').classList.add('on'); $('drawer').classList.add('on'); $('dx').focus(); });
+  $('dx').onclick = closeDrawer;
+}
+function closeDrawer(){
+  $('scrim').classList.remove('on'); $('drawer').classList.remove('on');
+  setTimeout(() => { $('scrim').hidden = true; $('drawer').hidden = true; }, reduce ? 0 : 420);
+  if (lastFocus) lastFocus.focus();
+}
+$('scrim').onclick = closeDrawer;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeDrawer(); });
+
+/* ---------- expanders ---------- */
+function expander(btn, wrap, label, key, openLabel, closedLabel){
+  btn.onclick = () => { st[key] = !st[key]; wrap.classList.toggle('open', st[key]); btn.setAttribute('aria-expanded', String(st[key])); $(label + '-t').textContent = st[key] ? openLabel : closedLabel; $(label + '-pm').textContent = st[key] ? '−' : '+'; };
+}
+expander($('more'), $('rest-wrap'), 'more', 'open', '접기', 'Top 10 전체 보기 · 6–10위');
+expander($('dmore'), $('drest-wrap'), 'dmore', 'dopen', '접기', '전체 보기 · 5–10위');
+$('cmp').onchange = e => { st.compare = e.target.checked; renderRepeat(false); };
+
+function footer(){
+  $('foot').innerHTML = `<p>${esc(D.customer_note)} ${esc(D.metrics_notes[0])} 이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터(${esc(D.manifest.dataset_version)})입니다.</p><p class="mono">manifest ${esc(D.manifest.created_at.slice(0,10))} · ${Object.values(D.manifest.models).map(esc).join(' · ')}</p>`;
+}
+function renderAll(){ custStrip(); still(); renderRepeat(false); renderDisc(); }
+header(); footer(); renderAll();
+</script>
