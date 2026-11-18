@@ -1,0 +1,164 @@
+{
+ "label": "vercel-m3-warm",
+ "url_kind": "remote",
+ "measured_at": "2026-11-18T08:18:00+00:00",
+ "first_request": {
+  "client_ms": 410.2,
+  "server_compute_ms": 77.69,
+  "request_index": 6,
+  "uptime_s": 113.61,
+  "fresh_instance": false,
+  "import_ms": 1328.0,
+  "artifact_load_ms": 347.2,
+  "rss_mb": 165.9,
+  "peak_rss_mb": 165.9,
+  "mode": "m3",
+  "platform": "vercel",
+  "region": "iad1",
+  "python": "3.12.16",
+  "source": "dummy"
+ },
+ "warm_sequential": {
+  "workers": 1,
+  "requests": 50,
+  "wall_s": 17.21,
+  "throughput_rps": 2.91,
+  "client_ms": {
+   "n": 50,
+   "p50": 328.5,
+   "p95": 425.3,
+   "max": 549.5
+  },
+  "server_compute_ms": {
+   "n": 50,
+   "p50": 78.6,
+   "p95": 83.8,
+   "max": 102.2
+  },
+  "instances": [
+   "eb10d1e8"
+  ],
+  "max_rss_mb": 167.5,
+  "max_peak_rss_mb": 167.5,
+  "candidates_median": 155
+ },
+ "concurrency": [
+  {
+   "workers": 1,
+   "requests": 100,
+   "wall_s": 34.86,
+   "throughput_rps": 2.87,
+   "client_ms": {
+    "n": 100,
+    "p50": 329.0,
+    "p95": 398.9,
+    "max": 1332.6
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 78.0,
+    "p95": 81.9,
+    "max": 141.9
+   },
+   "instances": [
+    "eb10d1e8"
+   ],
+   "max_rss_mb": 170.6,
+   "max_peak_rss_mb": 170.6,
+   "candidates_median": 147
+  },
+  {
+   "workers": 5,
+   "requests": 100,
+   "wall_s": 8.69,
+   "throughput_rps": 11.51,
+   "client_ms": {
+    "n": 100,
+    "p50": 427.8,
+    "p95": 545.0,
+    "max": 631.5
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 163.9,
+    "p95": 270.9,
+    "max": 380.0
+   },
+   "instances": [
+    "0678a6ca",
+    "2965b448",
+    "d61e6cc4",
+    "eb10d1e8"
+   ],
+   "max_rss_mb": 205.3,
+   "max_peak_rss_mb": 205.3,
+   "candidates_median": 146
+  },
+  {
+   "workers": 10,
+   "requests": 100,
+   "wall_s": 4.56,
+   "throughput_rps": 21.94,
+   "client_ms": {
+    "n": 100,
+    "p50": 431.3,
+    "p95": 551.9,
+    "max": 665.1
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 174.1,
+    "p95": 292.2,
+    "max": 407.3
+   },
+   "instances": [
+    "0678a6ca",
+    "2965b448",
+    "6640d89f",
+    "9e0255d5",
+    "d61e6cc4",
+    "eb10d1e8"
+   ],
+   "max_rss_mb": 205.5,
+   "max_peak_rss_mb": 205.5,
+   "candidates_median": 147
+  },
+  {
+   "workers": 20,
+   "requests": 100,
+   "wall_s": 5.72,
+   "throughput_rps": 17.48,
+   "client_ms": {
+    "n": 100,
+    "p50": 478.7,
+    "p95": 4950.7,
+    "max": 5718.6
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 202.5,
+    "p95": 380.9,
+    "max": 450.5
+   },
+   "instances": [
+    "0678a6ca",
+    "2965b448",
+    "2fb83af4",
+    "3061b3b1",
+    "45edce87",
+    "6640d89f",
+    "82325d7a",
+    "9483c617",
+    "9dcb8450",
+    "9e0255d5",
+    "a8f79681",
+    "d61e6cc4",
+    "eb10d1e8",
+    "f65692c0"
+   ],
+   "max_rss_mb": 205.8,
+   "max_peak_rss_mb": 205.8,
+   "candidates_median": 146
+  }
+ ]
+}

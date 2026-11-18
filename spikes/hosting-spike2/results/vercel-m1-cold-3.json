@@ -1,0 +1,46 @@
+{
+ "label": "vercel-m1-cold-3",
+ "url_kind": "remote",
+ "measured_at": "2026-11-18T09:28:54+00:00",
+ "first_request": {
+  "client_ms": 2551.4,
+  "server_compute_ms": 37.65,
+  "request_index": 1,
+  "uptime_s": 0.22,
+  "fresh_instance": true,
+  "import_ms": 1153.3,
+  "artifact_load_ms": 50.7,
+  "rss_mb": 96.8,
+  "peak_rss_mb": 96.8,
+  "mode": "m1",
+  "platform": "vercel",
+  "region": "iad1",
+  "python": "3.12.16",
+  "source": "dummy"
+ },
+ "warm_sequential": {
+  "workers": 1,
+  "requests": 10,
+  "wall_s": 2.7,
+  "throughput_rps": 3.71,
+  "client_ms": {
+   "n": 10,
+   "p50": 265.8,
+   "p95": 293.6,
+   "max": 293.6
+  },
+  "server_compute_ms": {
+   "n": 10,
+   "p50": 13.3,
+   "p95": 14.8,
+   "max": 14.8
+  },
+  "instances": [
+   "95cc0a35"
+  ],
+  "max_rss_mb": 97.7,
+  "max_peak_rss_mb": 97.7,
+  "candidates_median": 61
+ },
+ "concurrency": []
+}

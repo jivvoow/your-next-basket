@@ -1,0 +1,143 @@
+{
+ "label": "local-m3",
+ "url_kind": "local",
+ "measured_at": "2026-11-18T08:11:55+00:00",
+ "first_request": {
+  "client_ms": 162.1,
+  "server_compute_ms": 131.19,
+  "request_index": 2,
+  "uptime_s": 12.77,
+  "fresh_instance": false,
+  "import_ms": 1277.6,
+  "artifact_load_ms": 209.7,
+  "rss_mb": 141.1,
+  "peak_rss_mb": 148.1,
+  "mode": "m3",
+  "platform": "local",
+  "region": null,
+  "python": "3.13.16",
+  "source": "dummy"
+ },
+ "warm_sequential": {
+  "workers": 1,
+  "requests": 100,
+  "wall_s": 8.16,
+  "throughput_rps": 12.26,
+  "client_ms": {
+   "n": 100,
+   "p50": 79.3,
+   "p95": 93.3,
+   "max": 121.5
+  },
+  "server_compute_ms": {
+   "n": 100,
+   "p50": 76.5,
+   "p95": 90.6,
+   "max": 118.1
+  },
+  "instances": [
+   "491b21be"
+  ],
+  "max_rss_mb": 145.8,
+  "max_peak_rss_mb": 153.1,
+  "candidates_median": 148
+ },
+ "concurrency": [
+  {
+   "workers": 1,
+   "requests": 100,
+   "wall_s": 7.97,
+   "throughput_rps": 12.54,
+   "client_ms": {
+    "n": 100,
+    "p50": 79.1,
+    "p95": 85.0,
+    "max": 95.4
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 76.2,
+    "p95": 81.8,
+    "max": 86.0
+   },
+   "instances": [
+    "491b21be"
+   ],
+   "max_rss_mb": 148.4,
+   "max_peak_rss_mb": 155.8,
+   "candidates_median": 147
+  },
+  {
+   "workers": 5,
+   "requests": 100,
+   "wall_s": 8.42,
+   "throughput_rps": 11.88,
+   "client_ms": {
+    "n": 100,
+    "p50": 420.3,
+    "p95": 517.6,
+    "max": 550.9
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 366.1,
+    "p95": 461.7,
+    "max": 497.6
+   },
+   "instances": [
+    "491b21be"
+   ],
+   "max_rss_mb": 175.4,
+   "max_peak_rss_mb": 183.9,
+   "candidates_median": 146
+  },
+  {
+   "workers": 10,
+   "requests": 100,
+   "wall_s": 9.16,
+   "throughput_rps": 10.92,
+   "client_ms": {
+    "n": 100,
+    "p50": 902.2,
+    "p95": 1171.7,
+    "max": 1301.7
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 654.2,
+    "p95": 941.2,
+    "max": 1038.9
+   },
+   "instances": [
+    "491b21be"
+   ],
+   "max_rss_mb": 195.4,
+   "max_peak_rss_mb": 212.7,
+   "candidates_median": 147
+  },
+  {
+   "workers": 20,
+   "requests": 100,
+   "wall_s": 8.7,
+   "throughput_rps": 11.5,
+   "client_ms": {
+    "n": 100,
+    "p50": 1682.3,
+    "p95": 2322.0,
+    "max": 2524.2
+   },
+   "server_compute_ms": {
+    "n": 100,
+    "p50": 620.5,
+    "p95": 1103.8,
+    "max": 1297.2
+   },
+   "instances": [
+    "491b21be"
+   ],
+   "max_rss_mb": 199.7,
+   "max_peak_rss_mb": 216.3,
+   "candidates_median": 146
+  }
+ ]
+}
