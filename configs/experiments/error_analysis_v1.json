@@ -1,0 +1,57 @@
+{
+  "name": "error_analysis_v1",
+  "phase": "3-9",
+  "decisions": ["D-028 follow-up 1 (A)", "D-005a", "D-016", "D-019"],
+  "fixed_before_running": true,
+  "registered": "2026-11-18, definitions fixed before the analysis is run",
+  "models": "Train 20% development models, identical to c4_scale_v1 level 20 (M0, M1 lambda 0.8, M2_discovery cosine+recency, M3_B fixed params)",
+  "population": "all validation users (13,213); Test untouched",
+  "analyses": {
+    "1_segments": {
+      "groupings": {
+        "history_bin": "number of prior orders (existing harness bins)",
+        "basket_bin": "target basket size (existing harness bins)",
+        "target_mix": "target basket = all repeat / mixed / all new",
+        "variety": "user's distinct products / history lines, tercile (low = re-buys the same things, high = varied)",
+        "cadence": "user's median days between past orders: <=7 / 8-14 / 15-29 / 30 (capped)"
+      },
+      "metrics": ["ndcg@10", "recall@10"],
+      "ci": "normal approximation 1.96*sd/sqrt(n) (descriptive)"
+    },
+    "2_failures": {
+      "definition": "a user fails for a model when NDCG@10 == 0 (no target item in the top 10)",
+      "models": ["M1", "M3_B"],
+      "types": {
+        "F1_all_new": "target has no repeat item - a repeat-only list cannot hit (structural for repeat models)",
+        "F2_near_miss": "best-ranked target repeat item is at rank 11-20 in the model's full ranking (ranking problem)",
+        "F3_far_miss": "best-ranked target repeat item is at rank 21-50",
+        "F4_weak_signal": "best-ranked target repeat item is below rank 50 (weak history signal)"
+      },
+      "full_ranking": "M1: all history items by recency-weighted score (score desc, product_id asc); M3_B: all candidates by model score",
+      "profile": "history length, target size, new-item share, purchase count and recency of the best target repeat item"
+    },
+    "3_popularity": {
+      "buckets": "product popularity rank from the 20% train history: top 1% / 1-10% / 10-50% / 50-100% / unseen in train history",
+      "report": "share of recommendations and of target items per bucket; hit rate = captured target items / target items, per bucket and model"
+    },
+    "4_new_items": {
+      "population": "target items that are new for the user (never bought before)",
+      "states": {
+        "cold": "product never bought in the 20% train history (no co-purchase signal at all)",
+        "candidate_miss": "not cold, but not in the model's top-100 candidates (M2: cosine top_n 100; M3: conditional top 100)",
+        "ranking_miss": "in the top-100 candidates but not in the top 10",
+        "hit": "in the top 10"
+      },
+      "also": "recall on unknown-category items (missing aisle/department)"
+    },
+    "5_cold_start_simulation": {
+      "population": "validation users with >= 6 prior orders",
+      "truncate_to_first_k_orders": [1, 2, 3, 5],
+      "compare_with": "the same users with their full history",
+      "models": ["M0", "M1", "M2_discovery", "M3_B"],
+      "limitation": "the target is still the real next order after the FULL history, so the time gap is larger than for a real new customer"
+    }
+  },
+  "classification": "each finding is recorded as improvable (data/model change could address it) or structural (current data/model design cannot)",
+  "outputs": "reports/phase3/10_error_analysis.json (local only, D-004); qualitative summary in docs/experiment-log.md"
+}
