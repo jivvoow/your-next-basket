@@ -1,0 +1,49 @@
+{
+  "frozen": true,
+  "name": "final_v1",
+  "phase": "3-10",
+  "frozen_at": "2026-11-18",
+  "decisions": ["D-017", "D-028 follow-up 2 (A)", "D-005a", "D-013", "D-015", "D-016", "D-019", "D-006"],
+  "statement": "Configuration frozen BEFORE any Test access. After the single Test run nothing below (models, features, candidates, evaluation) is changed; improvements go to a new pre-registered version.",
+  "data": {
+    "split": "configs/data.json (salt ynb-split-v1, 80/10/10); Kaggle-test users excluded",
+    "data_config_sha256": "9b547dc1c04ca1fc (prefix; full hash recorded by the prepare run)",
+    "processed_manifest_sha256": "65e5c3f84c6a157b (prefix; full hash recorded by the prepare run)"
+  },
+  "training": {"fit_pct": 100, "fit_population": "all Train users (history before their target order + their target labels for M3-B)"},
+  "models": {
+    "M0": {"what": "popularity (distinct orders) on Train history", "ties": "product_id ascending"},
+    "M1": {"what": "personal recency-weighted frequency", "lambda": 0.8, "fallback": "M0 ranking"},
+    "M2_discovery": {"what": "item-CF cosine + recency weighting, exclude already-bought items (D-019 V3)", "min_support": 30, "n_neighbors": 100, "lambda": 0.8, "fallback": "M0 ranking"},
+    "M3_B": {
+      "what": "LightGBM LambdaRank, version B (history context features), D-016",
+      "params": {"learning_rate": 0.1, "num_leaves": 31, "min_data_in_leaf": 50},
+      "params_source": "selected on the Train 20% inner validation (05_m3); NOT re-tuned at 100% (D-028 follow-up 2)",
+      "num_boost_round": 1000,
+      "early_stopping_rounds": 50,
+      "inner_split": {"salt": "ynb-inner-v1", "train_pct": 80, "population": "Train 100%"},
+      "candidates": "all history items + conditional item-CF top 100 (min_support 30, n_neighbors 100), D-015",
+      "features": ["up_m1_score", "up_freq", "up_orders_since_last", "up_freq_ratio", "up_in_history", "p_popularity", "p_repeat_buyer_rate", "p_aisle_id", "p_department_id", "p_is_unknown", "u_n_orders", "u_mean_basket", "u_median_interval", "u_capped_share", "src_personal", "src_item_cf", "cf_score", "cf_rank",
+                   "ctx_u_mode_dow", "ctx_u_mode_dow_share", "ctx_u_mode_hour_bucket", "ctx_p_share_at_user_dow", "ctx_p_share_at_user_hour", "ctx_up_days_since_last", "ctx_up_mean_gap_days", "ctx_up_gap_ratio"],
+      "fallback": "M0 ranking"
+    }
+  },
+  "evaluation": {
+    "split": "test (our 10% customer-hash split; all test users)",
+    "k": 10,
+    "metrics": ["ndcg@10", "recall@10", "recall_repeat@10", "recall_new@10", "precision@10", "hit@10"],
+    "primary": {"repeat_models": "ndcg@10", "M2_discovery": "recall_new@10"},
+    "aggregation": "per-user macro average, binary relevance, recall denominator = target size (D-006)",
+    "ci": "customer bootstrap 95%, n_boot 1000, seed 0",
+    "paired": {"pairs": ["M1 - M0", "M3_B - M1", "M3_B - M0"], "metrics": ["ndcg@10", "recall@10"], "plus": "M2_discovery - M0 on recall_new@10"},
+    "segments": {"history_bin": "harness bins", "basket_bin": "harness bins", "target_mix": "all repeat / mixed / all new",
+                 "variety": "distinct/lines tercile within the evaluated population", "cadence": "median past interval <=7 / 8-14 / 15-29 / 30"},
+    "beyond_accuracy": ["catalog_coverage", "share_of_recs_in_top1pct_popular"],
+    "reference": "the same final models are also evaluated on validation (allowed) to report the validation-test gap"
+  },
+  "procedure": {
+    "prepare": "verify freeze (clean git tree, this file committed), confirm Test never accessed, run leakage checks on the Test pipeline (no Test labels read), train final models, record artifact hashes, evaluate on validation",
+    "test": "only if prepare passed: re-verify config/code/artifact hashes, evaluate Test ONCE, write a lock file; a second run is refused",
+    "lock": "reports/phase3/test_done.lock"
+  }
+}
