@@ -1,0 +1,194 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import type { ModelKey, Product, RecItem } from '../data/types';
+import { FEATURE_LABEL, MODEL_INFO } from '../lib/models';
+import { PackageGraphic } from './PackageGraphic';
+
+export interface DrawerTarget {
+  item: RecItem;
+  model: ModelKey;
+  returnFocus: HTMLElement | null;
+}
+
+interface Props {
+  target: DrawerTarget | null;
+  products: Map<number, Product>;
+  compare: boolean;
+  hits: Set<number>;
+  onClose: () => void;
+}
+
+function DetailRows({ item, model, products }: { item: RecItem; model: ModelKey; products: Map<number, Product> }) {
+  const d = item.reason_detail;
+  const rows: [string, string][] = [];
+  if (model === 'M1' && d.n_orders !== undefined) {
+    rows.push(['지난 주문', `${d.n_orders}번 중 ${d.freq}번 구매`]);
+    rows.push(['마지막 구매', d.orders_since_last === 1 ? '직전 주문' : `${d.orders_since_last}번 전 주문`]);
+    rows.push(['최근 가중치', `λ ${d.lambda}`]);
+  }
+  if (model === 'M0' && d.pop_rank !== undefined) {
+    rows.push(['전체 순위', `${d.pop_rank}위`]);
+    rows.push(['포함된 주문', `${(d.pop_count ?? 0).toLocaleString('ko-KR')}건 (학습 고객)`]);
+  }
+  if (model === 'M2_cosine' && d.because_of !== undefined) {
+    rows.push(['기여 상품', products.get(d.because_of)?.name ?? String(d.because_of)]);
+    rows.push(['기여 비중', `${Math.round((d.because_share ?? 0) * 100)}%`]);
+  }
+  if (!rows.length) return null;
+  return (
+    <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[13.5px]">
+      {rows.map(([k, v]) => (
+        <div key={k} className="contents">
+          <dt className="text-muted">{k}</dt>
+          <dd className="m-0">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Contributions({ item }: { item: RecItem }) {
+  const cs = item.reason_detail.top_contributions;
+  if (!cs?.length) return null;
+  const max = Math.max(...cs.map((c) => c.value));
+  return (
+    <div className="flex flex-col gap-3 text-[13px]">
+      <span className="meta">점수를 높인 요인 · {item.reason_detail.method}</span>
+      {cs.map((c) => (
+        <div key={c.feature}>
+          <div className="flex justify-between gap-3">
+            <span>
+              {FEATURE_LABEL[c.feature] ?? c.feature} <span className="meta">{c.feature}</span>
+            </span>
+            <span className="meta">+{c.value.toFixed(2)}</span>
+          </div>
+          <div className="mt-1.5 h-1 bg-line" aria-hidden="true">
+            <span className="block h-1 bg-sage" style={{ width: `${Math.round((c.value / max) * 100)}%` }} />
+          </div>
+        </div>
+      ))}
+      <span className="text-xs text-muted">점수를 높인 요인만 표시합니다. 막대는 이 상품 안에서의 상대 크기입니다.</span>
+    </div>
+  );
+}
+
+export function DetailDrawer({ target, products, compare, hits, onClose }: Props) {
+  const panel = useRef<HTMLDivElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!target) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+      if (e.key === 'Tab' && panel.current) {
+        // keep focus inside the dialog
+        const f = panel.current.querySelectorAll<HTMLElement>('button, [href], [tabindex]:not([tabindex="-1"])');
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (!first || !last) return;
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    const back = target.returnFocus;
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      back?.focus({ preventScroll: true });
+    };
+  }, [target, onClose]);
+
+  const item = target?.item;
+  const product = item ? products.get(item.product_id) : undefined;
+  return (
+    <AnimatePresence>
+      {target && item && product && (
+        <>
+          <motion.div
+            key="scrim"
+            className="fixed inset-0 z-40 bg-[rgba(31,30,28,0.28)]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.32 }}
+            onClick={onClose}
+          />
+          <motion.div
+            key="panel"
+            ref={panel}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="detail-title"
+            className="fixed inset-x-0 bottom-0 z-[41] flex max-h-[88vh] flex-col gap-4 overflow-auto border-t border-ink bg-raised px-5 pb-12 pt-5 md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[min(460px,100%)] md:border-l md:border-t-0 md:px-8"
+            initial={{ opacity: 0.9, x: 0, y: 40 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.32, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            <button
+              ref={closeBtn}
+              type="button"
+              onClick={onClose}
+              aria-label="닫기"
+              className="size-11 self-end border border-line bg-transparent text-lg transition-colors hover:border-ink"
+            >
+              ×
+            </button>
+            <div className={`relative aspect-[4/3] shrink-0 ${target.model === 'M2_cosine' ? 'bg-tile-sage' : 'bg-tile'}`}>
+              <PackageGraphic product={product} className="absolute left-[22%] top-[6%] h-[94%] w-[56%]" />
+            </div>
+            <div>
+              <p className="meta m-0 mb-1.5">
+                {MODEL_INFO[target.model].name} · {item.rank}위
+              </p>
+              <h2 id="detail-title" className="m-0 font-display text-[28px] font-medium leading-tight tracking-[-0.02em]">
+                {product.name}
+              </h2>
+              <p className="m-0 mt-1 text-[13px] text-muted">
+                {product.department} · {product.aisle}
+              </p>
+            </div>
+            {compare && (
+              <p className={`m-0 text-[13px] ${hits.has(product.product_id) ? 'text-sage-ink' : 'text-muted'}`}>
+                {hits.has(product.product_id) ? '✓ 실제 다음 장바구니에 있었어요 (합성 정답)' : '실제 다음 장바구니에는 없었어요 (합성 정답)'}
+              </p>
+            )}
+            <div>
+              <p className="meta m-0 mb-2">추천 이유 (원문)</p>
+              <p className="m-0 border-l-2 border-sage bg-paper px-4 py-3 text-sm leading-[1.7]" data-testid="detail-reason">
+                {item.reason}
+              </p>
+            </div>
+            <DetailRows item={item} model={target.model} products={products} />
+            <Contributions item={item} />
+            <hr className="my-1 border-0 border-t border-line" />
+            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[13.5px]">
+              <dt className="text-muted">추천 점수</dt>
+              <dd className="m-0">
+                {item.score.toFixed(2)} <span className="text-muted">(구매 확률 아님)</span>
+              </dd>
+              <dt className="text-muted">출처</dt>
+              <dd className="m-0">{item.provenance}</dd>
+              <dt className="text-muted">모델 버전</dt>
+              <dd className="meta m-0 text-ink" data-testid="detail-version">
+                {item.model_version} ✓
+              </dd>
+            </dl>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}

@@ -1,0 +1,153 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { DataProvider } from '../src/data/DataContext';
+import { loadVerifiedData } from '../src/data/loader';
+import type { AppData } from '../src/data/types';
+import { shortReason } from '../src/lib/reasons';
+import Home, { HomeView } from '../src/pages/Home';
+import { fetcherFrom, realFiles, withJson } from './fixtures';
+
+let data: AppData;
+beforeAll(async () => {
+  data = await loadVerifiedData(fetcherFrom(realFiles()));
+});
+
+const renderHome = () =>
+  render(
+    <MemoryRouter>
+      <HomeView data={data} />
+    </MemoryRouter>,
+  );
+
+const modelButton = (name: RegExp) => within(screen.getByRole('group', { name: '추천 방식' })).getByRole('button', { name });
+
+describe('Home — model switch keeps list, reasons and version in sync', () => {
+  it.each([
+    ['M1', /구매 습관 기반/],
+    ['M3_B', /구매 패턴 AI/],
+    ['M0', /인기 상품 기반/],
+  ] as const)('%s: each card opens the record reason and the manifest version', async (key, label) => {
+    const user = userEvent.setup();
+    renderHome();
+    if (key !== 'M1') await user.click(modelButton(label));
+    expect(modelButton(label)).toHaveAttribute('aria-pressed', 'true');
+
+    const recs = data.recs.D01!.repeat[key];
+    const version = data.manifest.models[key]!.model_version;
+    expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(version);
+
+    for (const r of recs.slice(0, 5)) {
+      const name = data.products.get(r.product_id)!.name;
+      const card = screen.getByRole('button', { name: `${r.rank}위 ${name}, 이유 자세히 보기` });
+      await user.click(card);
+      const dialog = await screen.findByRole('dialog');
+      expect(within(dialog).getByTestId('detail-reason').textContent).toBe(r.reason);
+      expect(within(dialog).getByTestId('detail-version')).toHaveTextContent(version);
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+      expect(card).toHaveFocus(); // focus returns to the card that opened the panel
+    }
+  });
+
+  it('summarises what changed after a switch and shows the M1≈M3 note only for M3-B', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    expect(screen.queryByText(data.metricsNotes[1]!)).toBeNull();
+    await user.click(modelButton(/구매 패턴 AI/));
+    expect(screen.getByTestId('change-summary')).toHaveTextContent('‘구매 습관 기반’ 대비');
+    expect(screen.getByText(data.metricsNotes[1]!)).toBeInTheDocument();
+  });
+});
+
+describe('Home — all 10 items stay in sync across customers and models', () => {
+  it('cards/rows show each record in rank order with its short reason and version, for one customer per segment', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    await user.click(screen.getByRole('button', { name: /Top 10 전체 보기/ }));
+    for (const seg of ['자주 사는 단골', '새로운 걸 찾는 고객', '이제 막 시작한 고객', '오래 이용한 고객']) {
+      await user.click(screen.getByRole('button', { name: new RegExp(seg) }));
+      const id = screen.getByRole('button', { name: /같은 유형의 다른 고객/ }).textContent!.match(/현재 고객 (D\d+)/)![1]!;
+      for (const [key, label] of [['M1', /구매 습관 기반/], ['M3_B', /구매 패턴 AI/], ['M0', /인기 상품 기반/]] as const) {
+        await user.click(modelButton(label));
+        const recs = data.recs[id]!.repeat[key];
+        const shown = Array.from(document.querySelectorAll('#repeat [aria-label$="이유 자세히 보기"]'));
+        expect(shown.map((el) => el.getAttribute('aria-label'))).toEqual(recs.map((r) => `${r.rank}위 ${data.products.get(r.product_id)!.name}, 이유 자세히 보기`));
+        shown.forEach((el, i) => expect(el.textContent).toContain(shortReason(recs[i]!.reason)));
+        expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(data.manifest.models[key]!.model_version);
+      }
+    }
+  });
+
+  it('links to the side-by-side comparison for the current customer and model', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    expect(screen.getByRole('link', { name: '기본 방식과 나란히 보기 →' })).toHaveAttribute('href', '/compare?c=D01&m=M3_B');
+    await user.click(modelButton(/인기 상품 기반/));
+    expect(screen.getByRole('link', { name: '기본 방식과 나란히 보기 →' })).toHaveAttribute('href', '/compare?c=D01&m=M0');
+  });
+});
+
+describe('Home — compare toggle', () => {
+  it('is OFF by default and shows hits only when turned on', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    const toggle = screen.getByRole('checkbox', { name: '실제 다음 장바구니와 비교' });
+    expect(toggle).not.toBeChecked();
+    expect(screen.queryAllByText('✓ 실제로 담았어요')).toHaveLength(0);
+    await user.click(toggle);
+    const hits = new Set(data.customers[0]!.next_basket.map((x) => x.product_id));
+    const expected = data.recs.D01!.repeat.M1.filter((r) => hits.has(r.product_id)).length;
+    expect(screen.getByTestId('hit-summary')).toHaveTextContent(`추천 10개 중 ${expected}개`);
+  });
+});
+
+describe('Home — keyboard', () => {
+  it('model buttons and the Top 10 expander work with the keyboard', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    modelButton(/구매 습관 기반/).focus();
+    await user.tab();
+    expect(modelButton(/구매 패턴 AI/)).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(modelButton(/구매 패턴 AI/)).toHaveAttribute('aria-pressed', 'true');
+
+    const more = screen.getByRole('button', { name: /Top 10 전체 보기/ });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    more.focus();
+    await user.keyboard(' ');
+    expect(more).toHaveAttribute('aria-expanded', 'true');
+  });
+});
+
+describe('Home gate — never renders unverified recommendations', () => {
+  it('shows the blocking screen and no product when verification fails', async () => {
+    const tampered = withJson(realFiles(), 'recommendations.json', (o) => (o.by_customer.D01.repeat.M1[0].reason = '조작된 이유'), false);
+    render(
+      <MemoryRouter>
+        <DataProvider fetcher={fetcherFrom(tampered)}>
+          <Home />
+        </DataProvider>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('추천 데이터를 확인할 수 없어 화면을 표시하지 않습니다.')).toBeInTheDocument();
+    expect(screen.queryByText('조작된 이유')).toBeNull();
+    expect(screen.queryByText('그래놀라')).toBeNull();
+    expect(screen.queryAllByRole('button', { name: /이유 자세히 보기/ })).toHaveLength(0);
+  });
+
+  it('shows the load-error screen with retry when a file is missing', async () => {
+    const f = realFiles();
+    f.delete('neighbors.json');
+    render(
+      <MemoryRouter>
+        <DataProvider fetcher={fetcherFrom(f)}>
+          <Home />
+        </DataProvider>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText('데이터를 불러오지 못했습니다.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '다시 시도' })).toBeInTheDocument();
+  });
+});

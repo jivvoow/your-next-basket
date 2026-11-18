@@ -1,0 +1,47 @@
+/* Design tokens — docs/design-system.md §1–3, §8–9. Light is the shipped theme in Phase 4-5.
+   Dark values are defined for the later component-check page but NOT applied automatically
+   (opt-in via data-theme="dark") until they are visually verified. */
+:root {
+  color-scheme: light;
+  --paper: #F6F2EA;
+  --raised: #FBF9F5;
+  --tile: #EFEAE0;
+  --tile-hover: #E8E1D4;
+  --tile-sage: #E4EBE2;
+  --tile-sage-hover: #DAE3D7;
+  --ink: #1F1E1C;
+  --ink-2: #3A3834;
+  --muted: #6B675F;
+  --line: #D9D2C5;
+  --sage: #4F6B52;
+  --sage-ink: #3E5641;
+  --sage-wash: #E4EBE2;
+
+  --f-display: 'Noto Serif KR', serif;
+  --f-latin: 'Instrument Serif', serif;
+  --f-ui: 'IBM Plex Sans KR', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --gutter: 24px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-hover: 220ms;
+  --t-fade: 320ms;
+  --t-move: 420ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171614;
+  --raised: #1E1D1B;
+  --tile: #22211E;
+  --tile-hover: #2A2925;
+  --tile-sage: #1F2620;
+  --tile-sage-hover: #253026;
+  --ink: #EEEAE2;
+  --ink-2: #CFCAC0;
+  --muted: #A39E94;
+  --line: #3A3833;
+  --sage: #9DBA9F;
+  --sage-ink: #B5CDB6;
+  --sage-wash: #253026;
+}

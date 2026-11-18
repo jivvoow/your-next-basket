@@ -307,7 +307,7 @@ const SOURCE_TAG = {personal:['다시 구매',''], item_cf:['함께 구매',''],
 const FEAT = {up_m1_score:'구매 습관 점수', up_freq_ratio:'주문 포함 비율', up_freq:'구매 횟수', up_orders_since_last:'마지막 구매 시점', ctx_up_days_since_last:'마지막 구매 후 경과', ctx_up_gap_ratio:'평소 재구매 간격 대비', cf_score:'함께 구매 점수', cf_rank:'함께 구매 순위', p_popularity:'상품 인기도', p_repeat_buyer_rate:'재구매 고객 비율'};
 
 /* Card display rule (docs/design-system.md §6): drop score segments and parentheticals; the drawer shows the original. */
-const shortReason = r => r.split(' · ').filter(s => !/^(최근성 가중 )?추천 점수/.test(s)).map(s => s.replace(/\s*\([^)]*\)/g, '')).join(' · ');
+const shortReason = r => r.split(' · ').filter(s => !/^(최근성 가중 )?추천 점수/.test(s)).map(s => s.replace(/\s+\([^)]*\)/g, '')).join(' · ');
 
 /* ---------- package graphics (minimal product still-life) ---------- */
 const TONE = {

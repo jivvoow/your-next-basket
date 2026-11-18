@@ -1,0 +1,52 @@
+# EXAMPLE ONLY — not active (it is not under .github/workflows). Enabling CI/CD requires owner approval (D-024 ③).
+# Runs the same Python publication gate that `npm run build` runs locally.
+name: frontend-ci
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: '3.13'
+      - name: Python deps
+        run: python -m pip install -r requirements-lock.txt
+      - name: Synthetic data + pipeline (no real data exists in CI)
+        run: python -u scripts/run_synthetic_pipeline.py
+      - name: Export synthetic serving artifacts
+        run: python -u scripts/export_serving.py --dataset synthetic
+      - name: Python tests (incl. publication gate tests)
+        run: python -m pytest -q
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Frontend install
+        working-directory: frontend
+        run: npm ci
+      - name: Typecheck + unit tests
+        working-directory: frontend
+        env:
+          YNB_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          npm run data:stage
+          npm run typecheck
+          npm test
+      - name: Build (prebuild re-runs the gate)
+        working-directory: frontend
+        env:
+          YNB_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          retention-days: 7
