@@ -54,14 +54,14 @@ test('Top 10 expander reveals ranks 6–10', async ({ page }) => {
   await expect(page.getByRole('dialog').getByTestId('detail-reason')).toHaveText(recs.D01!.repeat.M1![5]!.reason);
 });
 
-test('discovery expander reveals ranks 5–10 (regression: rows were invisible)', async ({ page }) => {
+test('discovery expander reveals ranks 6–10 (regression: rows were invisible)', async ({ page }) => {
   const more = page.locator('[aria-controls="disc-rest"]');
   await more.click();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
   const d = recs.D01!.discovery.M2_cosine;
-  const row5 = page.getByRole('button', { name: `5위 ${nameOf(d[4]!.product_id)}, 이유 자세히 보기`, exact: true });
-  await expect(row5).toBeVisible();
-  expect(await row5.evaluate((e) => getComputedStyle(e).visibility)).toBe('visible');
+  const row6 = page.getByRole('button', { name: `6위 ${nameOf(d[5]!.product_id)}, 이유 자세히 보기`, exact: true });
+  await expect(row6).toBeVisible();
+  expect(await row6.evaluate((e) => getComputedStyle(e).visibility)).toBe('visible');
 });
 
 test('compare-with-real-basket toggle is off by default and counts hits when on', async ({ page }) => {

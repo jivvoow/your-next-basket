@@ -66,7 +66,7 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
   it('cards/rows show each record in rank order with its short reason and version, for one customer per segment', async () => {
     const user = userEvent.setup();
     renderHome();
-    await user.click(screen.getByRole('button', { name: /Top 10 전체 보기/ }));
+    await user.click(within(document.getElementById('repeat')!).getByRole('button', { name: /Top 10 전체 보기/ }));
     for (const seg of ['자주 사는 단골', '새로운 걸 찾는 고객', '이제 막 시작한 고객', '오래 이용한 고객']) {
       await user.click(within(screen.getByRole('group', { name: '고객 유형' })).getByRole('button', { name: new RegExp(seg) }));
       const shownName = screen.getByTestId('profile-title').textContent!.match(/고객 \d+/)![0];
@@ -194,7 +194,7 @@ describe('Home — keyboard', () => {
     await user.keyboard('{Enter}');
     expect(modelButton(/구매 패턴 AI/)).toHaveAttribute('aria-pressed', 'true');
 
-    const more = screen.getByRole('button', { name: /Top 10 전체 보기/ });
+    const more = within(document.getElementById('repeat')!).getByRole('button', { name: /Top 10 전체 보기/ });
     expect(more).toHaveAttribute('aria-expanded', 'false');
     more.focus();
     await user.keyboard(' ');
