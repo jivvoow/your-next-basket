@@ -30,6 +30,53 @@
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
   --radius-none: 0;
+
+  /* ---- Typography scale (docs/design-system.md §2). Change a size here and every use follows.
+     Headings carry their own line-height and letter-spacing; use them with `font-display`.
+     Body sizes set font-size only (line-height is inherited, as before tokenisation). ---- */
+  --text-display: clamp(36px, 4.3vw, 62px);      /* Home hero h1 */
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 500;
+  --text-page: clamp(32px, 3.8vw, 52px);         /* h1 of /compare and placeholder pages */
+  --text-page--line-height: 1.15;
+  --text-page--letter-spacing: -0.03em;
+  --text-page--font-weight: 500;
+  --text-section: clamp(28px, 3.1vw, 40px);      /* Home section h2 */
+  --text-section--line-height: 1.18;
+  --text-section--letter-spacing: -0.025em;
+  --text-section--font-weight: 500;
+  --text-status: clamp(28px, 3.4vw, 40px);       /* loading / error / blocked screens */
+  --text-status--line-height: 1.25;
+  --text-status--letter-spacing: -0.02em;
+  --text-status--font-weight: 500;
+  --text-subsection: clamp(24px, 2.6vw, 32px);   /* /compare section h2 */
+  --text-subsection--line-height: 1.25;
+  --text-subsection--letter-spacing: -0.02em;
+  --text-subsection--font-weight: 500;
+  --text-panel: 28px;                             /* detail panel product name */
+  --text-panel--line-height: 1.25;
+  --text-panel--letter-spacing: -0.02em;
+  --text-panel--font-weight: 500;
+  --text-stat: 26px;                              /* customer stat numbers */
+  --text-stat--line-height: 1.25;
+  --text-stat--letter-spacing: -0.02em;
+  --text-stat--font-weight: 500;
+  --text-stat-label: 20px;                        /* customer favourite categories */
+  --text-stat-label--line-height: 1.25;
+  --text-stat-label--letter-spacing: -0.02em;
+  --text-stat-label--font-weight: 500;
+
+  --text-rank: 28px;    /* rank numeral on product cards (font-latin) */
+  --text-logo: 22px;    /* logo, mobile */
+  --text-logo-lg: 26px; /* logo, >= 520px */
+  --text-body: 15px;    /* product names, body copy */
+  --text-detail: 13.5px;/* detail panel facts */
+  --text-small: 13px;   /* reasons, controls, summaries */
+  --text-note: 12.5px;  /* secondary notes */
+  --text-caption: 12px; /* column headers */
+  --text-tag: 11px;     /* card tags */
+  --text-micro: 10px;   /* model codes under switch labels */
 }
 
 @layer base {
@@ -77,7 +124,7 @@
   .switch:checked::after { transform: translateX(16px); background: var(--sage); }
 
   /* product tile: graphic lift on card hover */
-  .tile-graphic { transition: transform 480ms var(--ease); }
+  .tile-graphic { transition: transform var(--t-graphic) var(--ease); }
   .group:hover .tile-graphic { transform: translateY(-4px) scale(1.025); }
 }
 

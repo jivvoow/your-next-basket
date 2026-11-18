@@ -23,8 +23,8 @@ export function ModelSwitch({ value, onChange, options = REPEAT_MODELS, label = 
               i ? 'border-l border-ink' : ''
             } ${on ? 'bg-ink text-paper' : 'bg-transparent hover:bg-tile'}`}
           >
-            <span className="text-[13px] sm:text-sm">{MODEL_INFO[m].name}</span>
-            <small className="font-mono text-[10px] tracking-[0.04em] opacity-70">{MODEL_INFO[m].code}</small>
+            <span className="text-small sm:text-sm">{MODEL_INFO[m].name}</span>
+            <small className="font-mono text-micro tracking-[0.04em] opacity-70">{MODEL_INFO[m].code}</small>
           </button>
         );
       })}

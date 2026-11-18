@@ -216,3 +216,21 @@
   - M2 이유가 “‘유기농 버터’**을(를)** 구매한 고객이…”처럼 조사를 병기한 형태로 나온다.
   - 고치려면 export(`explain` 템플릿)에서 받침에 맞는 조사를 고르도록 해야 한다. 화면에서 고치면 아티팩트와 화면이 달라지므로 화면에서는 고치지 않는다.
   - 고치면 아티팩트를 다시 만들고 model_version은 유지된다. 이유 문자열은 모델 입력이 아니기 때문이다. 다만 recommendations.json의 해시가 바뀌므로 manifest를 다시 만들어야 한다.
+
+## 12. 코드에서 디자인을 바꾸는 곳 (D-026, 2026-11-18 구조 정리)
+localhost에서 `cd frontend && npm run dev` → http://localhost:5173 (저장하면 바로 반영). 데스크톱·모바일(개발자 도구 375px) 함께 확인.
+
+| 바꾸고 싶은 것 | 파일 |
+|---|---|
+| 색, 글꼴 패밀리, 거터 | `frontend/src/design/tokens.css` |
+| 글자 크기·행간·자간 (제목 `text-display/page/section/subsection/status/panel/stat`, 본문 `text-body/small/note/caption/tag/micro/detail`) | `frontend/src/index.css`의 `@theme` |
+| 애니메이션 시간·곡선 (CSS와 Motion 공통) | `frontend/src/design/motion.ts` |
+| 버튼, 텍스트 링크, 토글, 섹션 번호·머리, 펼치기 | `frontend/src/components/ui/` (`Button`, `TextLink`, `Toggle`, `SectionHeader`, `Expander`) |
+| 홈 섹션별 레이아웃 | `frontend/src/components/home/` (`HomeHero`, `RepeatSection`, `DiscoverySection`, `ExploreMore`) + 고객 선택 `components/CustomerPicker.tsx` |
+| 상품 카드·목록 행 / 상세 패널 / 모델 버튼 | `components/ProductCard.tsx` / `DetailDrawer.tsx` / `ModelSwitch.tsx` |
+| 패키지 그래픽 | `components/PackageGraphic.tsx` |
+| 비교 페이지 | `pages/Compare.tsx` + `components/compare/RankColumn.tsx` |
+| 장바구니 놀이터 | `pages/Playground.tsx` + `components/playground/` (`ProductSearch`, `BasketPanel`, `BasketRecList`) — 계산은 `lib/basketRecs.ts`(골든 테스트 대상, 화면 수정 시 건드리지 않음) |
+| 로딩·검증 실패·오류 화면 | `components/StatusScreens.tsx` |
+
+데이터 검증(`data/loader.ts`, `lib/verifyReason.ts`)과 추천 계산 로직은 화면 파일과 분리되어 있어 디자인 수정이 안전장치에 영향을 주지 않는다.

@@ -23,10 +23,8 @@
   --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --gutter: 24px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --t-hover: 220ms;
-  --t-fade: 320ms;
-  --t-move: 420ms;
+  /* Animation timing (--t-hover, --t-fade, --t-move, --t-graphic, --ease) is defined once in
+     src/design/motion.ts and written onto <html> at start-up, so CSS and Motion never disagree. */
 }
 
 :root[data-theme="dark"] {

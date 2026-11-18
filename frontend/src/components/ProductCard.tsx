@@ -1,14 +1,9 @@
 import { motion } from 'motion/react';
+import { LAYOUT_TRANSITION } from '../design/motion';
 import type { Product, RecItem } from '../data/types';
 import { SOURCE_TAG } from '../lib/models';
 import { moveAria, moveLabel, shortReason, type Move } from '../lib/reasons';
 import { PackageGraphic } from './PackageGraphic';
-
-export const LAYOUT_TRANSITION = {
-  layout: { duration: 0.42, ease: [0.2, 0.7, 0.2, 1] as const },
-  opacity: { duration: 0.36, delay: 0.16, ease: 'easeOut' as const },
-  y: { duration: 0.36, delay: 0.16, ease: 'easeOut' as const },
-};
 
 interface Props {
   item: RecItem;
@@ -61,18 +56,18 @@ export function ProductCard({ item, product, section, move, hit, isNew, onOpen, 
         } ${hit ? 'outline outline-[1.5px] -outline-offset-[1.5px] outline-sage' : ''}`}
       >
         <PackageGraphic product={product} className="tile-graphic absolute left-[4%] top-[6%] h-[94%] w-[92%]" />
-        <span className="absolute left-3.5 top-2.5 font-latin text-[28px] leading-none" aria-hidden="true">
+        <span className="absolute left-3.5 top-2.5 font-latin text-rank leading-none" aria-hidden="true">
           {item.rank}
         </span>
-        <span className={`absolute right-3.5 top-3.5 text-[11px] leading-tight tracking-[0.02em] ${tagClass[tag.tone]}`}>{tag.label}</span>
+        <span className={`absolute right-3.5 top-3.5 text-tag leading-tight tracking-[0.02em] ${tagClass[tag.tone]}`}>{tag.label}</span>
         {hit && <span className="absolute inset-x-0 bottom-0 bg-sage px-3.5 py-2 text-xs text-paper">✓ 실제로 담았어요</span>}
       </span>
       <span className="grid gap-[3px]">
-        <span className="text-[15px] font-medium leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{product.name}</span>
+        <span className="text-body font-medium leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{product.name}</span>
         <span className="text-xs text-muted">
           {product.department} · {product.aisle}
         </span>
-        <span className="reason-clamp mt-2 border-t border-line pt-2.5 text-[13px] leading-[1.55] text-ink-2">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
+        <span className="reason-clamp mt-2 border-t border-line pt-2.5 text-small leading-[1.55] text-ink-2">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
         {section === 'repeat' && <MoveText move={move} />}
       </span>
     </motion.button>
@@ -105,7 +100,7 @@ export function RankRow({ item, product, section, move, hit, isNew, onOpen, reas
         <PackageGraphic product={product} className="absolute inset-1 size-12 md:size-14" />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="text-[15px] font-medium">
+        <span className="text-body font-medium">
           {product.name}
           {hit && <span className="ml-1.5 text-xs font-normal text-sage-ink">✓ 실제로 담았어요</span>}
         </span>
@@ -113,7 +108,7 @@ export function RankRow({ item, product, section, move, hit, isNew, onOpen, reas
           {product.department} · {product.aisle}
         </span>
       </span>
-      <span className="hidden text-[13px] text-ink-2 md:block">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
+      <span className="hidden text-small text-ink-2 md:block">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
       {!disc && (
         <span className="pr-1 text-right">
           <MoveText move={move} />

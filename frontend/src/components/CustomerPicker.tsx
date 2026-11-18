@@ -27,7 +27,7 @@ export function CustomerPicker({ data, segment, customer, index, count, onSegmen
             }`}
           >
             <span className="meta">0{i + 1}</span>
-            <b className="text-[15px] font-medium">{s.label}</b>
+            <b className="text-body font-medium">{s.label}</b>
           </button>
         ))}
       </div>
@@ -37,12 +37,12 @@ export function CustomerPicker({ data, segment, customer, index, count, onSegmen
         <Stat label="평균 장바구니" value={customer.mean_basket_size.toFixed(1)} unit="개" />
         <div className="col-span-12 flex flex-col gap-1.5 lg:col-span-4">
           <span className="meta">자주 담는 카테고리</span>
-          <span className="font-display text-xl font-medium leading-tight tracking-[-0.02em]">{cats}</span>
+          <span className="font-display text-stat-label">{cats}</span>
         </div>
         <button
           type="button"
           onClick={onNext}
-          className="col-span-12 justify-self-start whitespace-nowrap border-0 border-b border-muted bg-transparent px-0 py-1.5 text-[13px] text-ink-2 transition-colors hover:border-ink hover:text-ink lg:col-span-2 lg:justify-self-end"
+          className="col-span-12 justify-self-start whitespace-nowrap border-0 border-b border-muted bg-transparent px-0 py-1.5 text-small text-ink-2 transition-colors hover:border-ink hover:text-ink lg:col-span-2 lg:justify-self-end"
         >
           같은 유형의 다른 고객 ({index + 1}/{count}) →<span className="sr-only">, 현재 고객 {customer.demo_id}</span>
         </button>
@@ -55,9 +55,9 @@ function Stat({ label, value, unit }: { label: string; value: string | number; u
   return (
     <div className="col-span-6 flex flex-col gap-1.5 sm:col-span-4 lg:col-span-2">
       <span className="meta">{label}</span>
-      <span className="font-display text-[26px] font-medium leading-tight tracking-[-0.02em]">
+      <span className="font-display text-stat">
         {value}
-        <small className="ml-0.5 font-sans text-[13px] font-normal text-ink-2">{unit}</small>
+        <small className="ml-0.5 font-sans text-small font-normal text-ink-2">{unit}</small>
       </span>
     </div>
   );

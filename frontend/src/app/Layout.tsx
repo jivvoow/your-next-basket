@@ -40,7 +40,7 @@ function SyntheticNotice() {
       {open && (
         <div
           id="synthetic-notice"
-          className="absolute right-0 top-[calc(100%+10px)] z-30 flex w-[min(360px,calc(100vw-32px))] flex-col gap-2 border border-ink bg-raised px-5 py-4 text-[13px] text-ink-2"
+          className="absolute right-0 top-[calc(100%+10px)] z-30 flex w-[min(360px,calc(100vw-32px))] flex-col gap-2 border border-ink bg-raised px-5 py-4 text-small text-ink-2"
         >
           <b className="font-medium text-ink">합성 데이터 데모</b>
           <span>이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터입니다. 화면의 결과는 실제 추천 성능이 아닙니다.</span>
@@ -88,7 +88,7 @@ export function Layout() {
       </a>
       <header className="sticky top-0 z-20 border-b border-ink bg-paper/95 backdrop-blur-sm">
         <div className="wrap flex h-16 items-center justify-between gap-6">
-          <Link to="/" className="whitespace-nowrap font-latin text-[22px] tracking-[-0.01em] no-underline sm:text-[26px]">
+          <Link to="/" className="whitespace-nowrap font-latin text-logo tracking-[-0.01em] no-underline sm:text-logo-lg">
             Your Next Basket
           </Link>
           <nav aria-label="주 메뉴" className="hidden gap-7 text-sm md:flex">
@@ -105,7 +105,7 @@ export function Layout() {
           </nav>
           <SyntheticNotice />
         </div>
-        <nav aria-label="주 메뉴 (모바일)" className="wrap flex gap-5 overflow-x-auto border-t border-line text-[13px] md:hidden">
+        <nav aria-label="주 메뉴 (모바일)" className="wrap flex gap-5 overflow-x-auto border-t border-line text-small md:hidden">
           {NAV.map((n) => (
             <NavLink
               key={n.to}

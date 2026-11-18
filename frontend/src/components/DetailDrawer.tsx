@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef } from 'react';
+import { PANEL_TRANSITION, SCRIM_TRANSITION } from '../design/motion';
 import type { ModelKey, Product, RecItem } from '../data/types';
 import { FEATURE_LABEL, MODEL_INFO } from '../lib/models';
 import { PackageGraphic } from './PackageGraphic';
@@ -38,7 +39,7 @@ function DetailRows({ item, model, products }: { item: RecItem; model: ModelKey;
   }
   if (!rows.length) return null;
   return (
-    <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[13.5px]">
+    <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-detail">
       {rows.map(([k, v]) => (
         <div key={k} className="contents">
           <dt className="text-muted">{k}</dt>
@@ -54,7 +55,7 @@ function Contributions({ item }: { item: RecItem }) {
   if (!cs?.length) return null;
   const max = Math.max(...cs.map((c) => c.value));
   return (
-    <div className="flex flex-col gap-3 text-[13px]">
+    <div className="flex flex-col gap-3 text-small">
       <span className="meta">점수를 높인 요인 · {item.reason_detail.method}</span>
       {cs.map((c) => (
         <div key={c.feature}>
@@ -124,7 +125,7 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.32 }}
+            transition={SCRIM_TRANSITION}
             onClick={onClose}
           />
           <motion.div
@@ -137,7 +138,7 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
             initial={{ opacity: 0.9, x: 0, y: 40 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
-            transition={{ duration: 0.32, ease: [0.2, 0.7, 0.2, 1] }}
+            transition={PANEL_TRANSITION}
           >
             <button
               ref={closeBtn}
@@ -155,15 +156,15 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
               <p className="meta m-0 mb-1.5">
                 {MODEL_INFO[target.model].name} · {item.rank}위
               </p>
-              <h2 id="detail-title" className="m-0 font-display text-[28px] font-medium leading-tight tracking-[-0.02em]">
+              <h2 id="detail-title" className="m-0 font-display text-panel">
                 {product.name}
               </h2>
-              <p className="m-0 mt-1 text-[13px] text-muted">
+              <p className="m-0 mt-1 text-small text-muted">
                 {product.department} · {product.aisle}
               </p>
             </div>
             {compare && (
-              <p className={`m-0 text-[13px] ${hits.has(product.product_id) ? 'text-sage-ink' : 'text-muted'}`}>
+              <p className={`m-0 text-small ${hits.has(product.product_id) ? 'text-sage-ink' : 'text-muted'}`}>
                 {hits.has(product.product_id) ? '✓ 실제 다음 장바구니에 있었어요 (합성 정답)' : '실제 다음 장바구니에는 없었어요 (합성 정답)'}
               </p>
             )}
@@ -184,7 +185,7 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
               </>
             )}
             <hr className="my-1 border-0 border-t border-line" />
-            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[13.5px]">
+            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-detail">
               <dt className="text-muted">추천 점수</dt>
               <dd className="m-0">
                 {item.score.toFixed(2)} <span className="text-muted">(구매 확률 아님)</span>

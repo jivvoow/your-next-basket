@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { RankColumn } from '../components/compare/RankColumn';
 import { ModelSwitch } from '../components/ModelSwitch';
+import { SectionHeader } from '../components/ui/SectionHeader';
+import { TextLink } from '../components/ui/TextLink';
+import { Toggle } from '../components/ui/Toggle';
 import { VerifiedGate } from '../components/VerifiedGate';
 import type { AppData, CI, MetricKey, ModelKey, RepeatModel } from '../data/types';
 import { ciVerdict, fmt3, fmtSigned, pct, sideBySide, type Verdict } from '../lib/compare';
@@ -41,18 +45,6 @@ const pairLabel = (k: string) =>
     .map((m) => MODEL_INFO[m as ModelKey]?.name ?? m)
     .join(' − ');
 
-function SectionHead({ index, title, id, children }: { index: string; title: string; id: string; children?: React.ReactNode }) {
-  return (
-    <div className="mb-6">
-      <p className="meta m-0 mb-2">{index}</p>
-      <h2 id={id} className="m-0 font-display text-[clamp(24px,2.6vw,32px)] font-medium leading-tight tracking-[-0.02em]">
-        {title}
-      </h2>
-      {children && <div className="mt-3 max-w-[68ch] text-sm leading-[1.7] text-ink-2">{children}</div>}
-    </div>
-  );
-}
-
 export function CompareView({ data }: { data: AppData }) {
   const [params, setParams] = useSearchParams();
   const ids = data.customers.map((c) => c.demo_id);
@@ -76,27 +68,27 @@ export function CompareView({ data }: { data: AppData }) {
     <div className="wrap pb-16">
       <header className="border-b border-line pb-8 pt-12 md:pt-16">
         <p className="meta m-0 mb-3">추천 방식 비교</p>
-        <h1 className="m-0 font-display text-[clamp(32px,3.8vw,52px)] font-medium leading-[1.15] tracking-[-0.03em]">추천 방식 비교</h1>
-        <p className="m-0 mt-4 max-w-[68ch] text-[15px] leading-[1.75] text-ink-2">
+        <h1 className="m-0 font-display text-page">추천 방식 비교</h1>
+        <p className="m-0 mt-4 max-w-[68ch] text-body leading-[1.75] text-ink-2">
           같은 고객에게 방식마다 무엇을 추천하는지 나란히 보고, 합성 데이터 평가 결과를 확인합니다.
         </p>
-        <p className="m-0 mt-3 max-w-[68ch] border-l-2 border-sage pl-3 text-[13px] text-ink-2" role="note">
+        <p className="m-0 mt-3 max-w-[68ch] border-l-2 border-sage pl-3 text-small text-ink-2" role="note">
           {m.notes[0]} 실제 데이터 성능은 공개하지 않으며, 프로젝트의 최종 평가는 아직 진행 전입니다.
         </p>
       </header>
 
       {/* 1. same customer side by side */}
       <section aria-labelledby="sbs" className="border-b border-ink py-10">
-        <SectionHead index="01" title="같은 고객, 다른 방식" id="sbs">
+        <SectionHeader index="01" title="같은 고객, 다른 방식" id="sbs">
           기본 방식(구매 습관 기반)과 다른 방식의 Top 10을 나란히 놓습니다. 표시는 기본 방식 대비 순위 변화입니다.
-        </SectionHead>
+        </SectionHeader>
         <div className="mb-6 flex flex-wrap items-end gap-x-8 gap-y-4">
-          <label className="flex flex-col gap-1.5 text-[13px] text-ink-2">
+          <label className="flex flex-col gap-1.5 text-small text-ink-2">
             고객
             <select
               value={cid}
               onChange={(e) => update({ c: e.target.value })}
-              className="min-h-11 min-w-[240px] border border-ink bg-paper px-3 text-[15px] text-ink"
+              className="min-h-11 min-w-[240px] border border-ink bg-paper px-3 text-body text-ink"
             >
               {SEGMENTS.map((g) => (
                 <optgroup key={g.key} label={g.label}>
@@ -111,17 +103,16 @@ export function CompareView({ data }: { data: AppData }) {
               ))}
             </select>
           </label>
-          <div className="flex flex-col gap-1.5 text-[13px] text-ink-2">
+          <div className="flex flex-col gap-1.5 text-small text-ink-2">
             <span id="target-label">비교할 방식</span>
             <ModelSwitch value={target} onChange={(mm) => update({ m: mm })} options={TARGETS} label="비교할 방식" />
           </div>
-          <label className="flex min-h-11 cursor-pointer select-none items-center gap-2.5 text-[13px] text-ink-2">
-            <input type="checkbox" className="switch" checked={answers} onChange={(e) => setAnswers(e.target.checked)} />
+          <Toggle checked={answers} onChange={setAnswers} className="min-h-11">
             실제 다음 장바구니와 비교
-          </label>
+          </Toggle>
         </div>
 
-        <p className="m-0 mb-4 text-[13px] text-ink-2" aria-live="polite" data-testid="sbs-summary">
+        <p className="m-0 mb-4 text-small text-ink-2" aria-live="polite" data-testid="sbs-summary">
           {customer.demo_id} ({segLabel(customer.segment)}) · 겹치는 상품 <b className="font-medium">{s.overlap}</b>/10 · 같은 순위{' '}
           <b className="font-medium">{s.sameRank}</b> · 순위 다름 <b className="font-medium">{s.rankChanged}</b> · {MODEL_INFO[target].name}에만 있음{' '}
           <b className="font-medium">{s.onlyOther}</b>
@@ -134,63 +125,58 @@ export function CompareView({ data }: { data: AppData }) {
         </p>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {/* base column */}
-          <div>
-            <p className="meta m-0 mb-2">
-              기준 · {MODEL_INFO.M1.name} ({MODEL_INFO.M1.code}) · {recs.M1[0]?.model_version}
-            </p>
-            <ol className="m-0 list-none border-t border-ink p-0" aria-label={`${MODEL_INFO.M1.name} Top 10`}>
-              {s.base.map(({ item, otherRank }) => (
-                <li key={item.product_id} className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-line py-2.5 text-sm">
-                  <span className="font-latin text-lg leading-none">{item.rank}</span>
-                  <span className="min-w-0">
-                    {name(item.product_id)}
-                    {answers && hits.has(item.product_id) && <span className="ml-1.5 text-xs text-sage-ink">✓ 실제로 담음</span>}
-                  </span>
-                  <span className="text-xs text-muted">{otherRank === null ? `${MODEL_INFO[target].name}에 없음` : `→ ${otherRank}위`}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          {/* target column */}
-          <div>
-            <p className="meta m-0 mb-2">
-              비교 · {MODEL_INFO[target].name} ({MODEL_INFO[target].code}) · {recs[target][0]?.model_version}
-            </p>
-            <ol className="m-0 list-none border-t border-ink p-0" aria-label={`${MODEL_INFO[target].name} Top 10`}>
-              {s.other.map(({ item, move }) => (
-                <li key={item.product_id} className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-line py-2.5 text-sm">
-                  <span className="font-latin text-lg leading-none">{item.rank}</span>
-                  <span className="min-w-0">
-                    {name(item.product_id)}
-                    {answers && hits.has(item.product_id) && <span className="ml-1.5 text-xs text-sage-ink">✓ 실제로 담음</span>}
-                  </span>
-                  <span className={`text-xs ${move.kind === 'up' || move.kind === 'new' ? 'text-sage-ink' : 'text-muted'}`}>
-                    <span aria-hidden="true">{move.kind === 'new' ? `${MODEL_INFO.M1.name}에 없음` : moveLabel(move)}</span>
-                    <span className="sr-only">{moveAria(move)}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <RankColumn
+            caption={
+              <>
+                기준 · {MODEL_INFO.M1.name} ({MODEL_INFO.M1.code}) · {recs.M1[0]?.model_version}
+              </>
+            }
+            label={`${MODEL_INFO.M1.name} Top 10`}
+            rows={s.base.map(({ item, otherRank }) => ({
+              key: item.product_id,
+              rank: item.rank,
+              name: name(item.product_id),
+              hit: answers && hits.has(item.product_id),
+              note: otherRank === null ? `${MODEL_INFO[target].name}에 없음` : `→ ${otherRank}위`,
+            }))}
+          />
+          <RankColumn
+            caption={
+              <>
+                비교 · {MODEL_INFO[target].name} ({MODEL_INFO[target].code}) · {recs[target][0]?.model_version}
+              </>
+            }
+            label={`${MODEL_INFO[target].name} Top 10`}
+            rows={s.other.map(({ item, move }) => ({
+              key: item.product_id,
+              rank: item.rank,
+              name: name(item.product_id),
+              hit: answers && hits.has(item.product_id),
+              noteClass: move.kind === 'up' || move.kind === 'new' ? 'text-sage-ink' : 'text-muted',
+              note: (
+                <>
+                  <span aria-hidden="true">{move.kind === 'new' ? `${MODEL_INFO.M1.name}에 없음` : moveLabel(move)}</span>
+                  <span className="sr-only">{moveAria(move)}</span>
+                </>
+              ),
+            }))}
+          />
         </div>
-        {target === 'M3_B' && <p className="m-0 mt-4 text-[12.5px] text-muted">{m.notes[1]}</p>}
-        <p className="m-0 mt-4 text-[13px]">
-          <Link to="/" className="border-b border-sage text-sage-ink no-underline">
-            추천 체험에서 이유까지 보기 →
-          </Link>
+        {target === 'M3_B' && <p className="m-0 mt-4 text-note text-muted">{m.notes[1]}</p>}
+        <p className="m-0 mt-4 text-small">
+          <TextLink to="/">추천 체험에서 이유까지 보기 →</TextLink>
         </p>
       </section>
 
       {/* 2. roles */}
       <section aria-labelledby="roles" className="border-b border-ink py-10">
-        <SectionHead index="02" title="방식별 역할과 평가 목적" id="roles">
+        <SectionHeader index="02" title="방식별 역할과 평가 목적" id="roles">
           네 방식은 같은 문제를 푸는 경쟁 모델이 아닙니다. 재구매(M0·M1·M3-B)와 신규 발견(M2)은 평가 목적이 다릅니다.
-        </SectionHead>
+        </SectionHeader>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-ink text-[12px] text-muted">
+              <tr className="border-b border-ink text-caption text-muted">
                 <th scope="col" className="py-2 pr-4 font-normal">방식</th>
                 <th scope="col" className="py-2 pr-4 font-normal">역할</th>
                 <th scope="col" className="py-2 pr-4 font-normal">쓰이는 곳</th>
@@ -222,14 +208,14 @@ export function CompareView({ data }: { data: AppData }) {
 
       {/* 3. metrics */}
       <section aria-labelledby="perf" className="border-b border-ink py-10">
-        <SectionHead index="03" title="합성 데이터 평가 결과" id="perf">
+        <SectionHeader index="03" title="합성 데이터 평가 결과" id="perf">
           {m.population} 기준, 고객별 평균과 고객 재표집(bootstrap) 95% 구간입니다. 값은 <code className="meta">metrics.json</code>을 그대로 표시합니다.
-        </SectionHead>
+        </SectionHeader>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm" data-testid="metrics-table">
             <caption className="sr-only">방식별 지표: 평균 [95% 구간]</caption>
             <thead>
-              <tr className="border-b border-ink text-[12px] text-muted">
+              <tr className="border-b border-ink text-caption text-muted">
                 <th scope="col" className="py-2 pr-4 font-normal">방식</th>
                 {METRICS.map((x) => (
                   <th key={x.key} scope="col" className="py-2 pr-4 font-normal" title={x.help}>
@@ -249,7 +235,7 @@ export function CompareView({ data }: { data: AppData }) {
                       {r.key === 'M2_cosine' && <span className="block text-xs font-normal text-muted">발견 전용 — 신규 Recall로 평가</span>}
                     </th>
                     {METRICS.map((x) => (
-                      <td key={x.key} className="py-3 pr-4 font-mono text-[13px]" data-testid={`m-${r.metricsKey}-${x.key}`}>
+                      <td key={x.key} className="py-3 pr-4 font-mono text-small" data-testid={`m-${r.metricsKey}-${x.key}`}>
                         {ciText(mm.overall[x.key])}
                       </td>
                     ))}
@@ -271,9 +257,9 @@ export function CompareView({ data }: { data: AppData }) {
 
       {/* 4. paired */}
       <section aria-labelledby="paired" className="border-b border-ink py-10">
-        <SectionHead index="04" title="같은 고객끼리 비교한 차이" id="paired">
+        <SectionHeader index="04" title="같은 고객끼리 비교한 차이" id="paired">
           같은 고객에서 두 방식의 차이를 재표집한 95% 구간입니다. 구간이 0을 포함하면 차이가 있다고 말하지 않습니다.
-        </SectionHead>
+        </SectionHeader>
         <div className="flex flex-col gap-6">
           {Object.entries(m.paired).map(([k, per]) => (
             <div key={k} className="border-t border-line pt-4">
@@ -283,7 +269,7 @@ export function CompareView({ data }: { data: AppData }) {
                   <div key={mk} className="contents">
                     <dt className="text-muted">{METRICS.find((x) => x.key === mk)?.label ?? mk}</dt>
                     <dd className="m-0" data-testid={`p-${k}-${mk}`}>
-                      <span className="font-mono text-[13px]">
+                      <span className="font-mono text-small">
                         {fmtSigned(ci.mean)} [{fmtSigned(ci.lo)} ~ {fmtSigned(ci.hi)}]
                       </span>{' '}
                       <span className={ciVerdict(ci) === 'inconclusive' ? 'text-muted' : 'text-sage-ink'}>· {VERDICT_TEXT[ciVerdict(ci)]}</span>
@@ -294,20 +280,20 @@ export function CompareView({ data }: { data: AppData }) {
             </div>
           ))}
         </div>
-        <p className="m-0 mt-6 max-w-[68ch] text-[13px] text-ink-2">
+        <p className="m-0 mt-6 max-w-[68ch] text-small text-ink-2">
           {m.notes[1]} {m.notes[2]}
         </p>
       </section>
 
       {/* 5. diversity */}
       <section aria-labelledby="div" className="py-10">
-        <SectionHead index="05" title="다양성과 인기 편향" id="div">
+        <SectionHeader index="05" title="다양성과 인기 편향" id="div">
           정확도만으로는 보이지 않는 차이입니다. 카탈로그 커버리지는 평가 고객 전체에 추천된 서로 다른 상품의 비율, 인기 상위 1% 비중은 추천 중 가장 많이 팔린 1% 상품의 비율입니다.
-        </SectionHead>
+        </SectionHeader>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-ink text-[12px] text-muted">
+              <tr className="border-b border-ink text-caption text-muted">
                 <th scope="col" className="py-2 pr-4 font-normal">방식</th>
                 <th scope="col" className="py-2 pr-4 font-normal">카탈로그 커버리지</th>
                 <th scope="col" className="py-2 font-normal">인기 상위 1% 비중</th>
@@ -322,8 +308,8 @@ export function CompareView({ data }: { data: AppData }) {
                     <th scope="row" className="py-3 pr-4 font-medium">
                       {MODEL_INFO[r.key].name}
                     </th>
-                    <td className="py-3 pr-4 font-mono text-[13px]">{pct(mm.catalog_coverage)}</td>
-                    <td className="py-3 font-mono text-[13px]">{pct(mm.share_top1pct_popular)}</td>
+                    <td className="py-3 pr-4 font-mono text-small">{pct(mm.catalog_coverage)}</td>
+                    <td className="py-3 font-mono text-small">{pct(mm.share_top1pct_popular)}</td>
                   </tr>
                 );
               })}
