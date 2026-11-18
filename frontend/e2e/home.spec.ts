@@ -11,7 +11,8 @@ test.beforeEach(async ({ page }) => {
 test('first screen: customer profile, types and the default model', async ({ page }) => {
   await expect(page.getByRole('heading', { name: '어떤 고객의 추천을 볼까요?' })).toBeVisible();
   await expect(page.getByRole('group', { name: '고객 유형' }).getByRole('button')).toHaveCount(4);
-  await expect(page.getByTestId('profile-title')).toContainText('가상 고객 D01');
+  await expect(page.getByTestId('profile-title')).toContainText('고객 D01');
+  await expect(page.getByTestId('repeat-title')).toContainText('고객 D01을 위한 다음 장바구니 추천');
   await expect(page.getByRole('group', { name: '추천 방식' }).getByRole('button', { name: /구매 습관 기반/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('repeat-provenance')).toContainText(`PRECOMPUTED · ${manifest.models.M1!.model_version}`);
   await expect(repeatButtons(page)).toHaveCount(10); // 5 cards + 5 rows (rows collapsed)
@@ -73,15 +74,15 @@ test('compare-with-real-basket toggle is off by default and counts hits when on'
 test('choosing a customer type and the next customer changes profile and list', async ({ page }) => {
   await page.getByRole('group', { name: '고객 유형' }).getByRole('button', { name: /오래 이용한 고객/ }).click();
   const long = customers.filter((c) => c.segment === 'long');
-  await expect(page.getByTestId('profile-title')).toContainText(`가상 고객 ${long[0]!.demo_id} · 오래 이용한 고객`);
-  await page.getByRole('button', { name: /같은 유형의 다른 고객 보기 \(1\// }).click();
-  await expect(page.getByTestId('profile-title')).toContainText(`가상 고객 ${long[1]!.demo_id}`);
+  await expect(page.getByTestId('profile-title')).toContainText(`고객 ${long[0]!.demo_id}오래 이용한 고객`);
+  await page.getByRole('button', { name: '오래 이용한 고객의 다음 고객 보기' }).first().click();
+  await expect(page.getByTestId('profile-title')).toContainText(`고객 ${long[1]!.demo_id}`);
   await expect(repeatButtons(page).first()).toHaveAttribute('aria-label', cardLabels(recs[long[1]!.demo_id]!.repeat.M1!)[0]!);
 });
 
 test('side-by-side link carries customer and model to /compare', async ({ page }) => {
   await page.getByRole('group', { name: '추천 방식' }).getByRole('button', { name: /인기 상품 기반/ }).click();
-  await page.getByRole('link', { name: '기본 방식과 나란히 보기 →' }).click();
+  await page.getByRole('link', { name: '기본 추천과 비교하기 →' }).click();
   await expect(page).toHaveURL(/\/compare\?c=D01&m=M0$/);
   await expect(page.getByRole('heading', { level: 1, name: '추천 방식 비교' })).toBeVisible();
 });
@@ -92,4 +93,19 @@ test('reduced motion: switching models moves nothing', async ({ page }) => {
   await page.getByRole('group', { name: '추천 방식' }).getByRole('button', { name: /인기 상품 기반/ }).click();
   const moving = await repeatButtons(page).evaluateAll((els) => els.filter((e) => getComputedStyle(e).transform !== 'none').length);
   expect(moving).toBe(0);
+});
+
+test('hero CTA scrolls to the customer section and focuses it', async ({ page }) => {
+  await page.getByRole('link', { name: /추천 체험하기/ }).click();
+  await expect(page.locator('#pick')).toBeFocused({ timeout: 3000 });
+  await expect(page.getByRole('heading', { name: '어떤 고객의 추천을 볼까요?' })).toBeInViewport();
+});
+
+test('model info button shows the three short explanations (tap / click)', async ({ page }) => {
+  await page.getByRole('button', { name: '추천 방식 설명 보기' }).click();
+  const tip = page.getByRole('tooltip').filter({ hasText: '인기 상품 기반' }).first();
+  await expect(tip).toBeVisible();
+  await expect(tip).toContainText('M3-B');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: '추천 방식 설명 보기' })).toHaveAttribute('aria-expanded', 'false');
 });

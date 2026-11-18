@@ -67,13 +67,15 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
     renderHome();
     await user.click(screen.getByRole('button', { name: /Top 10 전체 보기/ }));
     for (const seg of ['자주 사는 단골', '새로운 걸 찾는 고객', '이제 막 시작한 고객', '오래 이용한 고객']) {
-      await user.click(screen.getByRole('button', { name: new RegExp(seg) }));
-      const id = screen.getByRole('button', { name: /같은 유형의 다른 고객/ }).textContent!.match(/현재 고객 (D\d+)/)![1]!;
+      await user.click(within(screen.getByRole('group', { name: '고객 유형' })).getByRole('button', { name: new RegExp(seg) }));
+      const id = screen.getByTestId('profile-title').textContent!.match(/고객 (D\d+)/)![1]!;
       for (const [key, label] of [['M1', /구매 습관 기반/], ['M3_B', /구매 패턴 AI/], ['M0', /인기 상품 기반/]] as const) {
         await user.click(modelButton(label));
         const recs = data.recs[id]!.repeat[key];
+        const expected = recs.map((r) => `${r.rank}위 ${data.products.get(r.product_id)!.name}, 이유 자세히 보기`);
+        // the list cross-fades when the customer changes: wait for the new customer's items
+        await waitFor(() => expect(Array.from(document.querySelectorAll('#repeat [aria-label$="이유 자세히 보기"]')).map((el) => el.getAttribute('aria-label'))).toEqual(expected));
         const shown = Array.from(document.querySelectorAll('#repeat [aria-label$="이유 자세히 보기"]'));
-        expect(shown.map((el) => el.getAttribute('aria-label'))).toEqual(recs.map((r) => `${r.rank}위 ${data.products.get(r.product_id)!.name}, 이유 자세히 보기`));
         shown.forEach((el, i) => expect(el.textContent).toContain(shortReason(recs[i]!.reason)));
         expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(data.manifest.models[key]!.model_version);
       }
@@ -83,9 +85,9 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
   it('links to the side-by-side comparison for the current customer and model', async () => {
     const user = userEvent.setup();
     renderHome();
-    expect(screen.getByRole('link', { name: '기본 방식과 나란히 보기 →' })).toHaveAttribute('href', '/compare?c=D01&m=M3_B');
+    expect(screen.getByRole('link', { name: '기본 추천과 비교하기 →' })).toHaveAttribute('href', '/compare?c=D01&m=M3_B');
     await user.click(modelButton(/인기 상품 기반/));
-    expect(screen.getByRole('link', { name: '기본 방식과 나란히 보기 →' })).toHaveAttribute('href', '/compare?c=D01&m=M0');
+    expect(screen.getByRole('link', { name: '기본 추천과 비교하기 →' })).toHaveAttribute('href', '/compare?c=D01&m=M0');
   });
 });
 
@@ -100,14 +102,44 @@ describe('Home — customer selection labels (UX 2026-11-18)', () => {
     expect(types[0]).toHaveAttribute('aria-pressed', 'true');
     expect(types[2]).toHaveTextContent('이제 막 시작한 고객구매 이력이 짧은 고객');
     const c = data.customers[0]!;
-    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 프로필가상 고객 ${c.demo_id} · 자주 사는 단골`);
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 ${c.demo_id}자주 사는 단골`);
+    expect(screen.getByTestId('repeat-title')).toHaveTextContent(`고객 ${c.demo_id}을 위한 다음 장바구니 추천`);
+    expect(screen.getByTestId('repeat-context')).toHaveTextContent(`지난 주문 ${c.n_past_orders}회`);
+    const firstFrequent = data.products.get(c.frequent_items[0]!.product_id)!.name;
+    expect(screen.getByTestId('profile-frequent')).toHaveTextContent(`${firstFrequent} ${c.frequent_items[0]!.count}회`);
     expect(screen.getByText('지금까지 주문').parentElement).toHaveTextContent(`지금까지 주문${c.n_past_orders}회`);
     expect(screen.getByText('한 번에 평균').parentElement).toHaveTextContent(`한 번에 평균${Math.round(c.mean_basket_size)}개 구매`);
-    expect(screen.getByRole('img', { name: new RegExp(`^가상 고객 ${c.demo_id}의 다음 장바구니 후보`) })).toBeInTheDocument();
+    expect(screen.getByText('재구매 비중').parentElement).toHaveTextContent(`${Math.round(c.repeat_share_history * 100)}%`);
+    expect(screen.getByRole('img', { name: new RegExp(`^고객 ${c.demo_id}의 다음 장바구니 후보`) })).toBeInTheDocument();
     await user.click(types[3]!);
     expect(types[3]).toHaveAttribute('aria-pressed', 'true');
     expect(types[0]).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('profile-title')).toHaveTextContent('오래 이용한 고객');
+  });
+
+  it('prev/next customer buttons (hero and profile) change the customer, title and list', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    const loyal = data.customers.filter((c) => c.segment === 'loyal');
+    const next = screen.getAllByRole('button', { name: '자주 사는 단골의 다음 고객 보기' });
+    expect(next).toHaveLength(2); // hero + profile
+    await user.click(next[0]!);
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 ${loyal[1]!.demo_id}`);
+    expect(screen.getByTestId('repeat-title')).toHaveTextContent(`고객 ${loyal[1]!.demo_id}`);
+    const first = data.recs[loyal[1]!.demo_id]!.repeat.M1[0]!;
+    await waitFor(() => expect(document.querySelector('#repeat [aria-label$="이유 자세히 보기"]')!.getAttribute('aria-label')).toBe(`1위 ${data.products.get(first.product_id)!.name}, 이유 자세히 보기`));
+    await user.click(screen.getAllByRole('button', { name: '자주 사는 단골의 이전 고객 보기' })[1]!);
+    await user.click(screen.getAllByRole('button', { name: '자주 사는 단골의 이전 고객 보기' })[1]!);
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 ${loyal[loyal.length - 1]!.demo_id}`); // wraps around
+  });
+
+  it('model buttons explain themselves (description attached for hover / focus / screen readers)', () => {
+    renderHome();
+    const m3 = modelButton(/구매 패턴 AI/);
+    const tip = document.getElementById(m3.getAttribute('aria-describedby')!)!;
+    expect(tip).toHaveTextContent('여러 신호를 결합');
+    expect(m3).toHaveTextContent('M3-B · LightGBM');
+    expect(screen.getByRole('button', { name: '추천 방식 설명 보기' })).toBeInTheDocument();
   });
 });
 

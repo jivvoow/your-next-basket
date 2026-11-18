@@ -225,7 +225,9 @@ localhost에서 `cd frontend && npm run dev` → http://localhost:5173 (저장�
 | 색, 글꼴 패밀리, 거터 | `frontend/src/design/tokens.css` |
 | 글자 크기·행간·자간 (제목 `text-display/page/section/subsection/status/panel/stat`, 본문 `text-body/small/note/caption/tag/micro/detail`) | `frontend/src/index.css`의 `@theme` |
 | 애니메이션 시간·곡선 (CSS와 Motion 공통) | `frontend/src/design/motion.ts` |
-| 버튼, 텍스트 링크, 토글, 섹션 번호·머리, 펼치기 | `frontend/src/components/ui/` (`Button`, `TextLink`, `Toggle`, `SectionHeader`, `Expander`) |
+| 버튼, 텍스트 링크, 토글, 섹션 번호·머리, 펼치기, ⓘ 설명 | `frontend/src/components/ui/` (`Button`, `TextLink`, `Toggle`, `SectionHeader`, `Expander`, `InfoTip`) |
+| 고객 넘기기(‹ 1/6 ›) | `components/home/CustomerStepper.tsx` (첫 화면 비주얼과 고객 프로필에서 공용) |
+| 부드러운 섹션 이동 | `lib/scroll.ts` (동작 줄이기 설정이면 즉시 이동) |
 | 홈 섹션별 레이아웃 | `frontend/src/components/home/` (`HomeHero`, `RepeatSection`, `DiscoverySection`, `ExploreMore`) + 고객 선택 `components/CustomerPicker.tsx` |
 | 상품 카드·목록 행 / 상세 패널 / 모델 버튼 | `components/ProductCard.tsx` / `DetailDrawer.tsx` / `ModelSwitch.tsx` |
 | 패키지 그래픽 | `components/PackageGraphic.tsx` |

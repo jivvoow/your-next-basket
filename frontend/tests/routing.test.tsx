@@ -26,7 +26,7 @@ describe('client-side navigation', () => {
     vi.spyOn(window, 'scrollTo').mockImplementation((() => Promise.resolve()) as unknown as typeof window.scrollTo);
     const user = userEvent.setup();
     const router = renderApp('/');
-    await user.click(await screen.findByRole('link', { name: '기본 방식과 나란히 보기 →' }));
+    await user.click(await screen.findByRole('link', { name: '기본 추천과 비교하기 →' }));
     expect(router.state.location.pathname + router.state.location.search).toBe('/compare?c=D01&m=M3_B');
     expect(await screen.findByRole('heading', { level: 1, name: '추천 방식 비교' })).toBeInTheDocument();
     await user.click(screen.getAllByRole('link', { name: '추천 체험' })[0]!);

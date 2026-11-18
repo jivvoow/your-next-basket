@@ -24,3 +24,9 @@ export function withParticle(word: string): string {
   const f = hasFinalConsonant(word);
   return f === null ? '와(과)' : f ? '과' : '와';
 }
+
+/** 이 / 가 / 이(가) */
+export function subjectParticle(word: string): string {
+  const f = hasFinalConsonant(word);
+  return f === null ? '이(가)' : f ? '이' : '가';
+}

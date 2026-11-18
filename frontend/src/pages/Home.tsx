@@ -38,6 +38,7 @@ export function HomeView({ data }: { data: AppData }) {
     setPrevModel(model);
     setModel(m);
   };
+  const n = bySeg[segment].length;
   const resetFor = (seg: Segment, i: number) => {
     setSegment(seg);
     setIndex(i);
@@ -48,15 +49,25 @@ export function HomeView({ data }: { data: AppData }) {
 
   return (
     <div className="wrap">
-      <HomeHero demoId={customer.demo_id} model={model} top3={top3} />
+      <HomeHero
+        demoId={customer.demo_id}
+        segmentLabel={SEGMENTS.find((s) => s.key === segment)!.label}
+        model={model}
+        top3={top3}
+        index={index}
+        count={n}
+        onPrev={() => resetFor(segment, (index - 1 + n) % n)}
+        onNext={() => resetFor(segment, (index + 1) % n)}
+      />
       <CustomerPicker
         data={data}
         segment={segment}
         customer={customer}
         index={index}
-        count={bySeg[segment].length}
+        count={n}
         onSegment={(s) => resetFor(s, 0)}
-        onNext={() => resetFor(segment, (index + 1) % bySeg[segment].length)}
+        onPrev={() => resetFor(segment, (index - 1 + n) % n)}
+        onNext={() => resetFor(segment, (index + 1) % n)}
       />
       <RepeatSection
         data={data}
