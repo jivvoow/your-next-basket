@@ -1253,3 +1253,24 @@ M3를 **어떤 데이터로 학습하고, 어떤 피처를 쓰며, 하이퍼파�
 - 카드에는 `reason`에서 점수 조각·괄호만 지운 짧은 이유, 상세에는 원문 — 문장 생성·수정 없음 (`design-system.md` 6절).
 - 발견: M2 이유 문구의 조사 병기 “을(를)” — 화면에서 고치지 않고 export 수정 후보로 기록 (미적용, 별도 승인 필요).
 
+### 진행 결정 (프로젝트 오너, 2026-11-18)
+- 메인 시안(https://claude.ai/artifact/CVZMyPXEWyjuip2pG4w4qP)과 `docs/design-system.md`를 **잠정 기준으로 채택**하고 다음 단계로 진행. **디자인 세부 수정은 나중에 다시 한다** (패키지 그래픽, 다크 테마 검증, ‘구매 패턴 AI’ 표기 확인 포함).
+- M2 이유 조사 병기 수정은 보류 (별도 승인 시 export 수정).
+
+
+---
+
+## D-024. React 프로젝트 기반 설정 (Phase 4-5 착수)
+
+**상태:** 대기 · **제안일:** 2026-11-18
+- 범위: `frontend/` 스캐폴딩, 라우팅, 데이터 로더·브라우저 검증, 공개 게이트 연결, 테스트 도구. (스택 React + Vite + Tailwind + Motion은 D-002에서 확정)
+- Claude 추천:
+  1. **Vite + React + TypeScript**, Tailwind는 `docs/design-system.md` 토큰을 CSS 변수로 옮겨 사용, Motion은 모델 전환(layout 애니메이션)에만.
+  2. **React Router (주소 기반 `/`, `/playground`, `/compare`, `/about`)** — 페이지 공유 링크 가능. 정적 호스팅의 새로고침 404는 배포 단계에서 rewrite 1줄로 해결.
+  3. **브라우저 검증 로더:** 앱 시작 시 manifest를 읽고 파일마다 SHA-256(WebCrypto)·`dataset == synthetic`·model_version을 확인한 뒤에만 화면 표시. 실패 시 전체 차단 화면 (D-022, 4-2와 같은 규칙).
+  4. **빌드 게이트:** `npm run prebuild` = `python scripts/publish_check.py stage`. 빌드는 로컬(Python 있는 곳)에서 하고, 배포 방식(prebuilt 업로드 등)은 Phase 6에서 결정.
+  5. **테스트:** Vitest(로더 검증·이유 줄임 규칙·놀이터 계산 골든 테스트), Playwright는 4-9에서 추가.
+  6. **4-5 범위:** 레이아웃·라우팅·로더 + Home(시안과 같은 구조) 우선, 다른 3개 페이지는 뼈대만 → 4-6~4-8에서 채움.
+
+### 최종 결정
+_(프로젝트 오너의 답변 대기)_
