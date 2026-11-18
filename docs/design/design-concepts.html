@@ -1,0 +1,475 @@
+<title>YNB 디자인 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&family=DM+Sans:wght@500;700&display=swap">
+<style>
+/* Review page chrome: neutral frame around three fixed-palette concept specimens. */
+:root{
+  --bg:#F3F1EC; --surface:#FFFFFF; --fg:#1C1B19; --muted:#5F5B54; --line:#D8D3C9; --accent:#4F6B52;
+  --f-ui:'IBM Plex Sans KR',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181816;--surface:#22211F;--fg:#ECEAE4;--muted:#AAA59B;--line:#3A3833;--accent:#9DBA9F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181816;--surface:#22211F;--fg:#ECEAE4;--muted:#AAA59B;--line:#3A3833;--accent:#9DBA9F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1360px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}
+.top h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--muted);max-width:64ch}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.toc a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{border-color:var(--accent)}
+section.block{padding-top:56px}
+.block>h2{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.block>.lead{margin:0 0 20px;color:var(--muted);max-width:72ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.frame{border:1px solid var(--line);overflow:hidden}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.scroll-x{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Concept A: Editorial Ivory (fixed palette specimen) ---------- */
+.A{background:#F6F2EA;color:#1F1E1C;font-family:'IBM Plex Sans KR',sans-serif}
+.A .in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.A header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 18px;border-bottom:1px solid #1F1E1C}
+.A .logo{font-family:'Instrument Serif',serif;font-size:26px}
+.A nav{display:flex;gap:24px;font-size:14px;flex-wrap:wrap}
+.A .syn{font-size:12px;color:#6B675F;border:1px solid #CFC8BB;padding:5px 9px;background:none;font-family:inherit}
+.A .hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;padding:72px 0 56px;border-bottom:1px solid #D9D2C5}
+.A .hero .l{grid-column:1/span 8}.A .hero .r{grid-column:9/span 4;align-self:end}
+.A .eyebrow{margin:0 0 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6B675F}
+.A h1{margin:0;font-family:'Noto Serif KR',serif;font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.13;letter-spacing:-.025em;text-wrap:balance}
+.A .btn{display:inline-block;padding:13px 20px;font-size:14px;text-decoration:none;border:1px solid #1F1E1C;color:#1F1E1C}
+.A .btn.solid{background:#1F1E1C;color:#F6F2EA}
+.A .cust{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding:32px 0 24px;border-bottom:1px solid #D9D2C5}
+.A .chip{font-family:inherit;font-size:14px;padding:10px 14px;border:1px solid #CFC8BB;background:transparent;color:#1F1E1C}
+.A .chip.on{background:#1F1E1C;color:#F6F2EA;border-color:#1F1E1C}
+.A .stat b{display:block;font-family:'Noto Serif KR',serif;font-weight:500;font-size:24px}
+.A h2{margin:0;font-family:'Noto Serif KR',serif;font-weight:500;font-size:clamp(28px,3vw,38px);letter-spacing:-.02em}
+.A h2 i{font-family:'Instrument Serif',serif;color:#4F6B52}
+.A .seg{display:flex;border:1px solid #1F1E1C}
+.A .seg span{font-size:13px;padding:9px 13px}.A .seg span+span{border-left:1px solid #1F1E1C}.A .seg .on{background:#1F1E1C;color:#F6F2EA}
+.A .grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 22px}
+.A .card{display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.A .tile{aspect-ratio:4/5;max-width:100%;background:#EFEAE0;position:relative;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.A .card:hover .tile{background:#E6DFD2}.A .card:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.A .rk{position:absolute;top:10px;left:12px;font-family:'Instrument Serif',serif;font-size:22px}
+.A .tg{position:absolute;top:12px;right:12px;font-size:11px;color:#4F6B52;border-bottom:1px solid #4F6B52}
+.A .nm{margin:0;font-size:15px;font-weight:500}.A .ct{margin:0;font-size:12px;color:#6B675F}
+.A .rs{margin:0;font-size:13px;color:#3A3834;border-top:1px solid #D9D2C5;padding-top:9px}
+.A .prov{margin:24px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;letter-spacing:.03em}
+.A .disc{display:flex;gap:44px;flex-wrap:wrap;padding:56px 0 60px;border-top:1px solid #1F1E1C;margin-top:44px}
+.A .disc .side{flex:0 0 280px;display:flex;flex-direction:column;gap:14px}
+.A .disc .items{flex:1 1 480px;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.A .disc .tile{aspect-ratio:1/1;background:#E7EDE5}
+.A footer{border-top:1px solid #D9D2C5;padding:20px 0 32px;font-size:12px;color:#6B675F;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.A .hero .l,.A .hero .r{grid-column:1/-1}.A .grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.A .disc .items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Concept B: Swiss Grid ---------- */
+.B{background:#FFFFFF;color:#111111;font-family:'IBM Plex Sans KR','Inter Tight',sans-serif}
+.B .in{max-width:1260px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.B .g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px}
+.B header{align-items:center;padding:18px 0;border-bottom:2px solid #111}
+.B .logo{grid-column:1/span 3;font-family:'Inter Tight',sans-serif;font-weight:700;font-size:17px}
+.B nav{grid-column:4/span 6;display:flex;gap:24px;font-size:13px;font-weight:500;flex-wrap:wrap}
+.B .syn{grid-column:10/span 3;justify-self:end;font-size:11px;letter-spacing:.06em;color:#555;border-bottom:1px solid #555}
+.B .num{grid-column:1/span 2;margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555;line-height:1.6}
+.B .hero{padding:64px 0 56px;border-bottom:1px solid #111}
+.B h1{grid-column:3/span 10;margin:0;font-weight:700;font-size:clamp(40px,6vw,80px);line-height:1.02;letter-spacing:-.045em}
+.B .hero p{grid-column:3/span 5;margin:32px 0 0;font-size:15px;color:#333}
+.B .hero a{grid-column:9/span 4;align-self:end;margin-top:32px;background:#111;color:#fff;text-decoration:none;text-align:center;padding:15px;font-weight:600;font-size:14px}
+.B .cust{padding:24px 0;border-bottom:1px solid #DDD;align-items:center}
+.B .cust .chips{grid-column:3/span 6;display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.B .cust .on{font-weight:600;border-bottom:2px solid #A9461F}
+.B .cust .off{color:#555}
+.B .cust .meta{grid-column:9/span 4;justify-self:end;font-size:13px}
+.B .sec{padding:52px 0 20px}
+.B .sec .body{grid-column:3/span 10;min-width:0}
+.B h2{margin:0;font-weight:700;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.035em}
+.B .tabs2{display:flex;gap:18px;font-size:13px}.B .tabs2 .on{font-weight:600;border-bottom:2px solid #111}.B .tabs2 .off{color:#555}
+.B .row{display:grid;grid-template-columns:52px 64px minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.6fr);column-gap:18px;align-items:center;padding:12px 0;border-bottom:1px solid #DDD;color:inherit;text-decoration:none}
+.B .row:hover{background:#F4F2EF}
+.B .row .r{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:26px;letter-spacing:-.03em}
+.B .row .ic{width:52px;height:52px;background:#F1EFEB;display:flex;align-items:center;justify-content:center}
+.B .row .n{font-weight:600}.B .row .c{font-size:13px;color:#555}.B .row .why{font-size:13px;color:#333}
+.B .d4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.B .d4 a{border-top:2px solid #111;padding-top:12px;display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.B .d4 .ic{aspect-ratio:1/1;max-width:100%;background:#F1EFEB;display:flex;align-items:center;justify-content:center}
+.B footer{border-top:2px solid #111;padding:18px 0 30px;font-size:12px;color:#555;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){.B .logo,.B nav,.B .syn,.B .num,.B h1,.B .hero p,.B .hero a,.B .cust .chips,.B .cust .meta,.B .sec .body{grid-column:1/-1;justify-self:start}.B .row{grid-template-columns:40px 56px minmax(0,1fr)}.B .row .c,.B .row .why{display:none}.B .d4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Concept C: Market Minimal ---------- */
+.C{background:#EDE9E2;color:#232220;font-family:'Noto Sans KR','DM Sans',sans-serif}
+.C .bar{background:#F8F6F2;border-bottom:1px solid #D7D1C6}
+.C .in{max-width:1260px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.C header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.C .logo{font-family:'DM Sans',sans-serif;font-weight:700;font-size:20px}.C .logo span{color:#9A4A2C}
+.C nav{display:flex;gap:24px;font-size:14px;flex-wrap:wrap}
+.C .hero{display:flex;flex-wrap:wrap;gap:36px;padding:48px 0}
+.C .hero .l{flex:1 1 360px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.C h1{margin:0;font-weight:700;font-size:clamp(32px,4vw,52px);line-height:1.16;letter-spacing:-.035em}
+.C .mos{flex:1 1 360px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.C .mos div{background:#F8F6F2;aspect-ratio:1/1;max-width:100%;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.C .mos small{font-size:12px;color:#5E5A53}.C .mos b{font-size:14px;font-weight:500}
+.C .btn{font-family:inherit;font-size:14px;padding:12px 16px;border:1px solid #232220;background:transparent;color:#232220}.C .btn.solid{background:#232220;color:#F8F6F2}
+.C .head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid #C9C2B5}
+.C h2{margin:0;font-weight:700;font-size:26px;letter-spacing:-.025em}
+.C select{font-family:inherit;font-size:13px;padding:8px;background:#F8F6F2;border:1px solid #C9C2B5;color:#232220}
+.C .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,calc((100% - 64px)/5));gap:16px;overflow-x:auto;padding:22px 0 8px}
+.C .rail a{display:flex;flex-direction:column;gap:8px;color:inherit;text-decoration:none}
+.C .rail .t{background:#F8F6F2;aspect-ratio:1/1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.C .rail .t svg{transition:transform .35s}.C .rail a:hover .t svg{transform:scale(1.04)}
+.C .rail .t em{position:absolute;top:8px;left:10px;font-style:normal;font-weight:700;font-size:12px}
+.C .rail small{font-size:12.5px;color:#5E5A53}
+.C .first{background:#F8F6F2;padding:32px 0;margin-top:32px}
+.C .first .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.C .first a{display:flex;gap:12px;align-items:center;border-top:1px solid #C9C2B5;padding-top:12px;color:inherit;text-decoration:none}
+.C .first .i{flex:0 0 60px;height:60px;background:#EDE9E2;display:flex;align-items:center;justify-content:center}
+.C footer{padding:20px 0 28px;font-size:12px;color:#5E5A53}
+@media (max-width:900px){.C .first .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- shared review components ---------- */
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.sys .col{padding:24px;display:flex;flex-direction:column;gap:18px}
+.sw{display:flex;align-items:center;gap:12px}.sw i{flex:0 0 40px;height:40px;border:1px solid rgba(0,0,0,.12)}
+.sw span{display:flex;flex-direction:column;font-size:12.5px}.sw small{font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 22px}
+.cards .lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;margin:0 0 8px}
+.detail{background:#FBF9F5;border:1px solid #D9D2C5;padding:20px;display:flex;flex-direction:column;gap:12px;color:#1F1E1C}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}.detail dt{color:#6B675F}.detail dd{margin:0}
+.bar4{height:4px;background:#E2DBCE}.bar4>span{display:block;height:4px;background:#4F6B52}
+.sw-row{display:grid;grid-template-columns:40px 50px minmax(0,1fr) 100px;column-gap:14px;align-items:center;padding:11px 4px;border-bottom:1px solid #D9D2C5;transition:background .25s}
+.sw-row:hover{background:#EFEAE0}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.pg .pick{font-family:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;padding:11px 4px;background:none;border:0;border-bottom:1px solid #D9D2C5;color:#1F1E1C;cursor:pointer;text-align:left;min-height:44px}
+.pg .pick:hover{background:#EFEAE0}
+.pg input[type=search]{font-family:inherit;font-size:16px;width:100%;padding:10px 0;border:0;border-bottom:1px solid #1F1E1C;background:transparent;color:#1F1E1C}
+@media (max-width:900px){.pg{grid-template-columns:1fr}}
+.phones{display:flex;gap:28px;padding-bottom:6px}
+.phone{flex:0 0 360px;height:760px;background:#F6F2EA;color:#1F1E1C;border:1px solid #CFC8BB;display:flex;flex-direction:column;position:relative;overflow:hidden;font-family:'IBM Plex Sans KR',sans-serif}
+.phone .tb{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1F1E1C;font-size:11px;text-align:center;background:#F6F2EA}
+.phone .tb span{padding:11px 0 16px;color:#6B675F}.phone .tb .on{color:#1F1E1C;font-weight:600}
+.sheet{position:absolute;left:0;right:0;background:#FBF9F5;border-top:1px solid #1F1E1C;padding:10px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.grip{align-self:center;width:40px;height:4px;background:#CFC8BB}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Your Next Basket — 디자인 시안</h1>
+      <p>Minimal Commerce × Swiss Editorial 방향의 시안 세 가지와, 추천안(A) 기준 시스템·카드·인터랙션입니다. 화면의 상품·고객·추천 이유는 합성 데이터(synthetic-v1) 형식의 예시입니다.</p>
+    </div>
+    <nav class="toc" aria-label="시안 목차">
+      <a href="#concepts">콘셉트 3안</a><a href="#system">컬러·타이포</a><a href="#cards">상품 카드</a><a href="#switch">모델 전환</a><a href="#playground">놀이터</a><a href="#mobile">모바일</a>
+    </nav>
+  </div>
+
+  <section class="block" id="concepts">
+    <h2>콘셉트 3안 — 같은 홈 화면, 다른 톤</h2>
+    <p class="lead">탭을 눌러 세 안을 같은 크기로 비교해 보세요. A안을 추천합니다(따뜻한 아이보리, 세리프 제목, 세이지 포인트).</p>
+    <div class="tabs" role="tablist" aria-label="콘셉트">
+      <button role="tab" id="tab-A" aria-selected="true" data-c="A">A · Editorial Ivory (추천)</button>
+      <button role="tab" id="tab-B" aria-selected="false" data-c="B">B · Swiss Grid</button>
+      <button role="tab" id="tab-C" aria-selected="false" data-c="C">C · Market Minimal</button>
+    </div>
+    <div class="frame" id="concept-A"></div>
+    <div class="frame" id="concept-B" hidden></div>
+    <div class="frame" id="concept-C" hidden></div>
+  </section>
+
+  <section class="block" id="system">
+    <h2>컬러 · 타이포그래피 시스템</h2>
+    <p class="lead">대비는 각 안의 배경 기준입니다. 보조 텍스트와 포인트 색까지 모두 4.5:1 이상이고, 모서리는 세 안 모두 직각입니다.</p>
+    <div class="sys" id="sys"></div>
+  </section>
+
+  <section class="block" id="cards">
+    <h2>상품 카드 (A안)</h2>
+    <p class="lead">원점수는 카드에 보이지 않고, 이유 상세에서만 ‘추천 점수(구매 확률 아님)’로 표시합니다.</p>
+    <div class="frame" style="background:#F6F2EA;color:#1F1E1C;padding:28px">
+      <div class="cards" id="card-states"></div>
+      <div class="cmp" style="margin-top:32px;border-top:1px solid #1F1E1C;padding-top:28px" id="card-details"></div>
+    </div>
+  </section>
+
+  <section class="block" id="switch">
+    <h2>모델 전환 인터랙션 (직접 눌러 보세요)</h2>
+    <p class="lead">사용자에게는 ‘구매 습관 기반 / 여러 신호 결합 / 많이 팔린 순’으로 보이고, M1·M3-B·M0은 작은 보조 표기입니다. 바꾸면 목록·이유·버전이 함께 바뀝니다.</p>
+    <div class="frame" style="background:#F6F2EA;color:#1F1E1C;padding:clamp(16px,3vw,36px)" id="switch-root"></div>
+  </section>
+
+  <section class="block" id="playground">
+    <h2>장바구니 놀이터 (직접 담아 보세요)</h2>
+    <p class="lead">브라우저에서 바로 계산합니다. 막대는 담은 상품과의 유사도이며, 그 합이 순위를 정합니다. 이 시안의 유사도 값은 예시입니다.</p>
+    <div class="frame" style="background:#F6F2EA;color:#1F1E1C;padding:clamp(16px,3vw,36px)" id="pg-root"></div>
+  </section>
+
+  <section class="block" id="mobile">
+    <h2>모바일 대응 (A안)</h2>
+    <p class="lead">하단 탭 4개, 추천 이유는 하단 시트, 놀이터 장바구니는 끌어올리는 시트입니다. 좁은 화면에서는 가로로 넘겨 보세요.</p>
+    <div class="scroll-x"><div class="phones" id="phones"></div></div>
+  </section>
+</div>
+
+<script>
+const REPEAT = [
+  ['그래놀라','아침식사 · 시리얼','최근 18번 주문 중 9번 · 직전 주문에서도 구매'],
+  ['저지방 우유','유제품 · 우유·요거트','최근 18번 중 11번 · 2번 전 주문'],
+  ['아보카도','과일 · 신선 과일','최근 18번 중 8번 · 3번 전 주문'],
+  ['슬라이스 치즈','유제품 · 치즈·버터·계란','최근 18번 중 7번 · 직전 주문'],
+  ['통밀 식빵','베이커리 · 식빵·빵','최근 18번 중 7번 · 4번 전 주문'],
+  ['그릭 요거트','유제품 · 우유·요거트','최근 18번 중 6번 · 직전 주문'],
+  ['바나나','과일 · 신선 과일','최근 18번 중 6번 · 2번 전 주문'],
+  ['키친타월','생활용품 · 주방·세탁','최근 18번 중 5번 · 6번 전 주문'],
+  ['원두 커피','음료 · 커피·차·주스','최근 18번 중 5번 · 3번 전 주문'],
+  ['계란','유제품 · 치즈·버터·계란','최근 18번 중 4번 · 직전 주문']
+];
+const DISC = [['블루베리','그릭 요거트'],['꿀','그래놀라'],['딸기잼','통밀 식빵'],['버터','계란']];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ICON = (sz, col) => `<svg width="${sz}" height="${sz}" viewBox="0 0 72 72" fill="none" stroke="${col}" stroke-width="1.2" aria-hidden="true"><rect x="20" y="14" width="32" height="46" rx="2"/><path d="M26 14l4-6h12l4 6M20 30h32"/></svg>`;
+const FRUIT = (sz, col) => `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none" stroke="${col}" stroke-width="1.2" aria-hidden="true"><circle cx="32" cy="34" r="18"/><path d="M32 16c2-6 8-8 12-7M32 16v-4"/></svg>`;
+
+/* ---------- Concept A ---------- */
+document.getElementById('concept-A').innerHTML = `
+<div class="A"><div class="in">
+  <header><span class="logo">Your Next Basket</span>
+    <nav><span>추천 체험</span><span>장바구니 놀이터</span><span>추천 방식 비교</span><span>데이터와 평가</span></nav>
+    <button class="syn" type="button">ⓘ 합성 데이터 데모</button></header>
+  <div class="hero">
+    <div class="l"><p class="eyebrow">Personalized grocery discovery</p>
+      <h1>다음 장바구니에 담길 상품을, 지난 장보기에서 찾습니다.</h1></div>
+    <div class="r" style="display:flex;flex-direction:column;gap:18px">
+      <p style="margin:0;font-size:15px;line-height:1.7;color:#3A3834">자주 사는 상품은 다시 담기 좋은 순서로, 아직 안 사 본 상품은 함께 사는 패턴으로 제안합니다. 각 추천에는 고른 이유가 함께 표시됩니다.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" href="#switch">추천 체험하기</a><a class="btn" href="#system">어떻게 추천하나요</a></div></div>
+  </div>
+  <div class="cust">
+    <div><p style="margin:0 0 10px;font-size:13px;color:#6B675F">고객을 골라 보세요</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip on">자주 사는 단골</span><span class="chip">새로운 걸 찾는 고객</span><span class="chip">이제 막 시작한 고객</span><span class="chip">오래 이용한 고객</span></div></div>
+    <div style="display:flex;gap:36px;flex-wrap:wrap;font-size:13px;color:#3A3834">
+      <div class="stat"><b>18회</b>지난 주문</div><div class="stat"><b>7일</b>보통의 주문 간격</div><div class="stat"><b>유제품 · 아침식사</b>자주 담는 카테고리</div></div>
+  </div>
+  <div style="padding:48px 0 16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:24px">
+      <h2>다시 구매할 상품 <i>Top 10</i></h2>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div class="seg"><span class="on">구매 습관 기반</span><span>여러 신호 결합</span><span>많이 팔린 순</span></div>
+        <span style="font-size:13px;color:#3A3834">☐ 실제 다음 장바구니와 비교</span></div></div>
+    <div class="grid5">${REPEAT.map((r,i)=>`
+      <a class="card" href="#cards"><div class="tile"><span class="rk">${i+1}</span><span class="tg">다시 구매</span>${ICON(68,'#1F1E1C')}</div>
+      <div><p class="nm">${esc(r[0])}</p><p class="ct">${esc(r[1])}</p></div><p class="rs">${esc(r[2])}</p></a>`).join('')}</div>
+    <p class="prov">PRECOMPUTED · M1-64be4cde9e72 ✓ · 점수는 추천 순서를 위한 값이며 구매 확률이 아닙니다</p>
+  </div>
+  <div class="disc">
+    <div class="side"><h2>새롭게<br>발견할 상품</h2>
+      <p style="margin:0;font-size:14px;line-height:1.7;color:#3A3834">아직 사 본 적 없는 상품 중, 자주 사는 상품과 함께 담기는 것을 골랐습니다.</p>
+      <p style="margin:0;font-size:13px;color:#6B675F;border-top:1px solid #D9D2C5;padding-top:12px">이 목록 · 카테고리 6종 · 많이 팔리는 상품 3개 <span style="color:#4F6B52;border-bottom:1px solid #4F6B52">다양성 보기</span></p></div>
+    <div class="items">${DISC.map(d=>`
+      <a class="card" href="#cards"><div class="tile">${FRUIT(60,'#1F1E1C')}</div><p class="nm">${esc(d[0])}</p>
+      <p style="margin:0;font-size:13px;color:#3A3834">‘${esc(d[1])}’와 함께 자주 담깁니다</p></a>`).join('')}</div>
+  </div>
+  <p class="prov" style="margin-top:-36px;padding-bottom:28px">PRECOMPUTED · M2_cosine-ab253fe17e59 ✓ · 이미 산 상품 제외</p>
+  <footer><span>이 사이트의 고객 · 상품 · 주문은 규칙으로 만든 합성 데이터(synthetic-v1)입니다. 화면의 성능은 실제 성능이 아닙니다.</span><span style="border-bottom:1px solid #CFC8BB">데이터와 평가 안내</span></footer>
+</div></div>`;
+
+/* ---------- Concept B ---------- */
+document.getElementById('concept-B').innerHTML = `
+<div class="B"><div class="in">
+  <header class="g12"><span class="logo">YOUR NEXT BASKET</span><nav><span>추천 체험</span><span>장바구니 놀이터</span><span>추천 방식 비교</span><span>데이터와 평가</span></nav><span class="syn">SYNTHETIC DATA · 합성 데이터 데모</span></header>
+  <div class="hero g12"><p class="num">01<br>NEXT BASKET</p><h1>지난 장보기가 다음 장바구니를 말해 줍니다.</h1>
+    <p>다시 살 상품은 구매 습관으로, 새로 살 상품은 함께 사는 패턴으로 고릅니다. 모든 추천에 이유가 붙습니다.</p><a href="#switch">추천 체험하기 →</a></div>
+  <div class="cust g12"><p class="num">02<br>CUSTOMER</p><div class="chips"><span class="on">자주 사는 단골</span><span class="off">새로운 걸 찾는 고객</span><span class="off">막 시작한 고객</span><span class="off">오래 이용한 고객</span></div>
+    <p class="meta" style="margin:0">지난 주문 <b>18회</b> · 간격 <b>7일</b> · 유제품, 아침식사</p></div>
+  <div class="sec g12"><p class="num">03<br>REORDER</p><div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px"><h2>다시 구매할 상품</h2>
+      <div class="tabs2"><span class="on">구매 습관 기반</span><span class="off">여러 신호 결합</span><span class="off">많이 팔린 순</span></div></div>
+    <div style="border-top:2px solid #111">${REPEAT.map((r,i)=>`
+      <a class="row" href="#cards"><span class="r">${String(i+1).padStart(2,'0')}</span><span class="ic">${ICON(30,'#111')}</span><span class="n">${esc(r[0])}</span><span class="c">${esc(r[1].split(' · ')[0])}</span><span class="why">${esc(r[2])}</span></a>`).join('')}</div>
+    <p style="margin:14px 0 0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#555">PRECOMPUTED · M1-64be4cde9e72 ✓</p></div></div>
+  <div class="sec g12" style="border-top:1px solid #111;margin-top:36px;padding-bottom:56px"><p class="num">04<br>DISCOVER</p><div class="body">
+    <h2>새롭게 발견할 상품</h2><p style="margin:6px 0 24px;font-size:14px;color:#333">아직 사 본 적 없는 상품 · 함께 담기는 패턴 기반 · <span style="color:#A9461F">카테고리 6종 / 인기 상품 3개</span></p>
+    <div class="d4">${DISC.map(d=>`<a href="#cards"><span class="ic">${FRUIT(52,'#111')}</span><b>${esc(d[0])}</b><span style="font-size:13px;color:#333">${esc(d[1])}와 함께 담깁니다</span></a>`).join('')}</div></div></div>
+  <footer><span>합성 데이터(synthetic-v1) 데모 · 화면의 성능은 실제 성능이 아닙니다</span><span>데이터와 평가 →</span></footer>
+</div></div>`;
+
+/* ---------- Concept C ---------- */
+document.getElementById('concept-C').innerHTML = `
+<div class="C"><div class="bar"><div class="in"><header><span class="logo">next basket<span>.</span></span><nav><span>추천</span><span>놀이터</span><span>추천 방식</span><span>데이터</span></nav><span style="font-size:12px;color:#5E5A53">합성 데이터 데모 · 안내</span></header></div></div>
+<div class="in">
+  <div class="hero"><div class="l"><div><p style="margin:0 0 14px;font-size:13px;color:#5E5A53">단골 고객 · 지난 주문 18회 · 보통 7일마다</p><h1>이번 주 장바구니, 이렇게 시작해 볼까요?</h1></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" type="button">10개 모두 담아 보기</button><button class="btn" type="button">다른 고객 보기</button></div></div>
+    <div class="mos">${REPEAT.slice(0,6).map(r=>`<div><small>${esc(r[1].split(' · ')[0])}</small><span style="align-self:center">${ICON(44,'#232220')}</span><b>${esc(r[0])}</b></div>`).join('')}</div></div>
+  <div class="head"><h2>다시 구매할 상품</h2><label style="display:flex;gap:8px;align-items:center;font-size:13px;color:#5E5A53">추천 기준 <select id="c-sel"><option>구매 습관 기반 (기본)</option><option>여러 신호 결합</option><option>많이 팔린 순</option></select></label></div>
+  <div class="rail">${REPEAT.map((r,i)=>`<a href="#cards"><span class="t"><em>${i+1}</em>${ICON(76,'#232220')}</span><span style="font-size:15px;font-weight:500">${esc(r[0])}</span><small>${esc(r[2].split(' · ')[0])}</small></a>`).join('')}</div>
+  <p style="margin:10px 0 0;font-size:11px;color:#5E5A53">미리 계산된 추천 · M1-64be4cde9e72 · 추천 점수는 구매 확률이 아닙니다</p>
+</div>
+<div class="first"><div class="in"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px"><h2>처음 만나는 상품</h2><span style="font-size:13px;color:#5E5A53">이미 산 상품 제외 · <span style="color:#9A4A2C">카테고리 6종</span></span></div>
+  <div class="grid">${DISC.map(d=>`<a href="#cards"><span class="i">${FRUIT(34,'#232220')}</span><span><b style="display:block;font-weight:500">${esc(d[0])}</b><small style="color:#5E5A53">${esc(d[1])}와 함께</small></span></a>`).join('')}</div></div></div>
+<div class="in"><footer>합성 데이터(synthetic-v1)로 만든 데모입니다. 화면의 상품과 고객은 가상입니다.</footer></div></div>`;
+
+document.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  ['A','B','C'].forEach(k => document.getElementById('concept-' + k).hidden = k !== b.dataset.c);
+}));
+
+/* ---------- System ---------- */
+const SYS = [
+  {code:'A · 추천', name:'Editorial Ivory', mood:'잡지처럼 읽히는 커머스. 세리프 제목과 넓은 여백, 세이지 포인트.', bg:'#F6F2EA', ink:'#1F1E1C', muted:'#6B675F', disp:"'Noto Serif KR',serif", dw:500,
+   sw:[['배경 · 아이보리','#F6F2EA','기준'],['본문 · 차콜','#1F1E1C','14.9:1'],['보조 텍스트','#6B675F','5.0:1'],['포인트 · 세이지','#4F6B52','5.3:1'],['상품 타일','#EFEAE0','면 전용']],
+   fonts:'제목 Noto Serif KR + 영문 Instrument Serif · 본문 IBM Plex Sans KR · 출처 표기 IBM Plex Mono', rules:'1px 차콜(섹션) / 1px #D9D2C5(내부) · 12열 · 거터 24'},
+  {code:'B', name:'Swiss Grid', mood:'엄격한 12열 그리드와 큰 산세리프. 목록형 정보 밀도, 테라코타 포인트.', bg:'#FFFFFF', ink:'#111111', muted:'#555555', disp:"'IBM Plex Sans KR',sans-serif", dw:700,
+   sw:[['배경 · 화이트','#FFFFFF','기준'],['본문 · 블랙','#111111','18.9:1'],['보조 텍스트','#555555','7.5:1'],['포인트 · 테라코타','#A9461F','5.9:1'],['상품 타일','#F1EFEB','면 전용']],
+   fonts:'제목 IBM Plex Sans KR 700 + 숫자 Inter Tight · 섹션 번호 IBM Plex Mono', rules:'2px 블랙(섹션) / 1px #DDDDDD(행) · 12열 · 좌측 2열 섹션 번호'},
+  {code:'C', name:'Market Minimal', mood:'상품이 먼저 보이는 마켓형. 오트 배경 위 밝은 타일, 가로 레일.', bg:'#EDE9E2', ink:'#232220', muted:'#5E5A53', disp:"'Noto Sans KR',sans-serif", dw:700,
+   sw:[['배경 · 오트','#EDE9E2','기준'],['본문 · 차콜','#232220','13.1:1'],['보조 텍스트','#5E5A53','5.7:1'],['포인트 · 테라코타','#9A4A2C','5.1:1'],['상품 타일','#F8F6F2','면 전용']],
+   fonts:'제목 Noto Sans KR 700 + 영문 DM Sans · 본문 Noto Sans KR', rules:'1px #C9C2B5 · 가로 레일 5열 · 거터 16'}
+];
+document.getElementById('sys').innerHTML = SYS.map(c => `
+<div class="col frame" style="background:${c.bg};color:${c.ink}">
+  <div style="border-bottom:1px solid ${c.ink};padding-bottom:14px"><p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:${c.muted}">${c.code}</p>
+    <p style="margin:4px 0 0;font-size:22px;font-weight:700">${c.name}</p><p style="margin:4px 0 0;font-size:13px;color:${c.muted}">${c.mood}</p></div>
+  <div style="display:flex;flex-direction:column;gap:9px">${c.sw.map(s=>`<div class="sw"><i style="background:${s[1]}"></i><span><b style="font-weight:500">${s[0]}</b><small style="color:${c.muted}">${s[1]} · ${s[2]}</small></span></div>`).join('')}</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <p style="margin:0;font-family:${c.disp};font-weight:${c.dw};font-size:34px;line-height:1.12;letter-spacing:-.03em">다음 장바구니</p>
+    <p style="margin:0;font-family:${c.disp};font-weight:${c.dw};font-size:22px;letter-spacing:-.02em">다시 구매할 상품</p>
+    <p style="margin:0;font-size:15px">자주 사는 상품을 다시 담기 좋은 순서로 제안합니다.</p>
+    <p style="margin:0;font-size:12.5px;color:${c.muted}">최근 18번 주문 중 9번 · 직전 주문에서도 구매</p>
+    <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:${c.muted}">PRECOMPUTED · M1-64be4cde9e72 ✓</p>
+    <p style="margin:6px 0 0;font-size:12px;color:${c.muted}">${c.fonts}</p></div>
+  <p style="margin:0;font-size:12px;border-top:1px solid ${c.muted};padding-top:10px">구분선 · ${c.rules} · 모서리 직각</p>
+</div>`).join('');
+
+/* ---------- Cards ---------- */
+const st = (lbl, tileBg, inner, name, sub, extra='') => `<div><p class="lbl">${lbl}</p><div style="display:flex;flex-direction:column;gap:9px">
+  <div style="aspect-ratio:4/5;max-width:100%;background:${tileBg};position:relative;display:flex;align-items:center;justify-content:center;${extra}">${inner}</div>
+  <p style="margin:0;font-size:15px;font-weight:500">${name}</p><p style="margin:0;font-size:12.5px;color:#3A3834;border-top:1px solid #D9D2C5;padding-top:8px">${sub}</p></div></div>`;
+const rk = n => `<span style="position:absolute;top:10px;left:12px;font-family:'Instrument Serif',serif;font-size:22px">${n}</span>`;
+document.getElementById('card-states').innerHTML = [
+  st('01 · 기본', '#EFEAE0', rk(1) + `<span style="position:absolute;top:12px;right:12px;font-size:11px;color:#4F6B52;border-bottom:1px solid #4F6B52">다시 구매</span>` + ICON(68,'#1F1E1C'), '그래놀라', '최근 18번 주문 중 9번 · 직전 주문에서도 구매'),
+  st('02 · 마우스 올림', '#E6DFD2', rk(1) + ICON(74,'#1F1E1C') + `<span style="position:absolute;bottom:0;left:0;right:0;background:#1F1E1C;color:#F6F2EA;font-size:12px;padding:9px 12px">이유 자세히 보기</span>`, '<u>그래놀라</u>', '타일 톤 한 단계 · 그림 살짝 확대 · 이름 밑줄'),
+  st('03 · 실제 장바구니 비교 ON', '#EFEAE0', rk(2) + ICON(68,'#1F1E1C') + `<span style="position:absolute;bottom:10px;left:12px;font-size:12px;color:#4F6B52">✓ 실제로 담았어요</span>`, '저지방 우유', '맞힌 카드만 세이지 테두리, 틀린 카드는 그대로', 'outline:1.5px solid #4F6B52;outline-offset:-1.5px'),
+  st('04 · 보충 (지난 구매 부족)', '#EFEAE0', rk(9) + `<span style="position:absolute;top:12px;right:12px;font-size:11px;color:#6B675F;border-bottom:1px dashed #6B675F">많이 팔린 상품</span>` + FRUIT(60,'#1F1E1C'), '바나나', '지난 구매가 적어 많이 팔린 상품으로 채웠어요'),
+  st('05 · 새롭게 발견', '#E7EDE5', `<span style="position:absolute;top:12px;right:12px;font-size:11px;color:#4F6B52;border-bottom:1px solid #4F6B52">처음 만나는 상품</span>` + FRUIT(60,'#1F1E1C'), '블루베리', '‘그릭 요거트’를 산 고객이 함께 담아요')
+].join('');
+document.getElementById('card-details').innerHTML = `
+<div class="detail"><p class="lbl" style="margin:0">06 · 이유 상세 — 구매 습관 기반 (M1)</p><p style="margin:0;font-family:'Noto Serif KR',serif;font-size:22px">그래놀라</p>
+  <dl><dt>지난 주문</dt><dd>18번 중 9번 구매</dd><dt>마지막 구매</dt><dd>직전 주문</dd><dt>최근일수록 가중</dt><dd>λ 0.9</dd><dt>추천 점수</dt><dd>4.95 <span style="color:#6B675F">(구매 확률 아님)</span></dd></dl>
+  <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;border-top:1px solid #D9D2C5;padding-top:8px">PRECOMPUTED · M1-64be4cde9e72 ✓</p></div>
+<div class="detail"><p class="lbl" style="margin:0">07 · 이유 상세 — 여러 신호 결합 (M3-B)</p><p style="margin:0;font-family:'Noto Serif KR',serif;font-size:22px">그래놀라</p>
+  <p style="margin:0;font-size:12.5px">점수를 올린 요인 (모델 기여도 기반)</p>
+  <div style="font-size:13px"><div style="display:flex;justify-content:space-between"><span>최근 18번 주문 중 9번 구매</span><span style="color:#6B675F">큼</span></div><div class="bar4" style="margin-top:6px"><span style="width:82%"></span></div></div>
+  <div style="font-size:13px"><div style="display:flex;justify-content:space-between"><span>주문의 50%에 포함</span><span style="color:#6B675F">작음</span></div><div class="bar4" style="margin-top:6px"><span style="width:18%"></span></div></div>
+  <p style="margin:0;font-size:12px;color:#6B675F">점수를 높인 요인만 보여줍니다 · 추천 점수(구매 확률 아님) 1.84</p>
+  <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F;border-top:1px solid #D9D2C5;padding-top:8px">PRECOMPUTED · M3_B-1bde04f564cf ✓</p></div>
+<div class="detail"><p class="lbl" style="margin:0">08 · 카테고리 그래픽 방향 (얇은 선 1.2px, 14종 중 일부)</p>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${[
+    ['과일','M12 24c0-7 4-12 8-12s8 5 8 12-4 8-8 8-8-1-8-8zM20 12c1-4 4-5 6-5'],['채소','M20 32V18M20 18c-6 0-9-4-9-9 5 0 9 3 9 9zM20 18c6 0 9-4 9-9-5 0-9 3-9 9z'],
+    ['유제품','M14 12h12v20H14zM16 12l2-4h4l2 4M14 18h12'],['베이커리','M10 22c0-6 4-10 10-10s10 4 10 10v8H10z'],['음료','M15 10h10l-2 22h-6zM16 16h8'],
+    ['간식','M11 14h18l-3 16H14zM11 14l3-4h12l3 4'],['곡물·면','M12 30c4-8 4-14 0-20M20 30c4-8 4-14 0-20M28 30c4-8 4-14 0-20'],['생활용품','M16 10h8v4h-8zM14 14h12v18H14zM18 20h4']]
+    .map(i=>`<div style="aspect-ratio:1/1;max-width:100%;background:#EFEAE0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#1F1E1C" stroke-width="1.2" aria-hidden="true"><path d="${i[1]}"/></svg><span style="font-size:11px;color:#6B675F">${i[0]}</span></div>`).join('')}</div>
+  <p style="margin:0;font-size:12px;color:#6B675F">상품 사진 대신 카테고리별 선 그림. 캐릭터·이모지 없이 같은 굵기로.</p></div>`;
+
+/* ---------- Model switch ---------- */
+const MODELS = {
+  m1:{label:'구매 습관 기반', code:'M1 · 기본', ver:'M1-64be4cde9e72', desc:'이 고객이 지난 주문에서 자주, 그리고 최근에 산 상품일수록 위에 놓습니다. 가장 단순하고 설명하기 쉬운 방식이라 기본으로 사용합니다.',
+      items:REPEAT.map(r=>[r[0], r[2]])},
+  m3:{label:'여러 신호 결합', code:'M3-B', ver:'M3_B-1bde04f564cf', desc:'구매 습관에 더해 상품의 재구매율, 함께 사는 상품, 평소 주문 주기를 함께 학습해 순서를 다시 매깁니다. 이유는 점수를 높인 요인(기여도)으로 보여줍니다.',
+      items:[['그래놀라','최근 18번 중 9번 · 주문의 50%에 포함'],['저지방 우유','최근 18번 중 11번'],['슬라이스 치즈','직전 주문에서 구매'],['키친타월','평소 재구매 간격에 가까워짐'],['아보카도','최근 18번 중 8번'],['그릭 요거트','구매자의 62%가 다시 산 상품'],['통밀 식빵','최근 18번 중 7번'],['바나나','최근 18번 중 6번'],['계란','직전 주문에서 구매'],['블루베리','함께 구매되는 상품 순위 2위']]},
+  m0:{label:'많이 팔린 순', code:'M0 · 기준선', ver:'M0-327d8e99223f', desc:'모든 고객에게 같은 목록입니다. 개인화가 얼마나 차이를 만드는지 비교하기 위한 기준선입니다.',
+      items:[['바나나','전체 구매 순위 1위'],['저지방 우유','전체 구매 순위 2위'],['계란','전체 구매 순위 3위'],['생수','전체 구매 순위 4위'],['아보카도','전체 구매 순위 5위'],['딸기','전체 구매 순위 6위'],['식빵','전체 구매 순위 7위'],['양파','전체 구매 순위 8위'],['콜라','전체 구매 순위 9위'],['감자칩','전체 구매 순위 10위']]}
+};
+const sw = {model:'m3', side:true};
+function renderSwitch(){
+  const cur = MODELS[sw.model], base = MODELS.m1.items, bi = {}; base.forEach((x,i)=>bi[x[0]]=i+1);
+  const names = new Set(cur.items.map(x=>x[0]));
+  const rows = cur.items.map((x,i)=>{ let mv='', col='#6B675F'; const b=bi[x[0]];
+    if (sw.model!=='m1'){ if(!b){mv='새로 들어옴';col='#4F6B52'} else if(b>i+1){mv='▲ '+(b-i-1);col='#4F6B52'} else if(b<i+1){mv='▼ '+(i+1-b)} else mv='같은 순위' }
+    return `<div class="sw-row"><span style="font-family:'Instrument Serif',serif;font-size:22px">${i+1}</span><span style="width:50px;height:50px;background:#EFEAE0;display:flex;align-items:center;justify-content:center">${ICON(28,'#1F1E1C')}</span><span style="display:flex;flex-direction:column;min-width:0"><b style="font-weight:500">${esc(x[0])}</b><span style="font-size:12.5px;color:#3A3834">${esc(x[1])}</span></span><span style="font-size:12px;color:${col};text-align:right">${mv}</span></div>`; }).join('');
+  const overlap = base.filter(x=>names.has(x[0])).length, moved = (rows.match(/▲|▼/g)||[]).length;
+  const side = (sw.side && sw.model!=='m1') ? `<div style="flex:1 1 300px;min-width:0;border-left:1px solid #D9D2C5;padding-left:24px;display:flex;flex-direction:column;gap:12px">
+    <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F">기본 방식 · 구매 습관 기반 (M1)</p>
+    <div style="border-top:1px solid #1F1E1C">${base.map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #D9D2C5;font-size:14px;color:${names.has(x[0])?'#1F1E1C':'#6B675F'}"><span>${i+1}  ${esc(x[0])}</span><span style="font-size:12px">${names.has(x[0])?'':'빠짐'}</span></div>`).join('')}</div>
+    <p style="margin:0;font-size:13px">겹치는 상품 <b>${overlap}</b>/10 · 순위가 달라진 상품 <b>${moved}</b>개</p>
+    <p style="margin:0;font-size:12px;color:#6B675F;border-top:1px solid #D9D2C5;padding-top:10px">합성 데이터의 생성 규칙상 두 방식의 차이가 뚜렷하게 나타나지 않았습니다. <span style="color:#4F6B52;border-bottom:1px solid #4F6B52">비교 결과 보기</span></p></div>` : '';
+  document.getElementById('switch-root').innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;border-bottom:1px solid #1F1E1C;padding-bottom:16px">
+    <div><p style="margin:0 0 6px;font-size:13px;color:#6B675F">추천 방식을 바꿔 보세요</p><h3 style="margin:0;font-family:'Noto Serif KR',serif;font-weight:500;font-size:clamp(26px,3vw,36px)">다시 구매할 상품 <i style="font-family:'Instrument Serif',serif;color:#4F6B52">Top 10</i></h3></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+      <div role="tablist" aria-label="추천 방식" style="display:flex;border:1px solid #1F1E1C;flex-wrap:wrap">${['m1','m3','m0'].map((k,i)=>`<button type="button" role="tab" aria-selected="${sw.model===k}" data-m="${k}" style="font-family:inherit;text-align:left;padding:9px 14px;min-height:44px;border:0;${i?'border-left:1px solid #1F1E1C;':''}cursor:pointer;background:${sw.model===k?'#1F1E1C':'transparent'};color:${sw.model===k?'#F6F2EA':'#1F1E1C'}"><span style="display:block;font-size:14px">${MODELS[k].label}</span><span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;opacity:.75">${MODELS[k].code}</span></button>`).join('')}</div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input id="sw-side" type="checkbox" ${sw.side?'checked':''} style="accent-color:#4F6B52;width:16px;height:16px"> 기본 방식과 나란히 보기</label></div></div>
+  <p style="margin:14px 0 18px;font-size:14px;line-height:1.7;color:#3A3834;max-width:70ch">${cur.desc}</p>
+  <div style="display:flex;gap:28px;flex-wrap:wrap"><div style="flex:2 1 460px;min-width:0"><p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F">${cur.label} · PRECOMPUTED · ${cur.ver} ✓</p><div style="border-top:1px solid #1F1E1C">${rows}</div></div>${side}</div>
+  <p style="margin:16px 0 0;font-size:12px;color:#6B675F">전환 애니메이션: 같은 상품은 제자리에서 순위만 바뀌고(0.25초), 새로 들어온 상품만 나타납니다. ‘동작 줄이기’ 설정이면 즉시 교체.</p>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sw.model=b.dataset.m;renderSwitch()});
+  document.getElementById('sw-side').onchange=e=>{sw.side=e.target.checked;renderSwitch()};
+}
+renderSwitch();
+
+/* ---------- Playground (illustrative similarity values) ---------- */
+const CAT = {'스파게티면':'곡물·면','토마토 파스타소스':'소스·양념','파마산 치즈':'유제품','마늘':'채소','펜네':'곡물·면','올리브유':'소스·양념','식빵':'베이커리','계란':'유제품','버터':'유제품','딸기잼':'아침식사','우유':'유제품','주방세제':'생활용품','수세미':'생활용품','키친타월':'생활용품','바나나':'과일','그래놀라':'아침식사'};
+const NB = {'스파게티면':[['토마토 파스타소스',.42],['파마산 치즈',.38],['마늘',.33],['올리브유',.18]],'토마토 파스타소스':[['스파게티면',.42],['파마산 치즈',.36],['마늘',.29],['펜네',.2]],
+  '파마산 치즈':[['스파게티면',.38],['토마토 파스타소스',.36],['마늘',.22]],'마늘':[['스파게티면',.33],['토마토 파스타소스',.29],['올리브유',.21]],'식빵':[['계란',.4],['버터',.37],['딸기잼',.33],['우유',.2]],
+  '계란':[['식빵',.4],['버터',.31],['우유',.25]],'버터':[['식빵',.37],['계란',.31],['딸기잼',.19]],'주방세제':[['수세미',.45],['키친타월',.39]],'수세미':[['주방세제',.45],['키친타월',.3]],'키친타월':[['주방세제',.39],['수세미',.3]]};
+const POP = ['바나나','우유','계란','식빵','그래놀라'];
+const pg = {q:'', basket:['스파게티면','토마토 파스타소스']};
+function renderPg(){
+  const B = new Set(pg.basket), score={}, parts={};
+  [...pg.basket].sort().forEach(i=>(NB[i]||[]).forEach(([j,s])=>{ if(B.has(j))return; score[j]=(score[j]||0)+s; (parts[j]=parts[j]||[]).push([i,s]); }));
+  const ranked = Object.keys(score).sort((a,b)=>score[b]-score[a]||(a<b?-1:1)).slice(0,6);
+  let recs = ranked.map(j=>({name:j, because:parts[j].sort((a,b)=>b[1]-a[1])[0][0], bars:parts[j]}));
+  for (const p of POP){ if(recs.length>=6||!pg.basket.length)break; if(!B.has(p)&&!ranked.includes(p)) recs.push({name:p, because:null, bars:[]}); }
+  const q = pg.q.trim(), res = Object.keys(CAT).filter(n=>!q||n.includes(q)||CAT[n].includes(q)).slice(0,8);
+  document.getElementById('pg-root').innerHTML = `
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #1F1E1C;padding-bottom:16px;margin-bottom:20px">
+    <div><h3 style="margin:0;font-family:'Noto Serif KR',serif;font-weight:500;font-size:clamp(26px,3vw,38px)">장바구니 놀이터</h3><p style="margin:6px 0 0;font-size:14px;color:#3A3834">상품을 담으면, 함께 담기는 상품을 바로 계산해 보여줍니다.</p></div>
+    <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F">BROWSER · 브라우저에서 실행 · M2_cosine-ab253fe17e59 ✓ · 합성 데이터</p></div>
+  <div class="pg">
+    <div><label for="pg-q" style="font-size:13px;color:#6B675F">상품 찾기</label><input id="pg-q" type="search" placeholder="예: 우유, 파스타" value="${esc(pg.q)}">
+      <div style="margin-top:6px">${res.length?res.map(n=>`<button type="button" class="pick" data-add="${esc(n)}"><span>${esc(n)} <small style="color:#6B675F">${esc(CAT[n])}</small></span><span style="font-size:13px;color:${B.has(n)?'#6B675F':'#4F6B52'}">${B.has(n)?'담김':'+ 담기'}</span></button>`).join(''):`<p style="font-size:14px;color:#6B675F">‘${esc(q)}’에 맞는 상품이 없어요. 다른 이름이나 카테고리로 찾아보세요.</p>`}</div></div>
+    <div style="border-left:1px solid #D9D2C5;padding-left:22px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-weight:500;font-size:17px">내 장바구니 <span style="color:#6B675F">${pg.basket.length}</span></b><button type="button" id="pg-clear" style="font-family:inherit;font-size:12px;background:none;border:0;border-bottom:1px solid #6B675F;color:#6B675F;cursor:pointer;min-height:32px">비우기</button></div>
+      ${pg.basket.length?pg.basket.map(n=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #D9D2C5"><span>${esc(n)}</span><button type="button" aria-label="${esc(n)} 빼기" data-rm="${esc(n)}" style="font-family:inherit;font-size:18px;background:none;border:0;color:#6B675F;cursor:pointer;width:44px;height:44px">×</button></div>`).join('')
+      :`<p style="font-size:14px;color:#3A3834">비어 있어요. 상품을 담거나 예시로 시작해 보세요.</p>${[['파스타 재료',['스파게티면','토마토 파스타소스']],['아침 식사',['식빵','계란']],['주방 청소',['주방세제']]].map(([l,it])=>`<button type="button" data-preset='${JSON.stringify(it)}' style="font-family:inherit;display:block;width:100%;text-align:left;margin-top:8px;padding:11px 14px;background:transparent;border:1px solid #1F1E1C;color:#1F1E1C;cursor:pointer;min-height:44px">${l}</button>`).join('')}`}</div>
+    <div style="border-left:1px solid #1F1E1C;padding-left:22px"><b style="font-weight:500;font-size:17px">함께 담으면 좋은 상품</b>
+      ${pg.basket.length?recs.map((r,i)=>`<div style="padding:10px 0;border-bottom:1px solid #D9D2C5;display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B675F;margin-right:8px">${String(i+1).padStart(2,'0')}</span><b style="font-weight:500">${esc(r.name)}</b> <span style="font-size:12.5px;color:${r.because?'#4F6B52':'#6B675F'}">${r.because?'← '+esc(r.because):'보충 · 많이 팔린 상품'}</span></span>
+          <button type="button" data-add="${esc(r.name)}" style="font-family:inherit;font-size:13px;padding:6px 12px;min-height:36px;background:#1F1E1C;color:#F6F2EA;border:0;cursor:pointer">담기</button></div>
+        ${r.bars.map(([n,s])=>`<div style="display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:12px;color:#3A3834"><span>${esc(n)}</span><span class="bar4"><span style="width:${Math.round(s/.5*100)}%"></span></span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B675F">${s.toFixed(2)}</span></div>`).join('')}</div>`).join('')
+      :'<p style="font-size:14px;color:#6B675F">장바구니에 상품을 담으면 여기에 나타납니다.</p>'}
+      <p style="margin:10px 0 0;font-size:12px;color:#6B675F">막대 = 담은 상품과의 유사도. 연관 상품이 부족하면 많이 팔린 상품으로 채우고 ‘보충’으로 표시합니다.</p></div>
+  </div>`;
+  const add = n => { if(!pg.basket.includes(n)) pg.basket=[...pg.basket,n]; renderPg(); };
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{pg.basket=pg.basket.filter(x=>x!==b.dataset.rm);renderPg()});
+  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{pg.basket=JSON.parse(b.dataset.preset);renderPg()});
+  const c=document.getElementById('pg-clear'); if(c) c.onclick=()=>{pg.basket=[];renderPg()};
+  const qi=document.getElementById('pg-q'); qi.oninput=e=>{pg.q=e.target.value; const pos=e.target.selectionStart; renderPg(); const n=document.getElementById('pg-q'); n.focus(); n.setSelectionRange(pos,pos);};
+}
+renderPg();
+
+/* ---------- Mobile ---------- */
+const top4 = REPEAT.slice(0,4);
+document.getElementById('phones').innerHTML = `
+<div><p style="margin:0 0 10px;font-size:13px"><b>01 · 첫 화면</b> — 소개는 짧게, 바로 체험</p><div class="phone">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #1F1E1C"><span style="font-family:'Instrument Serif',serif;font-size:21px">Your Next Basket</span><span style="font-size:11px;color:#6B675F;border:1px solid #CFC8BB;padding:3px 7px">합성 데이터</span></div>
+  <div style="padding:24px 18px 18px;border-bottom:1px solid #D9D2C5"><p style="margin:0;font-family:'Noto Serif KR',serif;font-weight:500;font-size:29px;line-height:1.22;letter-spacing:-.02em">다음 장바구니를, 지난 장보기에서 찾습니다.</p><p style="margin:12px 0 0;font-size:14px;color:#3A3834">추천마다 고른 이유가 함께 나옵니다.</p></div>
+  <div style="padding:14px 18px;display:flex;gap:8px;overflow:hidden;border-bottom:1px solid #D9D2C5;font-size:13px;white-space:nowrap"><span style="padding:8px 11px;background:#1F1E1C;color:#F6F2EA">자주 사는 단골</span><span style="padding:8px 11px;border:1px solid #CFC8BB">새로운 걸 찾는</span><span style="padding:8px 11px;border:1px solid #CFC8BB">막 시작한</span></div>
+  <div style="padding:16px 18px;flex:1 1 auto"><p style="margin:0 0 6px;font-family:'Noto Serif KR',serif;font-size:21px">다시 구매할 상품</p>${top4.map((r,i)=>`<div style="display:grid;grid-template-columns:20px 58px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #D9D2C5"><span style="font-family:'Instrument Serif',serif;font-size:19px">${i+1}</span><span style="width:58px;height:58px;background:#EFEAE0;display:flex;align-items:center;justify-content:center">${ICON(30,'#1F1E1C')}</span><span><b style="font-weight:500">${esc(r[0])}</b><br><small style="color:#3A3834">${esc(r[2].replace('최근 ',''))}</small></span></div>`).join('')}</div>
+  <div class="tb"><span class="on">추천</span><span>놀이터</span><span>비교</span><span>안내</span></div></div></div>
+<div><p style="margin:0 0 10px;font-size:13px"><b>02 · 방식 전환과 이유</b> — 상세는 하단 시트</p><div class="phone">
+  <div style="padding:14px 18px;border-bottom:1px solid #1F1E1C;font-family:'Noto Serif KR',serif;font-size:21px">다시 구매할 상품</div>
+  <div style="display:flex;border-bottom:1px solid #D9D2C5;font-size:13px"><span style="flex:1;text-align:center;padding:11px 0;border-bottom:2px solid #1F1E1C;font-weight:600">구매 습관</span><span style="flex:1;text-align:center;padding:11px 0;color:#6B675F">신호 결합</span><span style="flex:1;text-align:center;padding:11px 0;color:#6B675F">많이 팔린</span></div>
+  <div style="padding:6px 18px;opacity:.45">${top4.map((r,i)=>`<div style="padding:13px 0;border-bottom:1px solid #D9D2C5">${i+1}  ${esc(r[0])}</div>`).join('')}</div>
+  <div class="sheet" style="bottom:0"><span class="grip"></span><p style="margin:0;font-family:'Noto Serif KR',serif;font-size:21px">그래놀라</p>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px"><span style="color:#6B675F">지난 주문</span><span>18번 중 9번 구매</span><span style="color:#6B675F">마지막 구매</span><span>직전 주문</span><span style="color:#6B675F">추천 점수</span><span>4.95 (구매 확률 아님)</span></div>
+    <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#6B675F">PRECOMPUTED · M1-64be4cde9e72 ✓</p>
+    <span style="text-align:center;padding:12px;background:#1F1E1C;color:#F6F2EA;font-size:14px">닫기</span></div></div></div>
+<div><p style="margin:0 0 10px;font-size:13px"><b>03 · 놀이터</b> — 장바구니는 끌어올리는 시트</p><div class="phone">
+  <div style="padding:14px 18px;border-bottom:1px solid #1F1E1C;display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Noto Serif KR',serif;font-size:21px">장바구니 놀이터</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#6B675F">BROWSER</span></div>
+  <div style="padding:13px 18px;border-bottom:1px solid #D9D2C5;color:#6B675F">상품 찾기 …</div>
+  <div style="padding:12px 18px;flex:1 1 auto"><p style="margin:0 0 6px;font-weight:500">함께 담으면 좋은 상품</p>${[['파마산 치즈','스파게티면'],['마늘','스파게티면'],['올리브유','마늘'],['펜네','토마토 파스타소스']].map(r=>`<div style="padding:11px 0;border-bottom:1px solid #D9D2C5;display:flex;justify-content:space-between;align-items:center"><span>${r[0]}<br><small style="color:#4F6B52">← ${r[1]}</small></span><span style="font-size:13px;padding:7px 11px;background:#1F1E1C;color:#F6F2EA">담기</span></div>`).join('')}</div>
+  <div class="sheet" style="bottom:50px"><span class="grip"></span><span style="font-size:14px;font-weight:500">내 장바구니 2 · 스파게티면, 토마토 파스타소스</span></div>
+  <div class="tb"><span>추천</span><span class="on">놀이터</span><span>비교</span><span>안내</span></div></div></div>`;
+</script>
