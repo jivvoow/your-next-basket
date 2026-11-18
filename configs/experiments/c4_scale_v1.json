@@ -1,0 +1,36 @@
+{
+  "name": "c4_scale_v1",
+  "phase": "3-7",
+  "decisions": ["D-005a", "D-028", "D-016", "D-019", "D-013"],
+  "purpose": "Is the 20% Train development sample enough? Retrain the fitted parts at 20/40/60/100% of Train and check whether the conclusions on the SAME validation users stay the same (C4).",
+  "fixed_before_running": true,
+  "registered": "2026-11-18, before any 40/60/100% result was produced",
+  "fit_pcts": [20, 40, 60, 100],
+  "evaluation": {"split": "val", "population": "all validation users (13,213)", "k": 10, "n_boot": 1000, "seed": 0},
+  "models": {
+    "M0": {"what": "popularity", "fitted_on": "train sample history"},
+    "M1": {"what": "personal recency-weighted frequency", "lambda": 0.8, "fitted_on": "nothing (lambda fixed from D-013); only the popularity fallback depends on the sample"},
+    "M2_discovery": {"what": "item-CF cosine + recency, exclude history (D-019 V3)", "similarity": "cosine", "weighting": "recency", "lambda": 0.8, "min_support": 30, "n_neighbors": 100, "fitted_on": "train sample history"},
+    "M3_B": {"what": "LightGBM LambdaRank with history context (D-016 version B)", "params": {"learning_rate": 0.1, "num_leaves": 31, "min_data_in_leaf": 50},
+             "num_boost_round": 1000, "early_stopping_rounds": 50, "candidates": "history all + conditional item-CF top 100 (D-015)",
+             "inner_split": {"salt": "ynb-inner-v1", "train_pct": 80, "note": "inner split of each train sample; nested across levels"},
+             "fitted_on": "inner-train users of the train sample; early stopping on inner-val users of the same sample"}
+  },
+  "not_varied": [
+    "M1 lambda stays 0.8 (selected on Train 20%, D-013) - re-selecting it per level is out of scope",
+    "M3-B hyper-parameters stay at the 20% selection (no grid per level) - limitation: the best setting may shift with data size"
+  ],
+  "c4_criteria": {
+    "compare": "consecutive levels: 20 vs 40, 40 vs 60, 60 vs 100 (all four levels are run and reported)",
+    "a_model_ranking": "order of M0, M1, M3_B by NDCG@10 (validation mean) is identical",
+    "b_paired_signs": {"pairs": ["M1 - M0", "M3_B - M1", "M3_B - M0"], "metrics": ["ndcg@10", "recall@10"], "rule": "sign of the paired mean difference is identical"},
+    "c_conclusions": {
+      "segments": "per history_bin: sign of (M3_B - M1) NDCG@10 paired mean is identical",
+      "repeat_new": "best model on recall_repeat@10 among M0/M1/M3_B and best model on recall_new@10 among M0/M1/M3_B/M2_discovery are identical"
+    },
+    "decision_rule": "20% is adequate if 20 vs 40 meets a, b and c. Otherwise the smallest level whose comparison with the next level meets a, b and c is the adequate one; if none, development uses 100%.",
+    "also_reported_not_judged": "CI-based verdicts (higher / lower / inconclusive), absolute metric levels, runtime and peak memory per level"
+  },
+  "resources": "levels run in order 20->40->60->100; if a level fails for lack of memory or time, the failure is recorded and C4 is judged on the completed levels (no rule change after seeing results)",
+  "outputs": "reports/phase3/09_c4_scale.json (local only, D-004); this config and the code are tracked"
+}
