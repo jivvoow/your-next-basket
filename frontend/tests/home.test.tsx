@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { DataProvider } from '../src/data/DataContext';
 import { loadVerifiedData } from '../src/data/loader';
 import type { AppData } from '../src/data/types';
+import { customerLabel } from '../src/lib/models';
 import { shortReason } from '../src/lib/reasons';
 import Home, { HomeView } from '../src/pages/Home';
 import { fetcherFrom, realFiles, withJson } from './fixtures';
@@ -68,7 +69,8 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
     await user.click(screen.getByRole('button', { name: /Top 10 전체 보기/ }));
     for (const seg of ['자주 사는 단골', '새로운 걸 찾는 고객', '이제 막 시작한 고객', '오래 이용한 고객']) {
       await user.click(within(screen.getByRole('group', { name: '고객 유형' })).getByRole('button', { name: new RegExp(seg) }));
-      const id = screen.getByTestId('profile-title').textContent!.match(/고객 (D\d+)/)![1]!;
+      const shownName = screen.getByTestId('profile-title').textContent!.match(/고객 \d+/)![0];
+      const id = data.customers.find((c) => customerLabel(c.demo_id) === shownName)!.demo_id;
       for (const [key, label] of [['M1', /구매 습관 기반/], ['M3_B', /구매 패턴 AI/], ['M0', /인기 상품 기반/]] as const) {
         await user.click(modelButton(label));
         const recs = data.recs[id]!.repeat[key];
@@ -92,7 +94,7 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
 });
 
 describe('Home — customer selection labels (UX 2026-11-18)', () => {
-  it('shows the question, four selectable types with descriptions, and a clear customer profile', async () => {
+  it('shows the question, four selectable types, and the selected customer in one line without internal ids', async () => {
     const user = userEvent.setup();
     renderHome();
     expect(screen.getByRole('heading', { name: '어떤 고객의 추천을 볼까요?' })).toBeInTheDocument();
@@ -100,37 +102,41 @@ describe('Home — customer selection labels (UX 2026-11-18)', () => {
     const types = within(group).getAllByRole('button');
     expect(types).toHaveLength(4);
     expect(types[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(types[2]).toHaveTextContent('이제 막 시작한 고객구매 이력이 짧은 고객');
+    expect(types[2]).toHaveTextContent('이제 막 시작한 고객');
+    expect(types[2]).toHaveTextContent('구매 이력이 짧은 고객');
     const c = data.customers[0]!;
-    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 ${c.demo_id}자주 사는 단골`);
-    expect(screen.getByTestId('repeat-title')).toHaveTextContent(`고객 ${c.demo_id}을 위한 다음 장바구니 추천`);
+    const name = customerLabel(c.demo_id);
+    expect(name).toBe(`고객 ${Number(c.demo_id.slice(1))}`);
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(
+      `${name} · 자주 사는 단골 · 주문 ${c.n_past_orders}회 · 평균 주문 간격 ${c.median_interval_days}일`,
+    );
+    expect(screen.getByTestId('repeat-title')).toHaveTextContent(`${name}의 다음 장바구니 추천`);
     expect(screen.getByTestId('repeat-context')).toHaveTextContent(`지난 주문 ${c.n_past_orders}회`);
     const firstFrequent = data.products.get(c.frequent_items[0]!.product_id)!.name;
-    expect(screen.getByTestId('profile-frequent')).toHaveTextContent(`${firstFrequent} ${c.frequent_items[0]!.count}회`);
-    expect(screen.getByText('지금까지 주문').parentElement).toHaveTextContent(`지금까지 주문${c.n_past_orders}회`);
-    expect(screen.getByText('한 번에 평균').parentElement).toHaveTextContent(`한 번에 평균${Math.round(c.mean_basket_size)}개 구매`);
-    expect(screen.getByText('재구매 비중').parentElement).toHaveTextContent(`${Math.round(c.repeat_share_history * 100)}%`);
-    expect(screen.getByRole('img', { name: new RegExp(`^고객 ${c.demo_id}의 다음 장바구니 후보`) })).toBeInTheDocument();
+    expect(screen.getByTestId('profile-frequent')).toHaveTextContent(`자주 산 상품: ${firstFrequent}`);
+    // no stat cards, no internal ids (D01…) anywhere in the rendered text
+    expect(screen.queryByText('지금까지 주문')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/D\d{2}/);
     await user.click(types[3]!);
     expect(types[3]).toHaveAttribute('aria-pressed', 'true');
     expect(types[0]).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('profile-title')).toHaveTextContent('오래 이용한 고객');
   });
 
-  it('prev/next customer buttons (hero and profile) change the customer, title and list', async () => {
+  it('prev/next customer buttons (only in the selection area) change the customer, title and list', async () => {
     const user = userEvent.setup();
     renderHome();
     const loyal = data.customers.filter((c) => c.segment === 'loyal');
     const next = screen.getAllByRole('button', { name: '자주 사는 단골의 다음 고객 보기' });
-    expect(next).toHaveLength(2); // hero + profile
+    expect(next).toHaveLength(1); // the hero is static
     await user.click(next[0]!);
-    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 ${loyal[1]!.demo_id}`);
-    expect(screen.getByTestId('repeat-title')).toHaveTextContent(`고객 ${loyal[1]!.demo_id}`);
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(customerLabel(loyal[1]!.demo_id));
+    expect(screen.getByTestId('repeat-title')).toHaveTextContent(`${customerLabel(loyal[1]!.demo_id)}의 다음 장바구니 추천`);
     const first = data.recs[loyal[1]!.demo_id]!.repeat.M1[0]!;
     await waitFor(() => expect(document.querySelector('#repeat [aria-label$="이유 자세히 보기"]')!.getAttribute('aria-label')).toBe(`1위 ${data.products.get(first.product_id)!.name}, 이유 자세히 보기`));
-    await user.click(screen.getAllByRole('button', { name: '자주 사는 단골의 이전 고객 보기' })[1]!);
-    await user.click(screen.getAllByRole('button', { name: '자주 사는 단골의 이전 고객 보기' })[1]!);
-    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 ${loyal[loyal.length - 1]!.demo_id}`); // wraps around
+    await user.click(screen.getByRole('button', { name: '자주 사는 단골의 이전 고객 보기' }));
+    await user.click(screen.getByRole('button', { name: '자주 사는 단골의 이전 고객 보기' }));
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(`${customerLabel(loyal[loyal.length - 1]!.demo_id)} ·`); // wraps around
   });
 
   it('model buttons explain themselves (description attached for hover / focus / screen readers)', () => {

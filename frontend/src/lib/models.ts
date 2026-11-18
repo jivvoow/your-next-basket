@@ -65,3 +65,8 @@ export const FEATURE_LABEL: Record<string, string> = {
   p_popularity: '상품 인기도',
   p_repeat_buyer_rate: '재구매 고객 비율',
 };
+
+/** User-facing customer name ("고객 7"). The internal demo id (D07) stays in data, URLs and tests only. */
+export function customerLabel(demoId: string): string {
+  return `고객 ${Number(demoId.replace(/\D/g, ''))}`;
+}

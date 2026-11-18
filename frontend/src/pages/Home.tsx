@@ -32,7 +32,8 @@ export function HomeView({ data }: { data: AppData }) {
 
   const customer = bySeg[segment][index]!;
   const hits = useMemo(() => new Set(customer.next_basket.map((x) => x.product_id)), [customer]);
-  const top3 = data.recs[customer.demo_id]!.repeat[model].slice(0, 3).map((r) => data.products.get(r.product_id)!);
+  // hero still life: the most bought products overall (the same for every customer), not a customer's list
+  const heroProducts = useMemo(() => data.recs[data.customers[0]!.demo_id]!.repeat.M0.slice(0, 3).map((r) => data.products.get(r.product_id)!), [data]);
 
   const switchModel = (m: RepeatModel) => {
     setPrevModel(model);
@@ -49,16 +50,7 @@ export function HomeView({ data }: { data: AppData }) {
 
   return (
     <div className="wrap">
-      <HomeHero
-        demoId={customer.demo_id}
-        segmentLabel={SEGMENTS.find((s) => s.key === segment)!.label}
-        model={model}
-        top3={top3}
-        index={index}
-        count={n}
-        onPrev={() => resetFor(segment, (index - 1 + n) % n)}
-        onNext={() => resetFor(segment, (index + 1) % n)}
-      />
+      <HomeHero products={heroProducts} />
       <CustomerPicker
         data={data}
         segment={segment}

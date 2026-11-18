@@ -15,7 +15,7 @@ test('changing customer and model updates the URL', async ({ page }) => {
   await page.getByRole('combobox', { name: '고객' }).selectOption('D07');
   await page.getByRole('group', { name: '비교할 방식' }).getByRole('button', { name: /인기 상품 기반/ }).click();
   await expect(page).toHaveURL(/\/compare\?c=D07&m=M0$/);
-  await expect(page.getByTestId('sbs-summary')).toContainText('D07');
+  await expect(page.getByTestId('sbs-summary')).toContainText('고객 7');
 });
 
 test('metrics are shown exactly as in metrics.json', async ({ page }) => {

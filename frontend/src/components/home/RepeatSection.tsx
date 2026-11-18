@@ -1,8 +1,7 @@
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import type { AppData, Customer, RecItem, RepeatModel } from '../../data/types';
 import { MOTION } from '../../design/motion';
-import { objectParticle } from '../../lib/korean';
-import { MODEL_INFO, SEGMENTS } from '../../lib/models';
+import { customerLabel, MODEL_INFO } from '../../lib/models';
 import { changeSummary, rankMove } from '../../lib/reasons';
 import { ModelSwitch } from '../ModelSwitch';
 import { ProductCard, RankRow } from '../ProductCard';
@@ -44,17 +43,15 @@ export function RepeatSection({ data, customer, model, prevModel, onModel, compa
     reasonOk: !data.reasonIssues.has(r),
   });
 
-  const who = `고객 ${customer.demo_id}`;
-  const segLabel = SEGMENTS.find((s) => s.key === customer.segment)?.label ?? customer.segment;
+  const who = customerLabel(customer.demo_id);
   return (
     <section id="repeat" className="grid-12 scroll-mt-20 border-t border-ink pb-16 pt-12" aria-labelledby="repeat-title">
-      <SectionIndex number="3 · 맞춤 추천" label="다시 구매" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
+      <SectionIndex number="01" label="다시 구매" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
       <div className="col-span-12 min-w-0 md:col-span-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="repeat-title" className="m-0 font-display text-section" data-testid="repeat-title">
-              {who}
-              {objectParticle(who)} 위한 다음 장바구니 추천
+              <span className="text-sage-ink">{who}</span>의 다음 장바구니 추천
             </h2>
             <p className="m-0 mt-1.5 text-body text-ink-2">
               다시 구매할 상품 <i className="font-latin text-sage">Top 10</i>
@@ -70,15 +67,10 @@ export function RepeatSection({ data, customer, model, prevModel, onModel, compa
             </Toggle>
           </div>
         </div>
-        <p className="m-0 mt-5 max-w-[72ch] border-l-2 border-sage bg-raised px-4 py-3 text-sm leading-[1.7] text-ink-2" aria-live="polite" data-testid="repeat-context">
-          <b className="font-medium text-ink">{who}</b> · {segLabel} · 지난 주문 {customer.n_past_orders}회 · 재구매 비중 {Math.round(customer.repeat_share_history * 100)}%
-          <br />
+        <p className="m-0 mt-4 max-w-[72ch] text-sm leading-[1.7] text-ink-2" aria-live="polite" data-testid="repeat-context">
           {model === 'M0'
             ? '인기 상품 기반은 개인화 없이 모든 고객에게 같은 목록을 보여주는 기준선이에요.'
-            : `이 고객의 지난 주문 ${customer.n_past_orders}회 구매 이력으로 순위를 매겼어요. 위에서 고객을 바꾸면 순위·추천 이유·발견 상품이 함께 바뀝니다.`}
-        </p>
-        <p className="m-0 mt-4 max-w-[68ch] text-sm leading-[1.7] text-ink-2" data-testid="model-desc">
-          {MODEL_INFO[model].desc}
+            : `${who}의 지난 주문 ${customer.n_past_orders}회 구매 이력으로 순위를 매겼어요.`}
         </p>
         <div className="mb-4 mt-6 flex min-h-[34px] flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-3">
           <span className="text-small text-ink-2" aria-live="polite" data-testid="change-summary">

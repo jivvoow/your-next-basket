@@ -11,8 +11,9 @@ test.beforeEach(async ({ page }) => {
 test('first screen: customer profile, types and the default model', async ({ page }) => {
   await expect(page.getByRole('heading', { name: '어떤 고객의 추천을 볼까요?' })).toBeVisible();
   await expect(page.getByRole('group', { name: '고객 유형' }).getByRole('button')).toHaveCount(4);
-  await expect(page.getByTestId('profile-title')).toContainText('고객 D01');
-  await expect(page.getByTestId('repeat-title')).toContainText('고객 D01을 위한 다음 장바구니 추천');
+  await expect(page.getByTestId('profile-title')).toContainText('고객 1 · 자주 사는 단골');
+  await expect(page.getByTestId('repeat-title')).toContainText('고객 1의 다음 장바구니 추천');
+  await expect(page.locator('main')).not.toContainText('D01');
   await expect(page.getByRole('group', { name: '추천 방식' }).getByRole('button', { name: /구매 습관 기반/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('repeat-provenance')).toContainText(`PRECOMPUTED · ${manifest.models.M1!.model_version}`);
   await expect(repeatButtons(page)).toHaveCount(10); // 5 cards + 5 rows (rows collapsed)
@@ -74,9 +75,9 @@ test('compare-with-real-basket toggle is off by default and counts hits when on'
 test('choosing a customer type and the next customer changes profile and list', async ({ page }) => {
   await page.getByRole('group', { name: '고객 유형' }).getByRole('button', { name: /오래 이용한 고객/ }).click();
   const long = customers.filter((c) => c.segment === 'long');
-  await expect(page.getByTestId('profile-title')).toContainText(`고객 ${long[0]!.demo_id}오래 이용한 고객`);
-  await page.getByRole('button', { name: '오래 이용한 고객의 다음 고객 보기' }).first().click();
-  await expect(page.getByTestId('profile-title')).toContainText(`고객 ${long[1]!.demo_id}`);
+  await expect(page.getByTestId('profile-title')).toContainText(`고객 ${Number(long[0]!.demo_id.slice(1))} · 오래 이용한 고객`);
+  await page.getByRole('button', { name: '오래 이용한 고객의 다음 고객 보기' }).click();
+  await expect(page.getByTestId('profile-title')).toContainText(`고객 ${Number(long[1]!.demo_id.slice(1))} ·`);
   await expect(repeatButtons(page).first()).toHaveAttribute('aria-label', cardLabels(recs[long[1]!.demo_id]!.repeat.M1!)[0]!);
 });
 

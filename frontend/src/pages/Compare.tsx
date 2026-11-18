@@ -8,7 +8,7 @@ import { Toggle } from '../components/ui/Toggle';
 import { VerifiedGate } from '../components/VerifiedGate';
 import type { AppData, CI, MetricKey, ModelKey, RepeatModel } from '../data/types';
 import { ciVerdict, fmt3, fmtSigned, pct, sideBySide, type Verdict } from '../lib/compare';
-import { MODEL_INFO, SEGMENTS } from '../lib/models';
+import { customerLabel, MODEL_INFO, SEGMENTS } from '../lib/models';
 import { moveAria, moveLabel } from '../lib/reasons';
 
 export default function Compare() {
@@ -96,7 +96,7 @@ export function CompareView({ data }: { data: AppData }) {
                     .filter((c) => c.segment === g.key)
                     .map((c) => (
                       <option key={c.demo_id} value={c.demo_id}>
-                        {c.demo_id} · 지난 주문 {c.n_past_orders}회
+                        {customerLabel(c.demo_id)} · 지난 주문 {c.n_past_orders}회
                       </option>
                     ))}
                 </optgroup>
@@ -113,7 +113,7 @@ export function CompareView({ data }: { data: AppData }) {
         </div>
 
         <p className="m-0 mb-4 text-small text-ink-2" aria-live="polite" data-testid="sbs-summary">
-          {customer.demo_id} ({segLabel(customer.segment)}) · 겹치는 상품 <b className="font-medium">{s.overlap}</b>/10 · 같은 순위{' '}
+          {customerLabel(customer.demo_id)} ({segLabel(customer.segment)}) · 겹치는 상품 <b className="font-medium">{s.overlap}</b>/10 · 같은 순위{' '}
           <b className="font-medium">{s.sameRank}</b> · 순위 다름 <b className="font-medium">{s.rankChanged}</b> · {MODEL_INFO[target].name}에만 있음{' '}
           <b className="font-medium">{s.onlyOther}</b>
           {answers && (
