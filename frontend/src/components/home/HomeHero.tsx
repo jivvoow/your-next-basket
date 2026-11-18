@@ -24,14 +24,19 @@ export function HomeHero({ demoId, model, top3 }: { demoId: string; model: Repea
           </ButtonLink>
         </div>
       </div>
-      <div className="col-span-12 md:col-span-6" aria-hidden="true">
+      <div className="col-span-12 md:col-span-6" role="img" aria-label={`가상 고객 ${demoId}의 다음 장바구니 후보 1–3위: ${top3.map((p) => p.name).join(', ')}`}>
         <div className="relative aspect-[5/4] overflow-hidden bg-tile">
-          <span className="absolute left-4 top-4 font-latin text-xl italic text-ink-2">No. {demoId}</span>
+          <span className="absolute left-4 top-4 flex flex-col gap-0.5">
+            <span className="meta">현재 보고 있는 고객</span>
+            <span className="text-body font-medium text-ink">가상 고객 {demoId}</span>
+          </span>
           {top3[1] && <PackageGraphic product={top3[1]} className="absolute bottom-[11%] left-[6%] z-[2] w-[30%]" />}
           {top3[0] && <PackageGraphic product={top3[0]} className="absolute bottom-[9%] left-[31%] z-[3] w-[38%]" />}
           {top3[2] && <PackageGraphic product={top3[2]} className="absolute bottom-[11%] right-[6%] z-[2] w-[30%]" />}
           <div className="absolute inset-x-4 bottom-3 flex justify-between gap-3">
-            <span className="meta">{MODEL_INFO[model].name} · 1–3위</span>
+            <span className="meta">
+              다음 장바구니 후보 1–3위<span className="hidden sm:inline"> · {MODEL_INFO[model].name}</span>
+            </span>
             <span className="meta hidden sm:inline">{top3.map((p) => p.name).join(' / ')}</span>
           </div>
         </div>

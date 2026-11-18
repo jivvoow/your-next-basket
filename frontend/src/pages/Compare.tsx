@@ -29,7 +29,7 @@ const ROLES: { key: ModelKey; metricsKey: string; role: string; where: string; p
   { key: 'M1', metricsKey: 'M1', role: '개인화 재구매 — 기본 방식', where: '추천 체험 · 다시 구매할 상품 (기본)', purpose: '단순한 개인화가 기준선보다 얼마나 나은가' },
   { key: 'M3_B', metricsKey: 'M3_B', role: '학습형 랭커 — 비교용', where: '추천 체험 · 방식 전환', purpose: '복잡한 모델이 기본 방식보다 추가 이득이 있는가' },
   { key: 'M0', metricsKey: 'M0', role: '인기순 — 기준선', where: '추천 체험 · 방식 전환, 추천 보충', purpose: '개인화 없이 얻는 성능의 바닥' },
-  { key: 'M2_cosine', metricsKey: 'M2_cosine_discovery', role: '함께 구매 기반 신규 상품 발견', where: '추천 체험 · 함께 구매하는 상품, 장바구니 놀이터', purpose: '사 본 적 없는 상품을 얼마나 찾아내는가 (신규 Recall)' },
+  { key: 'M2_cosine', metricsKey: 'M2_cosine_discovery', role: '함께 구매 기반 신규 상품 발견', where: '추천 체험 · 함께 구매하는 상품, 장바구니로 추천받기', purpose: '사 본 적 없는 상품을 얼마나 찾아내는가 (신규 Recall)' },
 ];
 
 const VERDICT_TEXT: Record<Verdict, string> = {

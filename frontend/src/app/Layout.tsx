@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { SvgDefs } from '../components/PackageGraphic';
 import { useDataState } from '../data/DataContext';
+import { PAGE_NAMES } from '../lib/models';
 
 const NAV = [
-  { to: '/', label: '추천 체험' },
-  { to: '/playground', label: '장바구니 놀이터' },
-  { to: '/compare', label: '추천 방식 비교' },
-  { to: '/about', label: '데이터와 평가' },
+  { to: '/', label: PAGE_NAMES.home },
+  { to: '/playground', label: PAGE_NAMES.playground },
+  { to: '/compare', label: PAGE_NAMES.compare },
+  { to: '/about', label: PAGE_NAMES.about },
 ];
 
 function SyntheticNotice() {

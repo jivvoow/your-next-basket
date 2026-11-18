@@ -26,12 +26,20 @@ export const MODEL_INFO: Record<ModelKey, { name: string; code: string; desc: st
 
 export const REPEAT_MODELS: RepeatModel[] = ['M1', 'M3_B', 'M0'];
 
-export const SEGMENTS: { key: Segment; label: string }[] = [
-  { key: 'loyal', label: '자주 사는 단골' },
-  { key: 'explorer', label: '새로운 걸 찾는 고객' },
-  { key: 'short', label: '이제 막 시작한 고객' },
-  { key: 'long', label: '오래 이용한 고객' },
+export const SEGMENTS: { key: Segment; label: string; desc: string }[] = [
+  { key: 'loyal', label: '자주 사는 단골', desc: '반복 구매가 많은 고객' },
+  { key: 'explorer', label: '새로운 걸 찾는 고객', desc: '익숙한 상품과 새 상품을 함께 고르는 고객' },
+  { key: 'short', label: '이제 막 시작한 고객', desc: '구매 이력이 짧은 고객' },
+  { key: 'long', label: '오래 이용한 고객', desc: '주문 횟수가 많은 고객' },
 ];
+
+/** User-facing page names (one place, so a rename touches nav, headings and links together). */
+export const PAGE_NAMES = {
+  home: '추천 체험',
+  playground: '장바구니로 추천받기',
+  compare: '추천 방식 비교',
+  about: '데이터와 평가',
+} as const;
 
 export const SOURCE_TAG: Record<Source, { label: string; tone: 'sage' | 'muted' | 'dashed' }> = {
   personal: { label: '다시 구매', tone: 'sage' },

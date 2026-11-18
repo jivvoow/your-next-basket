@@ -6,6 +6,7 @@ import { ProductSearch } from '../components/playground/ProductSearch';
 import { VerifiedGate } from '../components/VerifiedGate';
 import type { AppData } from '../data/types';
 import { basketItemInfluence, recommendForBasket } from '../lib/basketRecs';
+import { PAGE_NAMES } from '../lib/models';
 import { MAX_BASKET, parseBasketParam } from '../lib/playground';
 
 export default function Playground() {
@@ -34,10 +35,10 @@ export function PlaygroundView({ data }: { data: AppData }) {
   return (
     <div className="wrap pb-16">
       <header className="border-b border-line pb-8 pt-12 md:pt-16">
-        <p className="meta m-0 mb-3">장바구니 놀이터</p>
-        <h1 className="m-0 font-display text-page">장바구니 놀이터</h1>
+        <p className="meta m-0 mb-3">{PAGE_NAMES.playground}</p>
+        <h1 className="m-0 font-display text-page">{PAGE_NAMES.playground}</h1>
         <p className="m-0 mt-4 max-w-[68ch] text-body leading-[1.75] text-ink-2">
-          상품을 담으면, 담은 상품들과 함께 구매되는 경향이 큰 상품을 브라우저에서 바로 계산해 보여줍니다.
+          상품을 장바구니에 담으면, 함께 살 만한 상품을 바로 추천해 드려요. 담은 상품들과 함께 구매되는 경향이 큰 상품을 브라우저에서 계산합니다.
         </p>
         <p className="m-0 mt-3 max-w-[68ch] border-l-2 border-sage pl-3 text-small text-ink-2" role="note">
           브라우저에서 바로 계산하기 위해, 합성 데이터로 학습한 코사인 유사도 표에서 상품마다 가까운 상품 20개만 사용합니다. 추천 체험의 ‘함께 구매하는 상품’은 미리 계산한 결과로 더 넓은 후보(100개)와 고객의 구매 이력을 함께 쓰므로 결과가 다를 수 있습니다.

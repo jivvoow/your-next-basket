@@ -89,6 +89,28 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
   });
 });
 
+describe('Home — customer selection labels (UX 2026-11-18)', () => {
+  it('shows the question, four selectable types with descriptions, and a clear customer profile', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    expect(screen.getByRole('heading', { name: '어떤 고객의 추천을 볼까요?' })).toBeInTheDocument();
+    const group = screen.getByRole('group', { name: '고객 유형' });
+    const types = within(group).getAllByRole('button');
+    expect(types).toHaveLength(4);
+    expect(types[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(types[2]).toHaveTextContent('이제 막 시작한 고객구매 이력이 짧은 고객');
+    const c = data.customers[0]!;
+    expect(screen.getByTestId('profile-title')).toHaveTextContent(`고객 프로필가상 고객 ${c.demo_id} · 자주 사는 단골`);
+    expect(screen.getByText('지금까지 주문').parentElement).toHaveTextContent(`지금까지 주문${c.n_past_orders}회`);
+    expect(screen.getByText('한 번에 평균').parentElement).toHaveTextContent(`한 번에 평균${Math.round(c.mean_basket_size)}개 구매`);
+    expect(screen.getByRole('img', { name: new RegExp(`^가상 고객 ${c.demo_id}의 다음 장바구니 후보`) })).toBeInTheDocument();
+    await user.click(types[3]!);
+    expect(types[3]).toHaveAttribute('aria-pressed', 'true');
+    expect(types[0]).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('profile-title')).toHaveTextContent('오래 이용한 고객');
+  });
+});
+
 describe('Home — compare toggle', () => {
   it('is OFF by default and shows hits only when turned on', async () => {
     const user = userEvent.setup();

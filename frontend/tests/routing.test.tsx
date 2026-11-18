@@ -34,7 +34,7 @@ describe('client-side navigation', () => {
   });
 
   it.each([
-    ['/playground', '장바구니 놀이터'],
+    ['/playground', '장바구니로 추천받기'],
     ['/about', '데이터와 평가'],
     ['/no-such-page', '페이지를 찾을 수 없습니다'],
   ])('%s renders its page', async (path, title) => {
