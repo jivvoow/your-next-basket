@@ -121,6 +121,8 @@ export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): 
     if (!Array.isArray(r.discovery.M2_cosine)) fail(`recommendations.json: ${cust} lacks discovery.M2_cosine`);
   }
   if (data['neighbors.json']!.model_version !== versions.M2_cosine) fail('neighbors.json: model_version differs from manifest M2_cosine');
+  const nbFile = data['neighbors.json']!;
+  if (!isObj(nbFile.neighbors) || !Array.isArray(nbFile.popularity)) fail('neighbors.json: neighbors/popularity missing');
   const metrics = data['metrics.json']!;
   if (!isObj(metrics.models)) fail('metrics.json: models missing');
   for (const [model, entry] of Object.entries(metrics.models)) {
@@ -146,6 +148,20 @@ export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): 
     const ids = [...Object.values(r.repeat).flat(), ...r.discovery.M2_cosine].flatMap((x) => [x.product_id, x.reason_detail.because_of ?? x.product_id]);
     for (const id of [...ids, ...c.next_basket.map((x) => x.product_id)]) if (!products.has(id)) fail(`unknown product_id ${id} referenced for ${c.demo_id}`);
   }
+  // playground neighbor table: every id must be a catalog product, similarities in (0, 1], popularity a ranking of the catalog
+  const neighbors = new Map<number, [number, number][]>();
+  for (const [k, list] of Object.entries(nbFile.neighbors as Record<string, unknown>)) {
+    const i = Number(k);
+    if (!products.has(i) || !Array.isArray(list)) fail(`neighbors.json: bad entry for ${k}`);
+    const rows = list as unknown[];
+    for (const row of rows) {
+      const [j, s] = row as [unknown, unknown];
+      if (!Number.isInteger(j) || !products.has(j as number) || j === i || typeof s !== 'number' || !(s > 0 && s <= 1)) fail(`neighbors.json: bad neighbor of ${k}`);
+    }
+    neighbors.set(i, rows as [number, number][]);
+  }
+  const popularity = nbFile.popularity as number[];
+  if (new Set(popularity).size !== popularity.length || popularity.some((p) => !products.has(p))) fail('neighbors.json: popularity is not a ranking of catalog products');
   const categories = new Map<number, string>();
   for (const c of (data['categories.json']!.categories ?? []) as { department_id: number; name: string }[]) categories.set(c.department_id, c.name);
 
@@ -159,6 +175,8 @@ export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): 
     metricsNotes: ((metrics.notes ?? []) as unknown[]).map(String),
     metrics: metrics as unknown as Metrics,
     recs,
+    neighbors,
+    popularity,
     reasonIssues: new Map(),
   };
   out.reasonIssues = verifyAllReasons(out);

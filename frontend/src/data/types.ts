@@ -126,6 +126,10 @@ export interface AppData {
   metricsNotes: string[];
   metrics: Metrics;
   recs: Record<string, CustomerRecs>;
+  /** playground (BROWSER) cosine neighbor table: product -> [[neighbor, sim], …] (neighbors.json) */
+  neighbors: Map<number, [number, number][]>;
+  /** popularity ranking (M0 order) used to fill short playground lists */
+  popularity: number[];
   /** records whose reason failed the browser consistency check -> reason is not shown (4-7) */
   reasonIssues: Map<RecItem, string[]>;
 }

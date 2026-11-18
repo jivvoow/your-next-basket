@@ -5,20 +5,10 @@
 // An item with problems keeps its place in the list, but its reason is NOT shown.
 
 import type { AppData, Customer, ModelKey, RecItem } from '../data/types';
+import { objectParticle } from './korean';
 import { FEATURE_LABEL } from './models';
 
-const DIGIT_HAS_FINAL: Record<string, boolean> = { '0': true, '1': true, '2': false, '3': true, '4': false, '5': false, '6': true, '7': true, '8': true, '9': false };
-
-/** Same rule as ynb.models.explain.object_particle. */
-export function objectParticle(word: string): string {
-  const w = word.trimEnd();
-  const ch = w.slice(-1);
-  if (!ch) return '을(를)';
-  const code = ch.charCodeAt(0);
-  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 ? '을' : '를';
-  if (ch in DIGIT_HAS_FINAL) return DIGIT_HAS_FINAL[ch] ? '을' : '를';
-  return '을(를)';
-}
+export { objectParticle };
 
 export const renderM1 = (n: number, freq: number, osl: number, score: number) =>
   `최근 ${n}번 주문 중 ${freq}번 구매 · 마지막 구매는 ${osl === 1 ? '직전 주문' : `${osl}번 전 주문`} · 최근성 가중 추천 점수 ${score.toFixed(2)}`;
