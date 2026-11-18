@@ -139,6 +139,27 @@ describe('Home — customer selection labels (UX 2026-11-18)', () => {
     expect(screen.getByTestId('profile-title')).toHaveTextContent(`${customerLabel(loyal[loyal.length - 1]!.demo_id)} ·`); // wraps around
   });
 
+  it('hero preview shows the selected customer, model and the same Top 3 as the list, and follows changes', async () => {
+    const user = userEvent.setup();
+    renderHome();
+    const hero = () => screen.getByTestId('hero-preview');
+    const names = () => within(hero()).getAllByRole('listitem').map((li) => `${li.lastElementChild!.textContent}${li.querySelector('svg')!.getAttribute('aria-label')}`);
+    const expectTop3 = (id: string, key: 'M1' | 'M3_B' | 'M0') =>
+      data.recs[id]!.repeat[key].slice(0, 3).map((r, i) => `${i + 1}위${data.products.get(r.product_id)!.name} 패키지 그래픽`);
+    const loyal = data.customers.filter((c) => c.segment === 'loyal');
+    expect(hero()).toHaveTextContent(`${customerLabel(loyal[0]!.demo_id)} · 자주 사는 단골`);
+    expect(hero()).toHaveTextContent('구매 습관 기반');
+    expect(hero()).toHaveTextContent(`지난 주문 ${loyal[0]!.n_past_orders}회`);
+    expect(names()).toEqual(expectTop3(loyal[0]!.demo_id, 'M1'));
+    await user.click(screen.getByRole('button', { name: '자주 사는 단골의 다음 고객 보기' }));
+    expect(hero()).toHaveTextContent(customerLabel(loyal[1]!.demo_id));
+    await waitFor(() => expect(names()).toEqual(expectTop3(loyal[1]!.demo_id, 'M1')));
+    await user.click(modelButton(/구매 패턴 AI/));
+    await waitFor(() => expect(names()).toEqual(expectTop3(loyal[1]!.demo_id, 'M3_B')));
+    await user.click(modelButton(/인기 상품 기반/));
+    await waitFor(() => expect(hero()).toHaveTextContent('기준선'));
+  });
+
   it('model buttons explain themselves (description attached for hover / focus / screen readers)', () => {
     renderHome();
     const m3 = modelButton(/구매 패턴 AI/);

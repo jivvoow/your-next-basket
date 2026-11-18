@@ -7,7 +7,7 @@ import { HomeHero } from '../components/home/HomeHero';
 import { RepeatSection } from '../components/home/RepeatSection';
 import { VerifiedGate } from '../components/VerifiedGate';
 import type { AppData, ModelKey, RecItem, RepeatModel, Segment } from '../data/types';
-import { SEGMENTS } from '../lib/models';
+import { customerLabel, MODEL_INFO, SEGMENTS } from '../lib/models';
 
 /** Gate: Home renders recommendations only from verified data (D-022/D-024). */
 export default function Home() {
@@ -32,8 +32,8 @@ export function HomeView({ data }: { data: AppData }) {
 
   const customer = bySeg[segment][index]!;
   const hits = useMemo(() => new Set(customer.next_basket.map((x) => x.product_id)), [customer]);
-  // hero still life: the most bought products overall (the same for every customer), not a customer's list
-  const heroProducts = useMemo(() => data.recs[data.customers[0]!.demo_id]!.repeat.M0.slice(0, 3).map((r) => data.products.get(r.product_id)!), [data]);
+  // hero preview: the first three records of the list rendered below (same customer, same model)
+  const top3 = data.recs[customer.demo_id]!.repeat[model].slice(0, 3).map((r) => data.products.get(r.product_id)!);
 
   const switchModel = (m: RepeatModel) => {
     setPrevModel(model);
@@ -50,7 +50,14 @@ export function HomeView({ data }: { data: AppData }) {
 
   return (
     <div className="wrap">
-      <HomeHero products={heroProducts} />
+      <HomeHero
+        customerName={customerLabel(customer.demo_id)}
+        segmentLabel={SEGMENTS.find((s) => s.key === segment)!.label}
+        modelName={MODEL_INFO[model].name}
+        personalized={model !== 'M0'}
+        nOrders={customer.n_past_orders}
+        top3={top3}
+      />
       <CustomerPicker
         data={data}
         segment={segment}
