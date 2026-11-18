@@ -45,6 +45,12 @@ jobs:
         env:
           YNB_PYTHON: ${{ steps.py.outputs.python-path }}
         run: npm run build
+      - name: E2E (Playwright, 1440 + 375 px)
+        working-directory: frontend
+        env:
+          YNB_PYTHON: ${{ steps.py.outputs.python-path }}
+        # local runs use channel 'chrome'; on CI either keep Chrome (preinstalled on ubuntu-latest) or run `npx playwright install chromium`
+        run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         with:
           name: frontend-dist

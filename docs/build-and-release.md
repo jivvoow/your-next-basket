@@ -43,6 +43,7 @@ npm run typecheck
 npm test             # Vitest
 npm run build        # prebuild: 게이트 stage → tsc → vite build → dist/
 npm run preview      # dist 미리보기 (http://localhost:4173)
+npm run test:e2e     # Playwright E2E: 운영 빌드(prebuild 게이트 포함) + 설치된 Chrome, 1440·375px (4-9)
 ```
 
 **게이트 실행기** `frontend/scripts/run-gate.mjs`

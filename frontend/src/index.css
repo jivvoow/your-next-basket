@@ -107,9 +107,11 @@
   .meta { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
 
   /* height-animating expander: rows 0fr -> 1fr */
-  .collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-move) var(--ease); }
-  .collapse[data-open="true"] { grid-template-rows: 1fr; }
-  .collapse > div { overflow: hidden; min-height: 0; }
+  /* NOTE: not ".collapse" — that name is also a Tailwind utility (visibility: collapse), which hid the
+     expanded rows from the accessibility tree (found by the 4-9 E2E tests). */
+  .expander-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--t-move) var(--ease); }
+  .expander-panel[data-open="true"] { grid-template-rows: 1fr; }
+  .expander-panel > div { overflow: hidden; min-height: 0; }
 
   /* 2-line clamp with fixed height so card baselines align (Swiss row rhythm) */
   .reason-clamp {

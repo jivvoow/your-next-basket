@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const mode = process.argv[2];
 if (!['stage', 'verify'].includes(mode)) {
-  console.error('usage: run-gate.mjs stage|verify');
+  console.error('usage: run-gate.mjs stage | verify [DIR]');
   process.exit(64);
 }
 const candidates = [
@@ -24,7 +24,7 @@ const candidates = [
 ].filter(Boolean);
 
 const args = [resolve(root, 'scripts', 'publish_check.py'), mode];
-if (mode === 'verify') args.push(resolve(root, 'frontend', 'public', 'data'));
+if (mode === 'verify') args.push(process.argv[3] ? resolve(process.argv[3]) : resolve(root, 'frontend', 'public', 'data'));
 const env = { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONPATH: resolve(root, 'src') };
 
 for (const py of candidates) {
