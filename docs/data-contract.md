@@ -27,7 +27,7 @@
 | `provenance` | `PRECOMPUTED` (프로토타입은 전부) · `LIVE` (Phase 5 서버) · `BROWSER` (놀이터) |
 | `model_version` | 이 목록을 만든 모델의 버전 — manifest의 같은 모델 버전과 같아야 함 |
 | `reason` | 화면 문장. 점수 계산에 쓰인 값으로만 생성 |
-| `reason_detail` | 문장의 근거 값 — M1: freq·n_orders·orders_since_last·λ / M0: 순위·주문 수 / M2: 기여 상품·기여 비율 / M3-B: TreeSHAP 상위 양의 기여 |
+| `reason_detail` | 문장의 근거 값 — M1: freq·n_orders·orders_since_last·λ / M0: 순위·주문 수 / M2: 기여 상품·기여 비율(소수 6자리, 문장은 이 값으로 생성) / M3-B: TreeSHAP 상위 양의 기여 + `base_value`(bias)·`contrib_sum`(전체 피처 기여 합, base_value + contrib_sum = score) — 4-7에서 추가 |
 
 ## 내보낼 때 자동 검사 (실패하면 내보내지 않음)
 - 리스트마다 정확히 K개, 중복 없음, rank 1..K
@@ -64,3 +64,12 @@
 
 `stage`는 `artifacts/serving/synthetic`만 원본으로 허용하고, 복사 전후 두 번 검증한다. `frontend/public/data/`는 Git 미추적.
 
+
+## 4-7 추가: 이유 ↔ 계산 정합성 (2026-11-18)
+- export는 모든 추천의 이유를 **독립적으로 다시 계산**해 대조하고, 하나라도 다르면 실패한다 (`src/ynb/serving/verify_reasons.py`).
+  - M1: 고객 이력에서 Σλ^(n−o)·구매 횟수·마지막 구매 시점을 단순 반복문으로 재계산 → score·detail·문장 일치
+  - M2: 이력 가중치 × 코사인 유사도 열로 점수 재계산 → score(상대 1e-5)·최대 기여 상품·기여 비율·문장 일치, 이미 산 상품 아님
+  - M3-B: bias + 전체 SHAP 기여 = score(1e-6), 표시한 기여 = 양의 기여 중 템플릿 있는 상위 항목, 문장 일치
+  - M0: 인기 순위·주문 수 = 순위표, 문장 일치
+- 브라우저(`frontend/src/lib/verifyReason.ts`)는 아티팩트만으로 가능한 검사(문장 재생성, 값 범위, M3 합계)를 반복하고, 불일치한 항목은 이유를 숨긴다.
+- M2 문장의 목적격 조사는 상품명 마지막 글자의 받침으로 '을/를'을 고른다 (`explain.object_particle`). 판단할 수 없는 글자(영문 등)는 '을(를)'.

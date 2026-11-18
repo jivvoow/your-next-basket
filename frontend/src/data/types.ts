@@ -32,6 +32,9 @@ export interface ReasonDetail {
   // M3-B
   top_contributions?: Contribution[];
   method?: string;
+  /** TreeSHAP bias and the sum of ALL feature contributions: base_value + contrib_sum = score (4-7) */
+  base_value?: number;
+  contrib_sum?: number;
   // M0
   pop_rank?: number;
   pop_count?: number;
@@ -123,4 +126,6 @@ export interface AppData {
   metricsNotes: string[];
   metrics: Metrics;
   recs: Record<string, CustomerRecs>;
+  /** records whose reason failed the browser consistency check -> reason is not shown (4-7) */
+  reasonIssues: Map<RecItem, string[]>;
 }

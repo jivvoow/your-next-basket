@@ -20,7 +20,11 @@ interface Props {
   onOpen: (item: RecItem, el: HTMLElement) => void;
   /** first card spans both columns on narrow screens -> wider 4:3 tile there */
   lead?: boolean;
+  /** false when the reason failed the consistency check (4-7): the reason is not shown */
+  reasonOk?: boolean;
 }
+
+export const REASON_HIDDEN = '추천 이유를 검증하지 못해 표시하지 않습니다';
 
 const tagClass = { sage: 'text-sage-ink border-b border-current', muted: 'text-muted border-b border-current', dashed: 'text-muted border-b border-dashed border-current' };
 
@@ -36,7 +40,7 @@ function MoveText({ move }: { move: Move }) {
 }
 
 /** Featured card (ranks 1–5 repeat, 1–4 discovery): image-first, Swiss-aligned text block. */
-export function ProductCard({ item, product, section, move, hit, isNew, onOpen, lead = false }: Props) {
+export function ProductCard({ item, product, section, move, hit, isNew, onOpen, lead = false, reasonOk = true }: Props) {
   const tag = section === 'discovery' ? { label: '처음 만나는 상품', tone: 'sage' as const } : SOURCE_TAG[item.source];
   const disc = section === 'discovery';
   return (
@@ -68,7 +72,7 @@ export function ProductCard({ item, product, section, move, hit, isNew, onOpen, 
         <span className="text-xs text-muted">
           {product.department} · {product.aisle}
         </span>
-        <span className="reason-clamp mt-2 border-t border-line pt-2.5 text-[13px] leading-[1.55] text-ink-2">{shortReason(item.reason)}</span>
+        <span className="reason-clamp mt-2 border-t border-line pt-2.5 text-[13px] leading-[1.55] text-ink-2">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
         {section === 'repeat' && <MoveText move={move} />}
       </span>
     </motion.button>
@@ -76,7 +80,7 @@ export function ProductCard({ item, product, section, move, hit, isNew, onOpen, 
 }
 
 /** List row (ranks 6–10 repeat, 5–10 discovery). */
-export function RankRow({ item, product, section, move, hit, isNew, onOpen }: Props) {
+export function RankRow({ item, product, section, move, hit, isNew, onOpen, reasonOk = true }: Props) {
   const disc = section === 'discovery';
   return (
     <motion.button
@@ -109,7 +113,7 @@ export function RankRow({ item, product, section, move, hit, isNew, onOpen }: Pr
           {product.department} · {product.aisle}
         </span>
       </span>
-      <span className="hidden text-[13px] text-ink-2 md:block">{shortReason(item.reason)}</span>
+      <span className="hidden text-[13px] text-ink-2 md:block">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
       {!disc && (
         <span className="pr-1 text-right">
           <MoveText move={move} />

@@ -15,6 +15,8 @@ interface Props {
   products: Map<number, Product>;
   compare: boolean;
   hits: Set<number>;
+  /** consistency problems of this record (4-7); when present, no reason or detail is shown */
+  issues?: string[];
   onClose: () => void;
 }
 
@@ -72,7 +74,7 @@ function Contributions({ item }: { item: RecItem }) {
   );
 }
 
-export function DetailDrawer({ target, products, compare, hits, onClose }: Props) {
+export function DetailDrawer({ target, products, compare, hits, issues, onClose }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
@@ -165,19 +167,30 @@ export function DetailDrawer({ target, products, compare, hits, onClose }: Props
                 {hits.has(product.product_id) ? '✓ 실제 다음 장바구니에 있었어요 (합성 정답)' : '실제 다음 장바구니에는 없었어요 (합성 정답)'}
               </p>
             )}
-            <div>
-              <p className="meta m-0 mb-2">추천 이유 (원문)</p>
-              <p className="m-0 border-l-2 border-sage bg-paper px-4 py-3 text-sm leading-[1.7]" data-testid="detail-reason">
-                {item.reason}
+            {issues?.length ? (
+              <p className="m-0 border-l-2 border-line bg-paper px-4 py-3 text-sm leading-[1.7] text-ink-2" role="note" data-testid="detail-reason-hidden">
+                추천 이유가 계산 결과와 일치하는지 확인하지 못해 이유와 근거 값을 표시하지 않습니다. 추천 순위는 그대로입니다.
               </p>
-            </div>
-            <DetailRows item={item} model={target.model} products={products} />
-            <Contributions item={item} />
+            ) : (
+              <>
+                <div>
+                  <p className="meta m-0 mb-2">추천 이유 (원문)</p>
+                  <p className="m-0 border-l-2 border-sage bg-paper px-4 py-3 text-sm leading-[1.7]" data-testid="detail-reason">
+                    {item.reason}
+                  </p>
+                </div>
+                <DetailRows item={item} model={target.model} products={products} />
+                <Contributions item={item} />
+              </>
+            )}
             <hr className="my-1 border-0 border-t border-line" />
             <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-[13.5px]">
               <dt className="text-muted">추천 점수</dt>
               <dd className="m-0">
                 {item.score.toFixed(2)} <span className="text-muted">(구매 확률 아님)</span>
+              </dd>
+              <dd className="col-span-2 m-0 text-xs text-muted" data-testid="score-note">
+                추천 점수는 이 방식 안에서 순서를 정하기 위한 값입니다. 방식마다 척도가 달라 서로 비교할 수 없고, 이 상품을 살 확률을 뜻하지 않습니다.
               </dd>
               <dt className="text-muted">출처</dt>
               <dd className="m-0">{item.provenance}</dd>

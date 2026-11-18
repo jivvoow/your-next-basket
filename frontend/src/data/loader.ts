@@ -2,6 +2,7 @@
 // Nothing is returned to the UI unless EVERY check passes; there is no partial result.
 // Limits of this check are documented in docs/build-and-release.md §4.
 
+import { verifyAllReasons } from '../lib/verifyReason';
 import type { AppData, Customer, CustomerRecs, Manifest, Metrics, Product } from './types';
 
 export const MANIFEST_FILE = 'manifest.json';
@@ -148,7 +149,7 @@ export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): 
   const categories = new Map<number, string>();
   for (const c of (data['categories.json']!.categories ?? []) as { department_id: number; name: string }[]) categories.set(c.department_id, c.name);
 
-  return {
+  const out: AppData = {
     manifest,
     products,
     categories,
@@ -158,5 +159,9 @@ export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): 
     metricsNotes: ((metrics.notes ?? []) as unknown[]).map(String),
     metrics: metrics as unknown as Metrics,
     recs,
+    reasonIssues: new Map(),
   };
+  out.reasonIssues = verifyAllReasons(out);
+  if (out.reasonIssues.size) console.warn('[ynb] reasons hidden after consistency check:', [...out.reasonIssues.values()]);
+  return out;
 }

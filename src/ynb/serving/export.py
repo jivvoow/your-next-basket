@@ -6,6 +6,7 @@ file is validated against ynb.serving.schema and self-checked:
   * discovery lists contain no product the customer already bought
   * M1 reasons use the same numbers as the score computation
   * M3-B reasons: TreeSHAP contributions sum to the raw score (additivity)
+  * every reason is re-derived independently and must match (verify_reasons.py, Phase 4-7)
   * every product id exists in products.json
 Artifacts go to artifacts/serving/synthetic/ (git-ignored, copied into the
 frontend at build time). Provenance in this prototype is PRECOMPUTED for all
@@ -36,6 +37,7 @@ from ynb.models.m3_ranker import LambdaRanker
 from ynb.recommend.session import SIM_DECIMALS, recommend_for_basket
 from ynb.serving import schema as S
 from ynb.serving.manifest import model_version, sha256_bytes, write_manifest
+from ynb.serving.verify_reasons import check_m0, check_m1, check_m2, check_m3, render_m2, sim_column_csr
 from ynb.synthetic.catalog import build_catalog
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -159,6 +161,10 @@ def export_synthetic(out_dir: Path = OUT, golden_path: Path = GOLDEN) -> dict:
     _check(add_err < 1e-6, f"M3 additivity error {add_err}")
     names = products.set_index("product_id")["product_name"].to_dict()
     sc_demo = score_history(hd, lam).set_index(["user_id", "product_id"])
+    _check(mc["discovery"]["weighting"] == "recency", "verify_reasons.check_m2 assumes recency weighting (D-019)")
+    sim_cols = sim_column_csr(cos.S)
+    pop_rank_of = dict(zip(m0_recs["product_id"].astype(int), m0_recs["pop_rank"].astype(int)))
+    pop_count_of = dict(zip(m0_recs["product_id"].astype(int), m0_recs["pop_count"].astype(int)))
 
     def item(mv, rank, pid, score, source, reason, detail) -> S.RecItem:
         _check(int(pid) in valid_pids, f"unknown product {pid}")
@@ -187,18 +193,34 @@ def export_synthetic(out_dir: Path = OUT, golden_path: Path = GOLDEN) -> dict:
             rs = reasons(row, contrib.loc[ix])
             text = " · ".join(x["text"] for x in rs) if rs else "여러 신호의 결합으로 높은 점수 (단일 주요 이유 없음)"
             src = "personal" if row["src_personal"] > 0 else "item_cf"
+            c_row = contrib.loc[ix]
             r3.append(item(V["M3_B"], rank, row["product_id"], row["score"], src, text,
-                           {"top_contributions": [{"feature": x["feature"], "value": round(x["contribution"], 6)} for x in rs], "method": "TreeSHAP (pred_contrib)"}))
+                           {"top_contributions": [{"feature": x["feature"], "value": round(x["contribution"], 6)} for x in rs], "method": "TreeSHAP (pred_contrib)",
+                            "base_value": round(float(c_row["bias"]), 6), "contrib_sum": round(float(c_row.drop("bias").sum()), 6)}))
+            problems = check_m3(r3[-1].model_dump(), row, c_row)
+            _check(not problems, f"{did}: {problems}")
         _check(len(r3) == k, f"{did}: M3 list shorter than K")
         rd = []
         for row in disc[disc["user_id"] == u].itertuples():
             _check(int(row.product_id) not in bought, f"{did}: discovery recommends a bought product")
             if row.source == "item_cf":
-                reason = explain_row(pd.Series(row._asdict()), names)
-                detail = {"because_of": int(row.because_of), "because_share": round(float(row.because_share), 4)}
+                # text is rendered from the exported (rounded) detail so text and detail always agree
+                detail = {"because_of": int(row.because_of), "because_share": round(float(row.because_share), 6)}
+                reason = render_m2(detail, float(row.score), names)
             else:
                 reason, detail = "연관 상품이 부족해 많이 구매된 상품으로 채움", {"fallback": True}
             rd.append(item(V["M2_cosine"], int(row.rank), row.product_id, row.score, row.source, reason, detail))
+        # Phase 4-7: independent reason <-> computation checks (export fails on any mismatch)
+        uh_ = hd[hd["user_id"] == u]
+        for it_ in r1:
+            problems = check_m1(it_.model_dump(), uh_, lam)
+            _check(not problems, f"{did}: {problems}")
+        for it_ in r0:
+            problems = check_m0(it_.model_dump(), pop_rank_of, pop_count_of)
+            _check(not problems, f"{did}: {problems}")
+        for it_ in rd:
+            problems = check_m2(it_.model_dump(), uh_, lam, sim_cols, cos.products, names)
+            _check(not problems, f"{did}: {problems}")
         recs = S.CustomerRecs(repeat={"M1": r1, "M3_B": r3, "M0": r0}, discovery={"M2_cosine": rd})
         for lst in (r1, r3, r0, rd):
             _check(len(lst) == k, f"{did}: list length != K")

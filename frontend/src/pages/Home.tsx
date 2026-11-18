@@ -185,6 +185,7 @@ export function HomeView({ data }: { data: AppData }) {
                   hit={compare && hits.has(r.product_id)}
                   isNew={!!prevRank && !prevRank.has(r.product_id)}
                   onOpen={open(model)}
+                  reasonOk={!data.reasonIssues.has(r)}
                 />
               ))}
             </div>
@@ -199,6 +200,7 @@ export function HomeView({ data }: { data: AppData }) {
                   hit={compare && hits.has(r.product_id)}
                   isNew={!!prevRank && !prevRank.has(r.product_id)}
                   onOpen={open(model)}
+                  reasonOk={!data.reasonIssues.has(r)}
                 />
               ))}
             </Expander>
@@ -228,12 +230,12 @@ export function HomeView({ data }: { data: AppData }) {
         <div className="col-span-12 min-w-0 lg:col-span-9">
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1">
             {disc.slice(0, 4).map((r, i) => (
-              <ProductCard key={r.product_id} lead={i === 0} item={r} product={P(r.product_id)} section="discovery" move={{ kind: 'none' }} hit={false} isNew={false} onOpen={open('M2_cosine')} />
+              <ProductCard key={r.product_id} lead={i === 0} item={r} product={P(r.product_id)} section="discovery" move={{ kind: 'none' }} hit={false} isNew={false} onOpen={open('M2_cosine')} reasonOk={!data.reasonIssues.has(r)} />
             ))}
           </div>
           <Expander id="disc-rest" open={openDisc} onToggle={() => setOpenDisc((v) => !v)} label={`전체 보기 · 5–${disc.length}위`}>
             {disc.slice(4).map((r) => (
-              <RankRow key={r.product_id} item={r} product={P(r.product_id)} section="discovery" move={{ kind: 'none' }} hit={false} isNew={false} onOpen={open('M2_cosine')} />
+              <RankRow key={r.product_id} item={r} product={P(r.product_id)} section="discovery" move={{ kind: 'none' }} hit={false} isNew={false} onOpen={open('M2_cosine')} reasonOk={!data.reasonIssues.has(r)} />
             ))}
           </Expander>
           <p className="meta m-0 mt-6">
@@ -256,7 +258,7 @@ export function HomeView({ data }: { data: AppData }) {
         </Link>
       </section>
 
-      <DetailDrawer target={drawer} products={data.products} compare={compare} hits={hits} onClose={closeDrawer} />
+      <DetailDrawer target={drawer} products={data.products} compare={compare} hits={hits} issues={drawer ? data.reasonIssues.get(drawer.item) : undefined} onClose={closeDrawer} />
     </div>
   );
 }
