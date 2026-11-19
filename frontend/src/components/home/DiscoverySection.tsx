@@ -4,6 +4,7 @@ import { MOTION } from '../../design/motion';
 import { subjectParticle } from '../../lib/korean';
 import { customerLabel, MODEL_INFO } from '../../lib/models';
 import { ProductCard, RankRow } from '../ProductCard';
+import { ProvenanceNote } from '../ProvenanceNote';
 import { Expander } from '../ui/Expander';
 import { SectionIndex } from '../ui/SectionHeader';
 
@@ -69,9 +70,7 @@ export function DiscoverySection({ data, recs, customer, open, onToggleOpen, onO
             </Expander>
           </m.div>
         </AnimatePresence>
-        <p className="meta m-0 mt-6" data-testid="disc-provenance">
-          {disc[0]?.provenance} · {disc[0]?.model_version} ✓ manifest 확인 · {MODEL_INFO.M2_cosine.code}
-        </p>
+        <ProvenanceNote provenance={disc[0]?.provenance} version={disc[0]?.model_version} testId="disc-provenance" className="mt-6" />
       </div>
     </section>
   );

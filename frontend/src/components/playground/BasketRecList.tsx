@@ -1,3 +1,4 @@
+import { ProvenanceNote } from '../ProvenanceNote';
 import type { AppData } from '../../data/types';
 import { contributionsFor, type BasketRec } from '../../lib/basketRecs';
 import { withParticle } from '../../lib/korean';
@@ -30,9 +31,7 @@ export function BasketRecList({ data, basket, recs, onAdd, full }: Props) {
       <h2 id="pg-recs" className="m-0 mb-1 text-body font-medium">
         함께 담으면 좋은 상품
       </h2>
-      <p className="meta m-0 mb-4" data-testid="pg-provenance">
-        BROWSER · 브라우저에서 계산 · {data.manifest.models.M2_cosine?.model_version} ✓ manifest 확인
-      </p>
+      <ProvenanceNote provenance="BROWSER" version={data.manifest.models.M2_cosine?.model_version} testId="pg-provenance" className="mb-4" />
       <p className="sr-only" aria-live="polite" data-testid="pg-summary">
         {basket.length ? `장바구니 ${basket.length}개 기준 추천 ${recs.length}개, 연관 ${related}개, 보충 ${recs.length - related}개` : '장바구니가 비어 있음'}
       </p>

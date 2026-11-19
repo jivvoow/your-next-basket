@@ -4,6 +4,7 @@ import { PANEL_TRANSITION, SCRIM_TRANSITION } from '../design/motion';
 import type { ModelKey, Product, RecItem } from '../data/types';
 import { FEATURE_LABEL, MODEL_INFO } from '../lib/models';
 import { PackageGraphic } from './PackageGraphic';
+import { PROVENANCE_TEXT } from './ProvenanceNote';
 
 export interface DrawerTarget {
   item: RecItem;
@@ -194,7 +195,9 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
                 추천 점수는 이 방식 안에서 순서를 정하기 위한 값입니다. 방식마다 척도가 달라 서로 비교할 수 없고, 이 상품을 살 확률을 뜻하지 않습니다.
               </dd>
               <dt className="text-muted">출처</dt>
-              <dd className="m-0">{item.provenance}</dd>
+              <dd className="m-0">
+                {PROVENANCE_TEXT[item.provenance]} <span className="meta">({item.provenance})</span>
+              </dd>
               <dt className="text-muted">모델 버전</dt>
               <dd className="meta m-0 text-ink" data-testid="detail-version">
                 {item.model_version} ✓

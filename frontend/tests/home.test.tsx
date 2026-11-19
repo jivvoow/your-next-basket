@@ -37,7 +37,7 @@ describe('Home — model switch keeps list, reasons and version in sync', () => 
 
     const recs = data.recs.D01!.repeat[key];
     const version = data.manifest.models[key]!.model_version;
-    expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(version);
+    expect(screen.getByTestId('repeat-provenance')).toHaveAttribute('data-model-version', version);
 
     for (const r of recs.slice(0, 5)) {
       const name = data.products.get(r.product_id)!.name;
@@ -79,7 +79,7 @@ describe('Home — all 10 items stay in sync across customers and models', () =>
         await waitFor(() => expect(Array.from(document.querySelectorAll('#repeat [aria-label$="이유 자세히 보기"]')).map((el) => el.getAttribute('aria-label'))).toEqual(expected));
         const shown = Array.from(document.querySelectorAll('#repeat [aria-label$="이유 자세히 보기"]'));
         shown.forEach((el, i) => expect(el.textContent).toContain(shortReason(recs[i]!.reason)));
-        expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(data.manifest.models[key]!.model_version);
+        expect(screen.getByTestId('repeat-provenance')).toHaveAttribute('data-model-version', data.manifest.models[key]!.model_version);
       }
     }
   });

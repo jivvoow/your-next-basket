@@ -10,12 +10,16 @@ test('real server: M1 / M2 LIVE, M3-B PRECOMPUTED, M0 LIVE; switching customer a
   page.on('request', (r) => r.url().includes('/api/recommendations/') && calls.push(r.url()));
   await page.goto('/');
   await expect(live(page)).toHaveAttribute('data-live', 'live');
-  await expect(provenance(page)).toContainText(/^LIVE · M1-/);
-  await expect(page.getByTestId('disc-provenance')).toContainText(/^LIVE · M2_cosine-/);
+  await expect(provenance(page)).toHaveAttribute('data-provenance', 'LIVE');
+  await expect(provenance(page)).toHaveAttribute('data-model-version', /^M1-/);
+  await expect(page.getByTestId('disc-provenance')).toHaveAttribute('data-provenance', 'LIVE');
+  await expect(page.getByTestId('disc-provenance')).toHaveAttribute('data-model-version', /^M2_cosine-/);
   await modelButton(page, /구매 패턴 AI/).click();
-  await expect(provenance(page)).toContainText(/^PRECOMPUTED · M3_B-/);
+  await expect(provenance(page)).toHaveAttribute('data-provenance', 'PRECOMPUTED');
+  await expect(provenance(page)).toHaveAttribute('data-model-version', /^M3_B-/);
   await modelButton(page, /인기 상품 기반/).click();
-  await expect(provenance(page)).toContainText(/^LIVE · M0-/);
+  await expect(provenance(page)).toHaveAttribute('data-provenance', 'LIVE');
+  await expect(provenance(page)).toHaveAttribute('data-model-version', /^M0-/);
   await page.getByRole('button', { name: '자주 사는 단골의 다음 고객 보기' }).click();
   await expect(live(page)).toHaveAttribute('data-live', 'live');
   expect(calls.map((u) => u.split('/').pop())).toEqual(['D01', 'D02']);
@@ -39,7 +43,8 @@ for (const [name, handler] of [
     await page.route('**/api/recommendations/**', handler);
     await page.goto('/');
     await expect(live(page)).toHaveAttribute('data-live', 'fallback');
-    await expect(provenance(page)).toContainText(/^PRECOMPUTED · M1-/);
+    await expect(provenance(page)).toHaveAttribute('data-provenance', 'PRECOMPUTED');
+  await expect(provenance(page)).toHaveAttribute('data-model-version', /^M1-/);
     await expect(page.locator('#repeat [aria-label$="이유 자세히 보기"]')).toHaveCount(10); // 5 cards + 5 rows (collapsed)
     await expect(page.getByText('조작된 이유')).toHaveCount(0);
   });
@@ -53,7 +58,7 @@ test('slow server: precomputed lists are visible right away, LIVE replaces them 
   await page.goto('/');
   await expect(live(page)).toHaveAttribute('data-live', 'loading');
   await expect(page.locator('#repeat [aria-label$="이유 자세히 보기"]').first()).toBeVisible();
-  await expect(provenance(page)).toContainText(/^PRECOMPUTED/);
+  await expect(provenance(page)).toHaveAttribute('data-provenance', 'PRECOMPUTED');
   await expect(live(page)).toHaveAttribute('data-live', 'live');
-  await expect(provenance(page)).toContainText(/^LIVE/);
+  await expect(provenance(page)).toHaveAttribute('data-provenance', 'LIVE');
 });

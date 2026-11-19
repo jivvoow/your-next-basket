@@ -76,12 +76,16 @@ describe('Home with the server (D-018 A)', () => {
     const user = userEvent.setup();
     const { container } = renderHome(async (url) => ({ ok: true, status: 200, json: async () => serverBody(url.split('/').pop()) }));
     await waitFor(() => expect(container.querySelector('[data-live]')).toHaveAttribute('data-live', 'live'));
-    expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(/^LIVE · M1-/);
-    expect(screen.getByTestId('disc-provenance')).toHaveTextContent(/^LIVE · M2_cosine-/);
+    expect(screen.getByTestId('repeat-provenance')).toHaveAttribute('data-provenance', 'LIVE');
+    expect(screen.getByTestId('repeat-provenance').dataset.modelVersion).toMatch(/^M1-/);
+    expect(screen.getByTestId('disc-provenance')).toHaveAttribute('data-provenance', 'LIVE');
+    expect(screen.getByTestId('disc-provenance').dataset.modelVersion).toMatch(/^M2_cosine-/);
     await user.click(modelButton(/구매 패턴 AI/));
-    expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(/^PRECOMPUTED · M3_B-/);
+    expect(screen.getByTestId('repeat-provenance')).toHaveAttribute('data-provenance', 'PRECOMPUTED');
+    expect(screen.getByTestId('repeat-provenance').dataset.modelVersion).toMatch(/^M3_B-/);
     await user.click(modelButton(/인기 상품 기반/));
-    expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(/^LIVE · M0-/);
+    expect(screen.getByTestId('repeat-provenance')).toHaveAttribute('data-provenance', 'LIVE');
+    expect(screen.getByTestId('repeat-provenance').dataset.modelVersion).toMatch(/^M0-/);
   });
 
   it.each([
@@ -92,7 +96,8 @@ describe('Home with the server (D-018 A)', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = renderHome(f);
     await waitFor(() => expect(container.querySelector('[data-live]')).toHaveAttribute('data-live', 'fallback'));
-    expect(screen.getByTestId('repeat-provenance')).toHaveTextContent(/^PRECOMPUTED · M1-/);
+    expect(screen.getByTestId('repeat-provenance')).toHaveAttribute('data-provenance', 'PRECOMPUTED');
+    expect(screen.getByTestId('repeat-provenance').dataset.modelVersion).toMatch(/^M1-/);
     const labels = Array.from(document.querySelectorAll('#repeat [aria-label$="이유 자세히 보기"]')).map((el) => el.getAttribute('aria-label'));
     expect(labels).toHaveLength(10);
     expect(labels[0]).toBe(`1위 ${data.products.get(data.recs.D01!.repeat.M1[0]!.product_id)!.name}, 이유 자세히 보기`);

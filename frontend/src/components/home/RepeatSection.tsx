@@ -4,6 +4,7 @@ import { MOTION } from '../../design/motion';
 import { customerLabel, MODEL_INFO } from '../../lib/models';
 import { changeSummary, rankMove } from '../../lib/reasons';
 import { ModelSwitch } from '../ModelSwitch';
+import { ProvenanceNote } from '../ProvenanceNote';
 import { ProductCard, RankRow } from '../ProductCard';
 import { Expander } from '../ui/Expander';
 import { SectionIndex } from '../ui/SectionHeader';
@@ -110,9 +111,7 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
         </LayoutGroup>
         </m.div>
         </AnimatePresence>
-        <p className="meta m-0 mt-6" data-testid="repeat-provenance">
-          {list[0]?.provenance} · {list[0]?.model_version} ✓ manifest 확인 · {data.scoreNote}
-        </p>
+        <ProvenanceNote provenance={list[0]?.provenance} version={list[0]?.model_version} testId="repeat-provenance" className="mt-6" />
       </div>
     </section>
   );

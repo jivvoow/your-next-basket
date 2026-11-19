@@ -17,7 +17,7 @@ test('empty state, then the pasta example basket gives the reference recommendat
   await expect(recRows(page)).toHaveCount(10);
   const texts = await recRows(page).evaluateAll((els) => els.map((e) => e.querySelector('.font-medium')?.textContent ?? ''));
   expect(texts).toEqual(expectedNames([238, 261]));
-  await expect(page.getByTestId('pg-provenance')).toContainText('BROWSER');
+  await expect(page.getByTestId('pg-provenance')).toHaveAttribute('data-provenance', 'BROWSER');
   await expectNoHorizontalOverflow(page);
 });
 
