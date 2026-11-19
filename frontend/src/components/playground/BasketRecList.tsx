@@ -28,7 +28,7 @@ export function BasketRecList({ data, basket, recs, onAdd, full }: Props) {
   const top = recs.find((r) => r.source === 'item_cf')?.score ?? 0;
   return (
     <section aria-labelledby="pg-recs" className="min-w-0">
-      <h2 id="pg-recs" className="mb-1 m-0 flex items-baseline gap-2.5 font-display text-subsection">
+      <h2 id="pg-recs" className="mb-1 m-0 flex items-baseline gap-2.5 font-display text-column">
         <span className="font-latin text-sage" aria-hidden="true">3</span>
         함께 담으면 좋은 상품
       </h2>
