@@ -8,6 +8,7 @@ import { RepeatSection } from '../components/home/RepeatSection';
 import { VerifiedGate } from '../components/VerifiedGate';
 import type { AppData, ModelKey, RecItem, RepeatModel, Segment } from '../data/types';
 import { customerLabel, MODEL_INFO, SEGMENTS } from '../lib/models';
+import { useLiveRecs } from '../lib/useLiveRecs';
 
 /** Gate: Home renders recommendations only from verified data (D-022/D-024). */
 export default function Home() {
@@ -15,7 +16,7 @@ export default function Home() {
 }
 
 /** Page state lives here; each section is a component under components/home/. */
-export function HomeView({ data }: { data: AppData }) {
+export function HomeView({ data, live }: { data: AppData; live?: Parameters<typeof useLiveRecs>[2] }) {
   const bySeg = useMemo(
     () => Object.fromEntries(SEGMENTS.map((s) => [s.key, data.customers.filter((c) => c.segment === s.key)])) as Record<Segment, AppData['customers']>,
     [data],
@@ -33,7 +34,9 @@ export function HomeView({ data }: { data: AppData }) {
   const customer = bySeg[segment][index]!;
   const hits = useMemo(() => new Set(customer.next_basket.map((x) => x.product_id)), [customer]);
   // hero preview: the first three records of the list rendered below (same customer, same model)
-  const top3 = data.recs[customer.demo_id]!.repeat[model].slice(0, 3).map((r) => data.products.get(r.product_id)!);
+  // D-018 A: M1 / M0 / M2 LIVE from the server when available (verified), otherwise the precomputed lists
+  const { recs, status: liveStatus } = useLiveRecs(data, customer, live);
+  const top3 = recs.repeat[model].slice(0, 3).map((r) => data.products.get(r.product_id)!);
 
   const switchModel = (m: RepeatModel) => {
     setPrevModel(model);
@@ -49,7 +52,7 @@ export function HomeView({ data }: { data: AppData }) {
   const closeDrawer = useCallback(() => setDrawer(null), []);
 
   return (
-    <div className="wrap">
+    <div className="wrap" data-live={liveStatus}>
       <HomeHero
         customerName={customerLabel(customer.demo_id)}
         segmentLabel={SEGMENTS.find((s) => s.key === segment)!.label}
@@ -70,6 +73,7 @@ export function HomeView({ data }: { data: AppData }) {
       />
       <RepeatSection
         data={data}
+        recs={recs}
         customer={customer}
         model={model}
         prevModel={prevModel}
@@ -81,7 +85,7 @@ export function HomeView({ data }: { data: AppData }) {
         onToggleOpen={() => setOpenTop((v) => !v)}
         onOpenItem={open(model)}
       />
-      <DiscoverySection data={data} customer={customer} open={openDisc} onToggleOpen={() => setOpenDisc((v) => !v)} onOpenItem={open('M2_cosine')} />
+      <DiscoverySection data={data} recs={recs} customer={customer} open={openDisc} onToggleOpen={() => setOpenDisc((v) => !v)} onOpenItem={open('M2_cosine')} />
       <ExploreMore />
       <DetailDrawer target={drawer} products={data.products} compare={compare} hits={hits} issues={drawer ? data.reasonIssues.get(drawer.item) : undefined} onClose={closeDrawer} />
     </div>

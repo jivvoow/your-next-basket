@@ -28,7 +28,6 @@ from ynb.evaluation.bootstrap import paired_difference
 from ynb.evaluation.data import load_tables
 from ynb.evaluation.runner import EvalData, evaluate
 from ynb.features.m3_features import BASE_FEATURES, CONTEXT_FEATURES, build_features
-from ynb.models.explain import explain_row
 from ynb.models.explain_m3 import check_additivity, contributions, reasons
 from ynb.models.m0_popularity import PopularityModel
 from ynb.models.m1_personal import PersonalModel, score_history
@@ -36,8 +35,9 @@ from ynb.models.m2_itemcf import ItemCF
 from ynb.models.m3_ranker import LambdaRanker
 from ynb.recommend.session import SIM_DECIMALS, recommend_for_basket
 from ynb.serving import schema as S
+from ynb.serving.live import LiveCore, write_bundle
 from ynb.serving.manifest import model_version, sha256_bytes, write_manifest
-from ynb.serving.verify_reasons import check_m0, check_m1, check_m2, check_m3, render_m2, sim_column_csr
+from ynb.serving.verify_reasons import check_m0, check_m1, check_m2, check_m3, sim_column_csr
 from ynb.synthetic.catalog import build_catalog
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -171,22 +171,21 @@ def export_synthetic(out_dir: Path = OUT, golden_path: Path = GOLDEN) -> dict:
         return S.RecItem(rank=rank, product_id=int(pid), score=float(score), source=source, provenance="PRECOMPUTED",
                          model_version=mv, reason=reason, reason_detail=detail)
 
+    core = LiveCore(lam=lam, k=k, m0=m0, cos=cos, names=names, versions={m: V[m] for m in ("M0", "M1", "M2_cosine")})
+    histories: dict[str, list[tuple[int, int]]] = {}
     by_customer, customers = {}, []
     for idx, (s, u) in enumerate(demo, start=1):
         did = f"D{idx:02d}"
         bought = set(hd.loc[hd["user_id"] == u, "product_id"].astype(int))
-        r1 = []
-        for row in m1_recs[m1_recs["user_id"] == u].itertuples():
-            rr = pd.Series(row._asdict())
+        uh_ = hd[hd["user_id"] == u]
+        # Phase 5: M0 / M1 / M2 records come from the same code the server runs (ynb.serving.live)
+        r1 = core.m1_items(uh_, u, "PRECOMPUTED")
+        for it_, row in zip(r1, m1_recs[m1_recs["user_id"] == u].itertuples()):
+            _check(it_.product_id == int(row.product_id) and it_.score == float(row.score), f"{did}: per-customer M1 differs from the batch run")
             if row.source == "personal":
                 ref = sc_demo.loc[(u, row.product_id)]
                 _check(int(ref["freq"]) == int(row.freq) and int(ref["n_orders"]) == int(row.n_orders), "M1 reason/score mismatch")
-                detail = {"freq": int(row.freq), "n_orders": int(row.n_orders), "orders_since_last": int(row.orders_since_last), "lambda": lam}
-            else:
-                detail = {"fallback": True}
-            r1.append(item(V["M1"], int(row.rank), row.product_id, row.score, row.source, explain_row(rr), detail))
-        r0 = [item(V["M0"], int(r.rank), r.product_id, r.score, "popularity", explain_row(pd.Series(r._asdict())), {"pop_rank": int(r.pop_rank), "pop_count": int(r.pop_count)})
-              for r in m0_recs[m0_recs["user_id"] == u].itertuples()]
+        r0 = core.m0_items("PRECOMPUTED", u)
         r3 = []
         mt = m3_top[m3_top["user_id"] == u]
         for rank, (ix, row) in enumerate(mt.iterrows(), start=1):
@@ -200,18 +199,12 @@ def export_synthetic(out_dir: Path = OUT, golden_path: Path = GOLDEN) -> dict:
             problems = check_m3(r3[-1].model_dump(), row, c_row)
             _check(not problems, f"{did}: {problems}")
         _check(len(r3) == k, f"{did}: M3 list shorter than K")
-        rd = []
-        for row in disc[disc["user_id"] == u].itertuples():
-            _check(int(row.product_id) not in bought, f"{did}: discovery recommends a bought product")
-            if row.source == "item_cf":
-                # text is rendered from the exported (rounded) detail so text and detail always agree
-                detail = {"because_of": int(row.because_of), "because_share": round(float(row.because_share), 6)}
-                reason = render_m2(detail, float(row.score), names)
-            else:
-                reason, detail = "연관 상품이 부족해 많이 구매된 상품으로 채움", {"fallback": True}
-            rd.append(item(V["M2_cosine"], int(row.rank), row.product_id, row.score, row.source, reason, detail))
+        rd = core.m2_items(uh_, u, "PRECOMPUTED")
+        for it_, row in zip(rd, disc[disc["user_id"] == u].itertuples()):
+            _check(it_.product_id == int(row.product_id) and it_.score == float(row.score), f"{did}: per-customer M2 differs from the batch run")
+            _check(it_.product_id not in bought, f"{did}: discovery recommends a bought product")
+        histories[did] = [(int(o), int(p_)) for o, p_ in uh_.sort_values(["order_number", "product_id"])[["order_number", "product_id"]].itertuples(index=False)]
         # Phase 4-7: independent reason <-> computation checks (export fails on any mismatch)
-        uh_ = hd[hd["user_id"] == u]
         for it_ in r1:
             problems = check_m1(it_.model_dump(), uh_, lam)
             _check(not problems, f"{did}: {problems}")
@@ -224,6 +217,7 @@ def export_synthetic(out_dir: Path = OUT, golden_path: Path = GOLDEN) -> dict:
         recs = S.CustomerRecs(repeat={"M1": r1, "M3_B": r3, "M0": r0}, discovery={"M2_cosine": rd})
         for lst in (r1, r3, r0, rd):
             _check(len(lst) == k, f"{did}: list length != K")
+            _check(all(x.product_id in valid_pids for x in lst), f"{did}: unknown product")
         by_customer[did] = recs
 
         uh = hd[hd["user_id"] == u]
@@ -324,12 +318,14 @@ def export_synthetic(out_dir: Path = OUT, golden_path: Path = GOLDEN) -> dict:
     manifest = write_manifest(out_dir, {"dataset": "synthetic", "dataset_version": syn_cfg["version"],
                                         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                         "git_commit": commit, "inputs": inputs, "models": models_meta})
+    # Phase 5: server bundle (synthetic) NEXT TO the public folder — never inside it
+    server_man = write_bundle(out_dir.parent / f"{out_dir.name}_server", core, histories, syn_cfg["version"])
     golden_path.parent.mkdir(parents=True, exist_ok=True)
     golden_path.write_text(json.dumps(golden, ensure_ascii=False, indent=1), encoding="utf-8")
     info = {"dataset": "synthetic", "dataset_version": syn_cfg["version"], "files_kb": sizes, "total_kb": round(sum(sizes.values()), 1),
             "demo_customers": {s: sum(1 for x, _ in demo if x == s) for s in SEGMENT_TEXT}, "m3_additivity_error": add_err,
             "m3_best_iteration": m3.info["best_iteration"], "golden_cases": len(golden["cases"]), "seconds": round(time.perf_counter() - t0, 1),
-            "model_versions": V}
+            "model_versions": V, "server_bundle_kb": {f: round(e["bytes"] / 1024, 1) for f, e in server_man["files"].items()}}
     # export_info lives NEXT TO the public directory: the public directory holds only manifest-listed files
     (out_dir.parent / f"{out_dir.name}_export_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     return info

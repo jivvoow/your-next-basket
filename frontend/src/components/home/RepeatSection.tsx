@@ -1,5 +1,5 @@
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import type { AppData, Customer, RecItem, RepeatModel } from '../../data/types';
+import { AnimatePresence, LayoutGroup, m } from 'motion/react';
+import type { AppData, Customer, CustomerRecs, RecItem, RepeatModel } from '../../data/types';
 import { MOTION } from '../../design/motion';
 import { customerLabel, MODEL_INFO } from '../../lib/models';
 import { changeSummary, rankMove } from '../../lib/reasons';
@@ -12,6 +12,8 @@ import { Toggle } from '../ui/Toggle';
 
 interface Props {
   data: AppData;
+  /** the lists to show (LIVE or PRECOMPUTED, chosen by the page) */
+  recs: CustomerRecs;
   customer: Customer;
   model: RepeatModel;
   prevModel: RepeatModel | null;
@@ -25,8 +27,8 @@ interface Props {
 }
 
 /** 01 — repeat purchases: model switch, change summary, top 5 cards + rows 6–10. */
-export function RepeatSection({ data, customer, model, prevModel, onModel, compare, onCompare, hits, open, onToggleOpen, onOpenItem }: Props) {
-  const recs = data.recs[customer.demo_id]!.repeat;
+export function RepeatSection({ data, recs: all, customer, model, prevModel, onModel, compare, onCompare, hits, open, onToggleOpen, onOpenItem }: Props) {
+  const recs = all.repeat;
   const list = recs[model];
   const prevList = prevModel ? recs[prevModel] : null;
   const prevRank = prevList ? new Map(prevList.map((r) => [r.product_id, r.rank])) : null;
@@ -93,7 +95,7 @@ export function RepeatSection({ data, customer, model, prevModel, onModel, compa
         {model === 'M3_B' && <p className="m-0 mb-4 text-note text-muted">{data.metricsNotes[1]}</p>}
 
         <AnimatePresence initial={false} mode="wait">
-        <motion.div key={customer.demo_id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: MOTION.fade / 1000 }}>
+        <m.div key={customer.demo_id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: MOTION.fade / 1000 }}>
         <LayoutGroup id={`repeat-${customer.demo_id}`}>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-y-12 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1">
             {list.slice(0, 5).map((r, i) => (
@@ -106,7 +108,7 @@ export function RepeatSection({ data, customer, model, prevModel, onModel, compa
             ))}
           </Expander>
         </LayoutGroup>
-        </motion.div>
+        </m.div>
         </AnimatePresence>
         <p className="meta m-0 mt-6" data-testid="repeat-provenance">
           {list[0]?.provenance} · {list[0]?.model_version} ✓ manifest 확인 · {data.scoreNote}

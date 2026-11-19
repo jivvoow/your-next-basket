@@ -69,6 +69,7 @@ htmlcov/
 *.egg-info/
 build/
 dist/
+dist-live/
 .ipynb_checkpoints/
 
 # ---- Node / frontend ----

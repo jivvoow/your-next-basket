@@ -1,6 +1,7 @@
 # 빌드와 데이터 검증 절차 (Phase 4-5, D-024)
 
 > 2026-11-18 · 상태: 로컬 빌드만 사용. **배포·CI 연결은 하지 않음** — Vercel·Cloudflare·GitHub Actions 연결은 별도 승인 후 진행.
+> 2026-11-19 · Phase 5: FastAPI 서버(로컬, 6절)와 코드 분할(7절) 추가. 배포는 여전히 하지 않음(Phase 6 승인 대기, D-030).
 
 ## 1. 전체 흐름
 ```
@@ -98,3 +99,34 @@ npm run test:e2e     # Playwright E2E: 운영 빌드(prebuild 게이트 포함) 
   - 다만 model_version이 로컬과 달라질 수 있다.
   - 대안: 로컬에서 만든 아티팩트를 비공개 릴리스 자산으로 올리고, CI는 내려받아 게이트만 실행한다.
 - private 저장소의 Actions 무료 사용량(월 분 단위 한도)을 사용 전에 공식 문서로 다시 확인한다.
+
+## 6. Phase 5 — FastAPI 서버와 대체 동작 (D-018 A안, 2026-11-19)
+상세: `server/README.md`.
+```
+[Python] export_serving.py ─► artifacts/serving/synthetic/        (공개 폴더: 브라우저용 6개 파일 + manifest)
+                           └─► artifacts/serving/synthetic_server/ (서버 번들: 코사인 행렬·인기 순위·데모 고객 이력 + server_manifest)
+[server] server/app.py ─ 시작 시 server_manifest 대조(synthetic·SHA-256) ─► GET /api/recommendations/{D01..D24}: M1·M0·M2 LIVE
+[브라우저] PRECOMPUTED로 먼저 표시 ─► (VITE_API_URL 있으면) LIVE 요청 ─► 전부 검증 통과 시에만 교체, 아니면 PRECOMPUTED 유지
+```
+- export와 서버는 같은 함수(`ynb.serving.live`)로 목록을 만든다. export는 고객별 결과가 기존 일괄 계산과 같은지 스스로 검사한다(공개 파일 6개 해시가 Phase 5 전후 동일).
+- 서버 번들은 공개 폴더 밖에 있어 공개 게이트의 "manifest에 없는 파일 차단" 규칙과 충돌하지 않는다. 브라우저에는 서버 번들이 배포되지 않는다.
+- 프론트엔드의 서버 주소는 빌드 시 `VITE_API_URL`(공개 값)로만 넣는다. 없으면 서버를 부르지 않는다(현재 기본 빌드).
+- 테스트: `pytest tests/test_server.py` · `npm test`(`tests/live.test.tsx`) · `npm run test:e2e:live`(실제 서버 + `VITE_API_URL` 빌드, `playwright.live.config.ts`, 출력 `dist-live/`).
+
+## 7. 성능 — 페이지별 코드 분할 (2026-11-19)
+- 홈은 첫 번들에 두고, 장바구니로 추천받기·비교·데이터와 평가·404는 `React.lazy` 청크로 분리했다. 첫 화면이 한가해지면(`requestIdleCallback`) 나머지 청크를 미리 받아 두므로 메뉴 이동은 기다리지 않는다.
+- Motion은 `LazyMotion` + `m.*`로 바꿔 애니메이션 기능 코드(`domMax`)를 별도 청크로 뺐다(`strict`: `motion.*`를 쓰면 오류). 동작·애니메이션은 같다.
+- 화면 동일성: 변경 전(HEAD 빌드)과 변경 후 빌드의 전체 페이지 스크린샷 10장(5개 경로 × 1440·375)이 **바이트 단위로 같다**.
+- 측정: `node scripts/measure-load.mjs before=<url>,after=<url> 11 perf-results/first-load.json` (빈 캐시, 네트워크 60 ms·9 Mbps, CPU 4배 감속, 번갈아 측정).
+
+| 첫 화면(/) 중앙값, 11회 | 변경 전 | 변경 후 |
+|---|---|---|
+| 첫 화면에 필요한 JS (gzip) | 175.2 KB (1개 파일) | **140.7 KB** (3개 파일, −20%) |
+| 전체 JS 파일 (gzip, 미리 받기 포함) | 175.2 KB | 184.6 KB (9개 — 나중에 받는 청크 포함) |
+| FCP | 924 ms | **848 ms** (−8%) |
+| LCP | 2,240 ms | 2,152 ms (−4%) |
+| 첫 추천 카드 표시 | 2,257 ms | 2,184 ms (−3%) |
+| 데이터 JSON (gzip) | 74.8 KB | 74.8 KB |
+
+- 빌드 크기(최소화): 변경 전 단일 570 KB → 변경 후 첫 화면 index 346 KB + 공용 lib 94 KB + jsx 9 KB, 나중에 받는 청크 motionFeatures 101 KB, Compare 14 KB, Playground 13 KB 등. 500 KB 경고는 사라졌다.
+- **남은 병목:** 프로파일 결과 첫 카드 표시까지의 시간 대부분은 JS 실행이 아니라 브라우저의 스타일·레이아웃·페인트(약 1초, CPU 4배 감속 기준)다. 데이터 내려받기·검증은 약 0.45초(시작 약 0.85초 → 검증 완료 약 1.3초). 패키지 그래픽 그림자의 SVG 블러 필터 등 그리기 비용을 줄이면 더 빨라질 수 있지만, 화면 모양에 영향을 줄 수 있어 디자인 확인이 필요하다(이번 범위에서 제외).

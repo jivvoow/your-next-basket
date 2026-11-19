@@ -1,5 +1,5 @@
-import type { AppData, Customer, RecItem } from '../../data/types';
-import { AnimatePresence, motion } from 'motion/react';
+import type { AppData, Customer, CustomerRecs, RecItem } from '../../data/types';
+import { AnimatePresence, m } from 'motion/react';
 import { MOTION } from '../../design/motion';
 import { subjectParticle } from '../../lib/korean';
 import { customerLabel, MODEL_INFO } from '../../lib/models';
@@ -9,6 +9,7 @@ import { SectionIndex } from '../ui/SectionHeader';
 
 interface Props {
   data: AppData;
+  recs: CustomerRecs;
   customer: Customer;
   open: boolean;
   onToggleOpen: () => void;
@@ -16,8 +17,8 @@ interface Props {
 }
 
 /** 02 — new products bought together (M2). Same layout as 01: index column, title + Top N, one context line, meta bar, 5 cards + rows 6–10. */
-export function DiscoverySection({ data, customer, open, onToggleOpen, onOpenItem }: Props) {
-  const disc = data.recs[customer.demo_id]!.discovery.M2_cosine;
+export function DiscoverySection({ data, recs, customer, open, onToggleOpen, onOpenItem }: Props) {
+  const disc = recs.discovery.M2_cosine;
   const P = (id: number) => data.products.get(id)!;
   const depts = new Set(disc.map((r) => P(r.product_id).department));
   const itemProps = (r: RecItem) => ({
@@ -55,7 +56,7 @@ export function DiscoverySection({ data, customer, open, onToggleOpen, onOpenIte
         </div>
 
         <AnimatePresence initial={false} mode="wait">
-          <motion.div key={customer.demo_id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: MOTION.fade / 1000 }}>
+          <m.div key={customer.demo_id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: MOTION.fade / 1000 }}>
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-y-12 [&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1">
               {disc.slice(0, 5).map((r, i) => (
                 <ProductCard key={r.product_id} lead={i === 0} {...itemProps(r)} />
@@ -66,9 +67,9 @@ export function DiscoverySection({ data, customer, open, onToggleOpen, onOpenIte
                 <RankRow key={r.product_id} {...itemProps(r)} />
               ))}
             </Expander>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
-        <p className="meta m-0 mt-6">
+        <p className="meta m-0 mt-6" data-testid="disc-provenance">
           {disc[0]?.provenance} · {disc[0]?.model_version} ✓ manifest 확인 · {MODEL_INFO.M2_cosine.code}
         </p>
       </div>

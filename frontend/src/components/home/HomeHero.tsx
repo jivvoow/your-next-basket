@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import type { MouseEvent } from 'react';
 import type { Product } from '../../data/types';
 import { MOTION } from '../../design/motion';
@@ -57,9 +57,9 @@ export function HomeHero({ customerName, segmentLabel, modelName, personalized, 
 
           <div className="relative mt-4 min-h-[200px] flex-1 sm:mt-0 sm:min-h-0">
             <AnimatePresence initial={false} mode="wait">
-              <motion.ol key={key} className="absolute inset-0 m-0 grid list-none grid-cols-3 items-end gap-2 p-0 pb-1" aria-label={`${customerName}의 다음 장바구니 추천 1–3위`}>
+              <m.ol key={key} className="absolute inset-0 m-0 grid list-none grid-cols-3 items-end gap-2 p-0 pb-1" aria-label={`${customerName}의 다음 장바구니 추천 1–3위`}>
                 {top3.map((p, i) => (
-                  <motion.li
+                  <m.li
                     key={p.product_id}
                     className="flex min-w-0 flex-col items-center gap-1"
                     initial={{ opacity: 0, y: 10 }}
@@ -68,9 +68,9 @@ export function HomeHero({ customerName, segmentLabel, modelName, personalized, 
                   >
                     <PackageGraphic product={p} className={`max-w-none ${i === 0 ? 'w-[128%]' : 'w-[112%]'}`} />
                     <span className="font-mono text-small text-ink">{i + 1}위</span>
-                  </motion.li>
+                  </m.li>
                 ))}
-              </motion.ol>
+              </m.ol>
             </AnimatePresence>
           </div>
 

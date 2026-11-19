@@ -24,7 +24,7 @@
 | `product_id` | `products.json`에 반드시 존재 |
 | `score` | **추천 점수 — 확률 아님** (`score_note`에 명시). 모델마다 척도가 다르므로 모델 간 비교 금지 |
 | `source` | `personal` · `item_cf` · `popularity` · `popularity_fallback` |
-| `provenance` | `PRECOMPUTED` (프로토타입은 전부) · `LIVE` (Phase 5 서버) · `BROWSER` (놀이터) |
+| `provenance` | `PRECOMPUTED` (정적 파일은 전부) · `LIVE` (Phase 5 서버 응답: M1·M0·M2) · `BROWSER` (놀이터) |
 | `model_version` | 이 목록을 만든 모델의 버전 — manifest의 같은 모델 버전과 같아야 함 |
 | `reason` | 화면 문장. 점수 계산에 쓰인 값으로만 생성 |
 | `reason_detail` | 문장의 근거 값 — M1: freq·n_orders·orders_since_last·λ / M0: 순위·주문 수 / M2: 기여 상품·기여 비율(소수 6자리, 문장은 이 값으로 생성) / M3-B: TreeSHAP 상위 양의 기여 + `base_value`(bias)·`contrib_sum`(전체 피처 기여 합, base_value + contrib_sum = score) — 4-7에서 추가 |
@@ -73,3 +73,9 @@
   - M0: 인기 순위·주문 수 = 순위표, 문장 일치
 - 브라우저(`frontend/src/lib/verifyReason.ts`)는 아티팩트만으로 가능한 검사(문장 재생성, 값 범위, M3 합계)를 반복하고, 불일치한 항목은 이유를 숨긴다.
 - M2 문장의 목적격 조사는 상품명 마지막 글자의 받침으로 '을/를'을 고른다 (`explain.object_particle`). 판단할 수 없는 글자(영문 등)는 '을(를)'.
+
+
+## Phase 5 추가: 서버 번들과 LIVE 응답 (2026-11-19)
+- export가 `artifacts/serving/synthetic_server/`(공개 폴더 밖)에 `server_bundle.npz`(코사인 CSR·상품 목록·인기 순위·횟수), `server_bundle.json`(λ·K·model_version·상품명·데모 고객 24명의 합성 이력), `server_manifest.json`(SHA-256·크기·`dataset: synthetic`)을 쓴다.
+- `GET /api/recommendations/{demo_id}` 응답의 레코드는 위 `RecItem`과 같은 스키마이고 `provenance`만 `LIVE`다. 브라우저는 같은 model_version의 정적 레코드와 출처 외 모든 필드가 같을 때만 LIVE를 표시한다(`frontend/src/lib/liveApi.ts`).
+- M3-B는 서버 응답에 없다(항상 PRECOMPUTED).

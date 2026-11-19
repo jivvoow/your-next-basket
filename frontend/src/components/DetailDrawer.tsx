@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { PANEL_TRANSITION, SCRIM_TRANSITION } from '../design/motion';
 import type { ModelKey, Product, RecItem } from '../data/types';
@@ -119,7 +119,7 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
     <AnimatePresence>
       {target && item && product && (
         <>
-          <motion.div
+          <m.div
             key="scrim"
             className="fixed inset-0 z-40 bg-[rgba(31,30,28,0.28)]"
             initial={{ opacity: 0 }}
@@ -128,7 +128,7 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
             transition={SCRIM_TRANSITION}
             onClick={onClose}
           />
-          <motion.div
+          <m.div
             key="panel"
             ref={panel}
             role="dialog"
@@ -200,7 +200,7 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
                 {item.model_version} ✓
               </dd>
             </dl>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

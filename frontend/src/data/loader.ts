@@ -86,9 +86,11 @@ function checkManifest(m: Record<string, unknown>): Manifest {
 }
 
 export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): Promise<AppData> {
+  performance.mark?.('ynb:data-start'); // load timing marks (scripts/measure-load.mjs)
   const manifest = checkManifest(parseJson(MANIFEST_FILE, await fetchBytes(MANIFEST_FILE)));
 
   const bufs = await Promise.all(PUBLIC_FILES.map((f) => fetchBytes(f)));
+  performance.mark?.('ynb:data-fetched');
   const data: Record<string, Record<string, unknown>> = {};
   for (const [i, f] of PUBLIC_FILES.entries()) {
     const buf = bufs[i]!;
@@ -180,6 +182,7 @@ export async function loadVerifiedData(fetchBytes: FetchBytes = httpFetcher()): 
     reasonIssues: new Map(),
   };
   out.reasonIssues = verifyAllReasons(out);
+  performance.mark?.('ynb:data-verified');
   if (out.reasonIssues.size) console.warn('[ynb] reasons hidden after consistency check:', [...out.reasonIssues.values()]);
   return out;
 }

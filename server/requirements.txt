@@ -1,0 +1,8 @@
+# Phase 5 demo server (server/app.py). The model code (src/ynb) needs numpy, pandas, scipy, pydantic.
+# LightGBM / scikit-learn / pyarrow are NOT needed by the server (M3-B is precomputed).
+fastapi==0.163.1
+uvicorn==0.54.0
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+pydantic==2.14.3

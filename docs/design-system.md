@@ -137,29 +137,15 @@
   - 그 아래에 추천 점수, 출처, model_version.
 
 ## 7. 상품 그래픽 — 미니멀 패키지 정물
-상품 사진은 없다(합성 카탈로그). 카테고리 아이콘을 반복하는 대신, **카테고리별 패키지 실루엣**에 **상품명을 인쇄한 라벨**을 붙인 정물 그래픽을 SVG로 그린다.
+상품 사진은 없다(합성 카탈로그). **상품마다 알맞은 그림**(포장 또는 상품 자체)을 SVG로 그리고, 상품명을 인쇄한 라벨이나 꼬리표를 붙인다. (2026-11-19 변경 — 이전에는 카테고리마다 실루엣 1개라 계란이 우유팩, 키친타월이 펌프병으로 나오는 문제가 있었다.)
 
-| icon | 실루엣 | 톤 (짝/홀 product_id) |
-|---|---|---|
-| beverage | 병 | ink / sage |
-| dairy | 우유팩(지붕형) | paper / oat |
-| breakfast | 세로 상자 | oat / clay |
-| frozen | 낮은 상자 | paper / ink |
-| canned | 캔 | ink / clay |
-| sauce | 유리병 + 뚜껑 | clay / ink |
-| snack | 파우치 | clay / ink |
-| bakery | 종이봉투 | oat / clay |
-| grain | 자루 | oat / paper |
-| baby_pet | 대형 봉투 | sage / oat |
-| household | 펌프 병 | paper / sage |
-| meat | 트레이 | paper / oat |
-| fruit | 구 3개 + 가격표 | sage / clay |
-| vegetable | 잎 다발 + 가격표 | sage / oat |
-
-- **톤 5개**: ink `#2B2A27` · paper `#FBF9F5` · oat `#E0D3BE` · sage `#A9BBA6` · clay `#D3BBA8`. 모두 낮은 채도의 중성색이라 화면의 색 수가 늘지 않는다.
+- **그림 고르기:** `frontend/src/lib/packageKind.ts` — 상품명 규칙(구체적인 규칙 먼저)으로 약 60종 중 하나를 고른다. 카탈로그 400개 전부가 규칙에 걸린다(카테고리 기본 실루엣으로 빠지는 상품 0개, 테스트 `tests/packageKind.test.ts`).
+- **포장 그림(라벨):** 우유팩, 병·긴 병, 튜브형 소스, 유리병, 컵, 시리얼 상자, 작은 상자, 커피 봉투, 과자 봉지, 곡물 포대, 면 상자, 라면 봉지, 파우치, 캔·사각 캔, 두부 팩, 피자 상자, 초콜릿, 펌프 병, 손잡이 세제통, 키친타월 롤, 화장지 묶음, 기저귀·물티슈 팩, 사료 포대, 소금통, 버터 블록, 계란판, 투명 과일 팩(딸기·블루베리·방울토마토)
+- **상품 자체(꼬리표):** 둥근 과일·채소(색으로 구분: 사과, 레몬, 아보카도, 감자, 양파 등), 바나나, 포도, 당근, 대파, 마늘, 브로콜리, 버섯, 오이·애호박, 시금치, 양상추, 치즈 조각·슬라이스, 식빵, 바게트, 크루아상, 베이글, 머핀, 도넛, 쿠키, 케이크, 아이스바, 감자튀김, 고기·생선 트레이(색으로 구분), 베이컨, 햄, 고등어, 즉석밥, 반찬 세트, 에너지바, 수세미, 치약, 칫솔
+- **톤**: 포장은 기존 5개 톤(ink `#2B2A27` · paper `#FBF9F5` · oat `#E0D3BE` · sage `#A9BBA6` · clay `#D3BBA8`)을 카테고리·짝홀 product_id로 고른다. 자연 식품은 채도를 낮춘 고유색(`packageKind.ts`의 `FOOD` 표).
 - **크기**: 이름이 ‘대용량’이면 1.07배, ‘1인분’·‘소포장’이면 0.92배. 상품명에 있는 정보만 쓴다.
 - **라벨**: Noto Serif KR 상품명(최대 2줄)과 `N°<product_id>`. 그래픽에는 `aria-label="<상품명> 패키지 그래픽"`을 단다.
-- **한계**: 그래픽은 장식 표현이며 실제 상품 외형이 아니다. 같은 카테고리 상품은 실루엣이 같으므로, 구분은 라벨 글자와 톤으로 한다.
+- **한계**: 그래픽은 표현용이며 실제 상품 외형이 아니다. 새 상품명을 추가하면 `packageKind.ts` 규칙도 추가해야 한다(테스트가 빠진 상품을 알려 준다).
 
 ## 8. 모델 전환
 - **이름 (D-023)**
@@ -226,13 +212,31 @@ localhost에서 `cd frontend && npm run dev` → http://localhost:5173 (저장�
 | 글자 크기·행간·자간 (제목 `text-display/page/section/subsection/status/panel/stat`, 본문 `text-body/small/note/caption/tag/micro/detail`) | `frontend/src/index.css`의 `@theme` |
 | 애니메이션 시간·곡선 (CSS와 Motion 공통) | `frontend/src/design/motion.ts` |
 | 버튼, 텍스트 링크, 토글, 섹션 번호·머리, 펼치기, ⓘ 설명 | `frontend/src/components/ui/` (`Button`, `TextLink`, `Toggle`, `SectionHeader`, `Expander`, `InfoTip`) |
-| 고객 넘기기(‹ 1/6 ›) | `components/home/CustomerStepper.tsx` (첫 화면 비주얼과 고객 프로필에서 공용) |
+| 고객 넘기기(‹ 1/6 ›) | `components/home/CustomerStepper.tsx` (고객 선택 영역에서만 사용) |
 | 부드러운 섹션 이동 | `lib/scroll.ts` (동작 줄이기 설정이면 즉시 이동) |
 | 홈 섹션별 레이아웃 | `frontend/src/components/home/` (`HomeHero`, `RepeatSection`, `DiscoverySection`, `ExploreMore`) + 고객 선택 `components/CustomerPicker.tsx` |
 | 상품 카드·목록 행 / 상세 패널 / 모델 버튼 | `components/ProductCard.tsx` / `DetailDrawer.tsx` / `ModelSwitch.tsx` |
-| 패키지 그래픽 | `components/PackageGraphic.tsx` |
+| 패키지 그래픽 | `components/PackageGraphic.tsx` (그림) + `lib/packageKind.ts` (상품 → 그림 종류·고유색) |
 | 비교 페이지 | `pages/Compare.tsx` + `components/compare/RankColumn.tsx` |
 | 장바구니 놀이터 | `pages/Playground.tsx` + `components/playground/` (`ProductSearch`, `BasketPanel`, `BasketRecList`) — 계산은 `lib/basketRecs.ts`(골든 테스트 대상, 화면 수정 시 건드리지 않음) |
 | 로딩·검증 실패·오류 화면 | `components/StatusScreens.tsx` |
 
 데이터 검증(`data/loader.ts`, `lib/verifyReason.ts`)과 추천 계산 로직은 화면 파일과 분리되어 있어 디자인 수정이 안전장치에 영향을 주지 않는다.
+
+## 13. 홈 화면 변경 기록 (2026-11-18 ~ 19, 오너 요청 · 실제 React 화면에서 수정)
+톤(아이보리·차콜·세이지, 세리프)은 유지했다. 새 장식이나 통계 카드는 추가하지 않았다. 각 항목은 별도 커밋이다.
+
+| # | 변경 | 이유 | 파일 |
+|---|---|---|---|
+| 1 | **정보 위계 정리:** 통계 카드 4개·카테고리 카드·단계 표시(1·2·3) 제거. 선택한 고객은 유형 카드 아래 한 줄로 표시: “**고객 1** · 자주 사는 단골 · 주문 18회 · 평균 주문 간격 19일”, 그 아래 작은 글씨로 “자주 산 상품: …” | 불필요한 요소를 줄이고 고객 → 추천 흐름을 분명히 | `CustomerPicker.tsx` |
+| 2 | **고객 조작은 고객 선택 영역에만:** 유형 카드 4개 + 같은 유형 안 ‹ 이전 · i / n · 다음 › | 조작 위치를 한 곳으로 | `CustomerPicker.tsx`, `home/CustomerStepper.tsx` |
+| 3 | **화면에 내부 ID(D01) 노출 안 함:** “고객 1”처럼 번호로 표시(`customerLabel`). 데이터·URL(`?c=D01`)은 그대로 | 사용자에게 의미 없는 식별자 제거 | `lib/models.ts`, Home·Compare |
+| 4 | **추천 제목:** “**고객 1**의 다음 장바구니 추천”(고객 이름만 세이지색) + “다시 구매할 상품 Top 10”, 설명은 한 줄 | 고객이 바뀌면 제목·상품·이유가 함께 바뀌는 연결을 보이게 | `home/RepeatSection.tsx` |
+| 5 | **히어로 오른쪽 = 선택 고객의 실제 추천 1–3위:** 상단 “고객 N · 유형 / 추천 방식”, 가운데 패키지 3개, 아래 1위·2위·3위, 하단 한 줄 설명(인기 상품 기반이면 “기준선” 문구). 고객·방식이 바뀌면 순서대로 부드럽게 교체. 히어로에는 조작 버튼 없음 | 첫 화면에서 “고객마다 다음에 살 상품을 다르게 추천한다”를 바로 이해 | `home/HomeHero.tsx` |
+| 6 | **추천 방식 버튼:** 선택된 버튼은 세이지 배경, 이름은 medium 굵기, 기술명(M1·M3-B 등)은 muted | 모델 선택이 눈에 띄게 | `ModelSwitch.tsx` |
+| 7 | **두 추천 섹션 구조 통일:** “새롭게 발견”도 “다시 구매”와 같은 2/10 배치·제목(**고객 1**의 새로운 발견)·부제(함께 구매하는 상품 Top 10)·설명 한 줄·요약 줄·카드 5개 + 6–10위 펼치기 | 페이지 구조 일관성 | `home/DiscoverySection.tsx` |
+| 8 | **상품 그림을 상품에 맞게** (위 7절) | 계란인데 우유팩이 나오는 등 그림과 글이 맞지 않음 | `PackageGraphic.tsx`, `lib/packageKind.ts` |
+
+- 히어로 버튼 이름은 오너 결정으로 **“추천 체험하기” 유지**(2026-11-19).
+- 섹션 번호: 01 다시 구매 · 02 새롭게 발견 · 03 더 알아보기.
+- Phase 5 이후 출처 줄은 실제 출처를 보여 준다(`LIVE · M1-…` 또는 서버가 없을 때 `PRECOMPUTED · …`). 화면 디자인은 같다.

@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { LAYOUT_TRANSITION } from '../design/motion';
 import type { Product, RecItem } from '../data/types';
 import { SOURCE_TAG } from '../lib/models';
@@ -39,7 +39,7 @@ export function ProductCard({ item, product, section, move, hit, isNew, onOpen, 
   const tag = section === 'discovery' ? { label: '처음 만나는 상품', tone: 'sage' as const } : SOURCE_TAG[item.source];
   const disc = section === 'discovery';
   return (
-    <motion.button
+    <m.button
       type="button"
       layout="position"
       layoutId={`${section}-${item.product_id}`}
@@ -70,7 +70,7 @@ export function ProductCard({ item, product, section, move, hit, isNew, onOpen, 
         <span className="reason-clamp mt-2 border-t border-line pt-2.5 text-small leading-[1.55] text-ink-2">{reasonOk ? shortReason(item.reason) : REASON_HIDDEN}</span>
         {section === 'repeat' && <MoveText move={move} />}
       </span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -78,7 +78,7 @@ export function ProductCard({ item, product, section, move, hit, isNew, onOpen, 
 export function RankRow({ item, product, section, move, hit, isNew, onOpen, reasonOk = true }: Props) {
   const disc = section === 'discovery';
   return (
-    <motion.button
+    <m.button
       type="button"
       layout="position"
       layoutId={`${section}-${item.product_id}`}
@@ -114,6 +114,6 @@ export function RankRow({ item, product, section, move, hit, isNew, onOpen, reas
           <MoveText move={move} />
         </span>
       )}
-    </motion.button>
+    </m.button>
   );
 }

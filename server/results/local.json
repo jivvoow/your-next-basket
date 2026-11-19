@@ -1,0 +1,217 @@
+{
+ "measured_at": "2026-11-19T00:16:52+00:00",
+ "where": "local (Windows dev machine, loopback) — not Vercel",
+ "python": "3.13.16",
+ "machine": "AMD64",
+ "cpu_count": 8,
+ "dataset": "synthetic",
+ "dataset_version": "synthetic-v1",
+ "model_versions": {
+  "M0": "M0-327d8e99223f",
+  "M1": "M1-64be4cde9e72",
+  "M2_cosine": "M2_cosine-ab253fe17e59"
+ },
+ "bundle_kb": {
+  "server_bundle.json": 48.7,
+  "server_bundle.npz": 167.4
+ },
+ "import_cost_ms": {
+  "m1_only_deps (numpy, pandas, fastapi, ynb M1)": {
+   "n": 5,
+   "p50": 1229.3,
+   "p95": 1256.75,
+   "max": 1256.75
+  },
+  "server (adds scipy.sparse + M2 code)": {
+   "n": 5,
+   "p50": 1487.55,
+   "p95": 1615.25,
+   "max": 1615.25
+  },
+  "server + bundle load (import server.app)": {
+   "n": 5,
+   "p50": 1570.18,
+   "p95": 1659.48,
+   "max": 1659.48
+  }
+ },
+ "cold_start": {
+  "runs": [
+   {
+    "spawn_to_ready_ms": 2100.7,
+    "first_request_ms": 66.3,
+    "second_request_ms": 56.3,
+    "spawn_to_first_response_ms": 2167.1,
+    "first_server_timing": "m1;dur=22.42, m0;dur=3.68, m2;dur=36.62",
+    "import_ms": 1192.4,
+    "bundle_load_ms": 16.4,
+    "rss_after_start_mb": 115.8,
+    "process_tree_rss_mb": 120.0
+   },
+   {
+    "spawn_to_ready_ms": 1579.5,
+    "first_request_ms": 64.6,
+    "second_request_ms": 54.6,
+    "spawn_to_first_response_ms": 1644.1,
+    "first_server_timing": "m1;dur=23.7, m0;dur=3.28, m2;dur=33.39",
+    "import_ms": 1120.4,
+    "bundle_load_ms": 14.9,
+    "rss_after_start_mb": 115.7,
+    "process_tree_rss_mb": 119.9
+   },
+   {
+    "spawn_to_ready_ms": 2076.9,
+    "first_request_ms": 81.0,
+    "second_request_ms": 60.5,
+    "spawn_to_first_response_ms": 2157.9,
+    "first_server_timing": "m1;dur=21.62, m0;dur=3.29, m2;dur=33.03",
+    "import_ms": 1195.5,
+    "bundle_load_ms": 15.3,
+    "rss_after_start_mb": 115.8,
+    "process_tree_rss_mb": 119.9
+   },
+   {
+    "spawn_to_ready_ms": 1577.4,
+    "first_request_ms": 72.2,
+    "second_request_ms": 53.4,
+    "spawn_to_first_response_ms": 1649.7,
+    "first_server_timing": "m1;dur=21.34, m0;dur=3.77, m2;dur=34.13",
+    "import_ms": 1152.3,
+    "bundle_load_ms": 20.1,
+    "rss_after_start_mb": 115.9,
+    "process_tree_rss_mb": 120.0
+   },
+   {
+    "spawn_to_ready_ms": 1573.4,
+    "first_request_ms": 67.0,
+    "second_request_ms": 77.7,
+    "spawn_to_first_response_ms": 1640.4,
+    "first_server_timing": "m1;dur=24.66, m0;dur=3.36, m2;dur=35.4",
+    "import_ms": 1137.7,
+    "bundle_load_ms": 17.2,
+    "rss_after_start_mb": 115.8,
+    "process_tree_rss_mb": 120.0
+   }
+  ],
+  "summary": {
+   "spawn_to_ready_ms": {
+    "n": 5,
+    "p50": 1579.5,
+    "p95": 2100.7,
+    "max": 2100.7
+   },
+   "first_request_ms": {
+    "n": 5,
+    "p50": 67.0,
+    "p95": 81.0,
+    "max": 81.0
+   },
+   "second_request_ms": {
+    "n": 5,
+    "p50": 56.3,
+    "p95": 77.7,
+    "max": 77.7
+   },
+   "spawn_to_first_response_ms": {
+    "n": 5,
+    "p50": 1649.7,
+    "p95": 2167.1,
+    "max": 2167.1
+   },
+   "import_ms": {
+    "n": 5,
+    "p50": 1152.3,
+    "p95": 1195.5,
+    "max": 1195.5
+   },
+   "bundle_load_ms": {
+    "n": 5,
+    "p50": 16.4,
+    "p95": 20.1,
+    "max": 20.1
+   },
+   "rss_after_start_mb": {
+    "n": 5,
+    "p50": 115.8,
+    "p95": 115.9,
+    "max": 115.9
+   },
+   "process_tree_rss_mb": {
+    "n": 5,
+    "p50": 120.0,
+    "p95": 120.0,
+    "max": 120.0
+   }
+  }
+ },
+ "warm": {
+  "sequential": {
+   "requests": 240,
+   "client_ms": {
+    "n": 240,
+    "p50": 56.29,
+    "p95": 73.08,
+    "max": 88.3
+   },
+   "server_m1_ms": {
+    "n": 240,
+    "p50": 17.82,
+    "p95": 21.87,
+    "max": 25.03
+   },
+   "server_m0_ms": {
+    "n": 240,
+    "p50": 3.36,
+    "p95": 4.92,
+    "max": 5.72
+   },
+   "server_m2_ms": {
+    "n": 240,
+    "p50": 31.17,
+    "p95": 37.09,
+    "max": 65.99
+   },
+   "response_kb": 8.9
+  },
+  "concurrency": [
+   {
+    "workers": 1,
+    "requests": 240,
+    "throughput_rps": 16.2,
+    "client_ms": {
+     "n": 240,
+     "p50": 59.78,
+     "p95": 79.11,
+     "max": 122.34
+    }
+   },
+   {
+    "workers": 5,
+    "requests": 240,
+    "throughput_rps": 15.1,
+    "client_ms": {
+     "n": 240,
+     "p50": 330.06,
+     "p95": 367.9,
+     "max": 407.52
+    }
+   },
+   {
+    "workers": 10,
+    "requests": 240,
+    "throughput_rps": 14.6,
+    "client_ms": {
+     "n": 240,
+     "p50": 674.89,
+     "p95": 789.22,
+     "max": 950.41
+    }
+   }
+  ],
+  "rss_mb": {
+   "after_first_request": 115.6,
+   "after_warm_runs": 130.6,
+   "process_tree": 134.8
+  }
+ }
+}
