@@ -18,8 +18,28 @@ test('changing customer and model updates the URL', async ({ page }) => {
   await expect(page.getByTestId('sbs-summary')).toContainText('고객 7');
 });
 
+test('evaluation summary: plain headline and bars from metrics.json, no cherry-picking', async ({ page }) => {
+  await page.goto('/compare');
+  const d = readData('metrics.json');
+  const m = d.models;
+  await expect(page.getByRole('heading', { level: 2, name: '개인화 추천은 인기순보다 더 정확했어요' })).toBeVisible();
+  for (const key of ['M1', 'M3_B', 'M0']) await expect(page.getByTestId(`bar-${key}`)).toContainText(m[key].overall['ndcg@10'].mean.toFixed(3));
+  const oneIn = (x: number) => Math.round(1 / x);
+  await expect(page.getByTestId('summary-text')).toContainText(`${oneIn(m.M1.overall['recall@10'].mean)}개 중 1개꼴`);
+  // 구매 패턴 AI vs 구매 습관 기반 is inconclusive on synthetic data, and the summary must say so
+  await expect(page.getByTestId('summary-text')).toContainText('차이가 뚜렷하지 않았어요');
+  await expect(page.getByTestId('summary-discovery')).toContainText(`${(m.M2_cosine_discovery.overall['recall_new@10'].mean * 100).toFixed(1)}%`);
+  // details are folded by default
+  const more = page.getByRole('button', { name: '상세 지표 보기' });
+  await expect(more).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByTestId('metrics-table')).not.toBeInViewport();
+  expect(d.dataset).toBe('synthetic');
+});
+
 test('metrics are shown exactly as in metrics.json', async ({ page }) => {
   await page.goto('/compare');
+  await page.getByRole('button', { name: '상세 지표 보기' }).click();
+  await expect(page.getByTestId('metrics-table')).toBeVisible();
   const m = readData('metrics.json').models;
   for (const key of ['M0', 'M1', 'M3_B', 'M2_cosine_discovery'])
     for (const k of ['ndcg@10', 'recall@10']) {
