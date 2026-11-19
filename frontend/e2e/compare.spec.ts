@@ -22,7 +22,7 @@ test('evaluation summary: plain headline and bars from metrics.json, no cherry-p
   await page.goto('/compare');
   const d = readData('metrics.json');
   const m = d.models;
-  await expect(page.getByRole('heading', { level: 2, name: '개인화 추천은 인기순보다 더 정확했어요' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: '개인화 추천은 인기순 추천보다 고객이 실제로 구매할 상품을 더 잘 맞혔어요' })).toBeVisible();
   for (const key of ['M1', 'M3_B', 'M0']) await expect(page.getByTestId(`bar-${key}`)).toContainText(m[key].overall['ndcg@10'].mean.toFixed(3));
   const oneIn = (x: number) => Math.round(1 / x);
   await expect(page.getByTestId('summary-text')).toContainText(`${oneIn(m.M1.overall['recall@10'].mean)}개 중 1개꼴`);

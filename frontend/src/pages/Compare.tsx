@@ -226,7 +226,7 @@ export function CompareView({ data }: { data: AppData }) {
       </PageSection>
 
       {/* 3. metrics: plain summary first (D-031); the full tables stay, folded under "상세 지표 보기" */}
-      <PageSection number="03" label="평가 결과" title={beatsPopular ? '개인화 추천은 인기순보다 더 정확했어요' : '합성 데이터 평가 결과'} id="perf"
+      <PageSection number="03" label="평가 결과" title={beatsPopular ? '개인화 추천은 인기순 추천보다 고객이 실제로 구매할 상품을 더 잘 맞혔어요' : '합성 데이터 평가 결과'} id="perf"
         intro={<>합성 고객 {nUsers}명이 실제로 다음에 산 상품을 추천 상위 10개 안, 높은 순위에 넣었는지 비교했어요.</>}>
         <ul className="m-0 flex max-w-[680px] list-none flex-col gap-3 p-0" aria-label="추천 방식별 순위 정확도" data-testid="summary-bars">
           {bars.map((b) => (
