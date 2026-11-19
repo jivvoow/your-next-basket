@@ -17,8 +17,9 @@ export function BasketPanel({ data, basket, influence, hasRecs, full, onRemove, 
   return (
     <section aria-labelledby="pg-basket" className="min-w-0">
       <div className="mb-4 flex items-baseline justify-between gap-3">
-        <h2 id="pg-basket" className="m-0 text-body font-medium">
-          내 장바구니 <span className="text-muted">{basket.length}</span>
+        <h2 id="pg-basket" className="m-0 flex items-baseline gap-2.5 font-display text-subsection">
+          <span className="font-latin text-sage" aria-hidden="true">2</span>
+          <span>내 장바구니 <span className="font-latin text-muted">{basket.length}</span></span>
         </h2>
         {basket.length > 0 && (
           <button type="button" onClick={onClear} className="min-h-8 border-0 border-b border-muted bg-transparent px-0 text-caption text-muted hover:border-ink hover:text-ink">

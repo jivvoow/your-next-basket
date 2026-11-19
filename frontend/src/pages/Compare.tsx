@@ -66,7 +66,7 @@ export function CompareView({ data }: { data: AppData }) {
 
   return (
     <div className="wrap pb-16">
-      <PageHeader index={PAGE_NAMES.compare} title={PAGE_NAMES.compare} titleId="compare-title">
+      <PageHeader title={PAGE_NAMES.compare} titleId="compare-title">
         <PageLead>같은 고객에게 방식마다 무엇을 추천하는지 나란히 보고, 합성 데이터 평가 결과를 확인합니다.</PageLead>
         <PageNote>{m.notes[0]} 실제 데이터 성능은 비공개로 따로 평가했으며 이 화면에는 공개하지 않습니다.</PageNote>
       </PageHeader>
@@ -101,7 +101,7 @@ export function CompareView({ data }: { data: AppData }) {
             <span id="target-label">비교할 방식</span>
             <ModelSwitch value={target} onChange={(mm) => update({ m: mm })} options={TARGETS} label="비교할 방식" />
           </div>
-          <Toggle checked={answers} onChange={setAnswers} className="min-h-11">
+          <Toggle checked={answers} onChange={setAnswers} className="min-h-11 md:ml-auto">
             고객이 실제로 샀는지 확인하기
           </Toggle>
         </div>

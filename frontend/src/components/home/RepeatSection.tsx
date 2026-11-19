@@ -63,10 +63,10 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
             ? '인기 상품 기반은 개인화 없이 모든 고객에게 같은 목록을 보여주는 기준선이에요.'
             : `${who}의 지난 주문 ${customer.n_past_orders}회 구매 이력으로 순위를 매겼어요.`}
         </p>
-        {/* controls in ONE row, all 48px high: model switch on the left, toggle + comparison link on the right */}
+        {/* controls row: model switch on the left; toggle with the comparison link stacked under it on the right */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <ModelSwitch value={model} onChange={onModel} />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex flex-col items-start gap-2">
             <Toggle checked={compare} onChange={onCompare} className="min-h-12">
               고객이 실제로 샀는지 확인하기
             </Toggle>

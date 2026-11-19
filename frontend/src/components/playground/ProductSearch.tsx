@@ -25,7 +25,8 @@ export function ProductSearch({ data, query, onQuery, department, onDepartment, 
   const shown = results.slice(0, limit);
   return (
     <section aria-labelledby="pg-search" className="min-w-0">
-      <h2 id="pg-search" className="m-0 mb-4 text-body font-medium">
+      <h2 id="pg-search" className="mb-4 m-0 flex items-baseline gap-2.5 font-display text-subsection">
+        <span className="font-latin text-sage" aria-hidden="true">1</span>
         상품 찾기
       </h2>
       <label htmlFor={qid} className="sr-only">

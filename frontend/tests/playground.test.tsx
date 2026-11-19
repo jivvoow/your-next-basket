@@ -72,7 +72,7 @@ describe('/playground', () => {
     expect(screen.getByTestId('basket-empty')).toBeInTheDocument();
     expect(screen.getByTestId('recs-empty')).toBeInTheDocument();
     for (const p of PRESETS) expect(screen.getByRole('button', { name: p.label })).toBeInTheDocument();
-    expect(screen.getByTestId('pg-provenance')).toHaveTextContent('브라우저에서 바로 계산했어요 · 검증된 데이터');
+    expect(screen.getByTestId('pg-provenance')).toHaveTextContent('브라우저에서 바로 계산했어요 · 데이터 검증을 마쳤어요');
     expect(screen.getByTestId('pg-provenance')).toHaveAttribute('data-provenance', 'BROWSER');
     expect(screen.getByTestId('pg-provenance')).toHaveAttribute('data-model-version', data.manifest.models.M2_cosine!.model_version);
   });

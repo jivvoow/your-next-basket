@@ -6,11 +6,12 @@ import { SectionIndex } from './SectionHeader';
  * remaining 10 columns — the same 2/10 split as the Home sections, so titles, paragraphs and tables of
  * every page start on the same vertical line. Below `md` the index sits above the content.
  */
-export function PageHeader({ index, title, children, titleId = 'page-title' }: { index: string; title: string; titleId?: string; children?: ReactNode }) {
+export function PageHeader({ index, title, children, titleId = 'page-title' }: { index?: string; title: string; titleId?: string; children?: ReactNode }) {
   return (
     <header className="grid-12 border-b border-line pb-8 pt-12 md:pt-16">
-      <p className="col-span-12 m-0 mb-3 text-small text-ink-2 md:col-span-2 md:mb-0 md:mt-3">{index}</p>
-      <div className="col-span-12 min-w-0 md:col-span-10">
+      {/* the index is optional: pages whose index would only repeat the title leave the column empty */}
+      {index && <p className="col-span-12 m-0 mb-3 text-small text-ink-2 md:col-span-2 md:mb-0 md:mt-3">{index}</p>}
+      <div className={`col-span-12 min-w-0 md:col-span-10${index ? '' : ' md:col-start-3'}`}>
         <h1 id={titleId} className="m-0 font-display text-page">
           {title}
         </h1>

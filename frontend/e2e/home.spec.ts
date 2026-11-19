@@ -15,7 +15,7 @@ test('first screen: customer profile, types and the default model', async ({ pag
   await expect(page.getByTestId('repeat-title')).toContainText('고객 1의 다음 장바구니 추천');
   await expect(page.locator('main')).not.toContainText('D01');
   await expect(page.getByRole('group', { name: '추천 방식' }).getByRole('button', { name: /구매 습관 기반/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByTestId('repeat-provenance')).toHaveText('미리 계산해 둔 추천이에요 · 검증된 데이터');
+  await expect(page.getByTestId('repeat-provenance')).toHaveText('미리 계산해 두었어요 · 데이터 검증을 마쳤어요');
   await expect(page.getByTestId('repeat-provenance')).toHaveAttribute('data-model-version', manifest.models.M1!.model_version);
   await expect(repeatButtons(page)).toHaveCount(10); // 5 cards + 5 rows (rows collapsed)
   await expect(repeatButtons(page).first()).toHaveAttribute('aria-label', cardLabels(recs.D01!.repeat.M1!)[0]!);

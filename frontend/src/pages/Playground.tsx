@@ -35,7 +35,7 @@ export function PlaygroundView({ data }: { data: AppData }) {
 
   return (
     <div className="wrap pb-16">
-      <PageHeader index={PAGE_NAMES.playground} title={PAGE_NAMES.playground} titleId="pg-title">
+      <PageHeader title={PAGE_NAMES.playground} titleId="pg-title">
         <PageLead>상품을 장바구니에 담으면, 함께 살 만한 상품을 바로 추천해 드려요. 담은 상품들과 함께 구매되는 경향이 큰 상품을 브라우저에서 계산합니다.</PageLead>
         <PageNote>브라우저에서 바로 계산하기 위해, 합성 데이터로 학습한 코사인 유사도 표에서 상품마다 가까운 상품 20개만 사용합니다. 추천 체험의 ‘함께 구매하는 상품’은 미리 계산한 결과로 더 넓은 후보(100개)와 고객의 구매 이력을 함께 쓰므로 결과가 다를 수 있습니다.</PageNote>
       </PageHeader>

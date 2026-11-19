@@ -66,7 +66,7 @@ export default function About() {
   const d = state.status === 'ready' ? state.data : null;
   return (
     <div className="wrap pb-16">
-      <PageHeader index={PAGE_NAMES.about} title={PAGE_NAMES.about}>
+      <PageHeader title={PAGE_NAMES.about}>
         <PageLead>이 사이트의 데이터가 무엇인지, 추천을 어떻게 만들고 어떻게 평가했는지, 그리고 결과를 어디까지 믿을 수 있는지 설명합니다.</PageLead>
         <PageNote>화면의 고객·상품·주문과 수치는 모두 합성 데이터에서 나온 것이며, 실제 추천 성능이 아닙니다.</PageNote>
       </PageHeader>
