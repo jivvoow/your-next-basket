@@ -50,31 +50,31 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
     <section id="repeat" className="grid-12 scroll-mt-20 border-t border-ink pb-16 pt-12" aria-labelledby="repeat-title">
       <SectionIndex number="02" label="다시 구매" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
       <div className="col-span-12 min-w-0 md:col-span-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2 id="repeat-title" className="m-0 font-display text-section" data-testid="repeat-title">
-              <span className="text-sage-ink">{who}</span>의 다음 장바구니 추천
-            </h2>
-            <p className="m-0 mt-1.5 text-body text-ink-2">
-              다시 구매할 상품 <i className="font-latin text-sage">Top 10</i>
-            </p>
-          </div>
-          <div className="flex w-full flex-col items-start gap-3 sm:w-auto md:items-end">
-            <ModelSwitch value={model} onChange={onModel} />
-            <TextLink to={`/compare?c=${customer.demo_id}&m=${model === 'M1' ? 'M3_B' : model}`} className="text-small">
-              기본 추천과 비교하기 →
-            </TextLink>
-            <Toggle checked={compare} onChange={onCompare}>
-              고객이 실제로 샀는지 확인하기
-            </Toggle>
-          </div>
-        </div>
+        {/* title block: same structure as 03 새롭게 발견 (title · subtitle · one context line) */}
+        <h2 id="repeat-title" className="m-0 font-display text-section" data-testid="repeat-title">
+          <span className="text-sage-ink">{who}</span>의 다음 장바구니 추천
+        </h2>
+        <p className="m-0 mt-1.5 text-body text-ink-2">
+          다시 구매할 상품 <i className="font-latin text-sage">Top 10</i>
+        </p>
         <p className="m-0 mt-4 max-w-text text-sm leading-prose text-ink-2" aria-live="polite" data-testid="repeat-context">
           {model === 'M0'
             ? '인기 상품 기반은 개인화 없이 모든 고객에게 같은 목록을 보여주는 기준선이에요.'
             : `${who}의 지난 주문 ${customer.n_past_orders}회 구매 이력으로 순위를 매겼어요.`}
         </p>
-        <div className="mb-4 mt-6 flex min-h-[34px] flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-3">
+        {/* controls in ONE row, all 48px high: model switch on the left, toggle + comparison link on the right */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <ModelSwitch value={model} onChange={onModel} />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Toggle checked={compare} onChange={onCompare} className="min-h-12">
+              고객이 실제로 샀는지 확인하기
+            </Toggle>
+            <TextLink to={`/compare?c=${customer.demo_id}&m=${model === 'M1' ? 'M3_B' : model}`} className="text-small">
+              기본 추천과 비교하기 →
+            </TextLink>
+          </div>
+        </div>
+        <div className="mb-4 mt-5 flex min-h-[34px] flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-line pb-3">
           <span className="text-small text-ink-2" aria-live="polite" data-testid="change-summary">
             {summary && prevModel ? (
               <>
