@@ -71,7 +71,7 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
               고객이 실제로 샀는지 확인하기
             </Toggle>
             <TextLink to={`/compare?c=${customer.demo_id}&m=${model === 'M1' ? 'M3_B' : model}`} className="text-small">
-              기본 추천과 비교하기 →
+              추천 방식 비교하기 →
             </TextLink>
           </div>
         </div>
@@ -103,7 +103,7 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
               <ProductCard key={r.product_id} lead={i === 0} {...itemProps(r)} />
             ))}
           </div>
-          <Expander id="repeat-rest" open={open} onToggle={onToggleOpen} label="Top 10 전체 보기 · 6–10위">
+          <Expander id="repeat-rest" open={open} onToggle={onToggleOpen} label="6–10위 더 보기">
             {list.slice(5).map((r) => (
               <RankRow key={r.product_id} {...itemProps(r)} />
             ))}

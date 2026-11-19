@@ -36,7 +36,7 @@ function MoveText({ move }: { move: Move }) {
 
 /** Featured card (ranks 1–5 repeat, 1–4 discovery): image-first, Swiss-aligned text block. */
 export function ProductCard({ item, product, section, move, hit, isNew, onOpen, lead = false, reasonOk = true }: Props) {
-  const tag = section === 'discovery' ? { label: '처음 만나는 상품', tone: 'sage' as const } : SOURCE_TAG[item.source];
+  const tag = section === 'discovery' ? { label: '아직 구매하지 않은 상품', tone: 'sage' as const } : SOURCE_TAG[item.source];
   const disc = section === 'discovery';
   return (
     <m.button

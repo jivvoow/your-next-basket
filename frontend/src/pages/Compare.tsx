@@ -17,11 +17,12 @@ export default function Compare() {
 
 const TARGETS: RepeatModel[] = ['M3_B', 'M0'];
 
-const METRICS: { key: MetricKey; label: string; help: string }[] = [
-  { key: 'ndcg@10', label: 'NDCG@10', help: '정답 상품이 위쪽에 있을수록 높음 (주 지표)' },
-  { key: 'recall@10', label: 'Recall@10', help: '실제 다음 장바구니 중 10개 추천에 든 비율' },
-  { key: 'recall_repeat@10', label: '재구매 Recall', help: '다시 산 상품만 기준' },
-  { key: 'recall_new@10', label: '신규 Recall', help: '처음 산 상품만 기준' },
+/** `short` sits under the column name for readers who do not know the metric; `help` is the one-line definition. */
+const METRICS: { key: MetricKey; label: string; short: string; help: string }[] = [
+  { key: 'ndcg@10', label: 'NDCG@10', short: '맞힌 상품이 얼마나 위에 있나', help: '실제로 산 상품이 추천 상위 10개 안에서 위쪽에 있을수록 높습니다 (주 지표)' },
+  { key: 'recall@10', label: 'Recall@10', short: '실제로 산 상품을 얼마나 맞혔나', help: '실제 다음 장바구니 상품 중 추천 10개에 든 비율' },
+  { key: 'recall_repeat@10', label: '재구매 Recall', short: '다시 산 상품을 얼마나 맞혔나', help: '다시 산 상품만 놓고 잰 Recall' },
+  { key: 'recall_new@10', label: '신규 Recall', short: '처음 산 상품을 얼마나 맞혔나', help: '처음 산 상품만 놓고 잰 Recall' },
 ];
 
 /** Roles and evaluation purpose (D-018, D-019, D-021). Text only — no numbers. */
@@ -174,8 +175,7 @@ export function CompareView({ data }: { data: AppData }) {
                 <th scope="col" className="py-2 pr-4 font-normal">방식</th>
                 <th scope="col" className="py-2 pr-4 font-normal">역할</th>
                 <th scope="col" className="py-2 pr-4 font-normal">쓰이는 곳</th>
-                <th scope="col" className="py-2 pr-4 font-normal">평가로 확인하는 것</th>
-                <th scope="col" className="py-2 font-normal">출처 · 버전</th>
+                <th scope="col" className="py-2 font-normal">평가로 확인하는 것</th>
               </tr>
             </thead>
             <tbody>
@@ -187,12 +187,7 @@ export function CompareView({ data }: { data: AppData }) {
                   </th>
                   <td className="py-3 pr-4">{r.role}</td>
                   <td className="py-3 pr-4 text-ink-2">{r.where}</td>
-                  <td className="py-3 pr-4 text-ink-2">{r.purpose}</td>
-                  <td className="meta py-3">
-                    PRECOMPUTED
-                    <br />
-                    {data.manifest.models[r.key]?.model_version}
-                  </td>
+                  <td className="py-3 text-ink-2" data-model-version={data.manifest.models[r.key]?.model_version}>{r.purpose}</td>
                 </tr>
               ))}
             </tbody>
@@ -212,8 +207,9 @@ export function CompareView({ data }: { data: AppData }) {
               <tr className="border-b border-ink text-caption text-muted">
                 <th scope="col" className="py-2 pr-4 font-normal">방식</th>
                 {METRICS.map((x) => (
-                  <th key={x.key} scope="col" className="py-2 pr-4 font-normal" title={x.help}>
+                  <th key={x.key} scope="col" className="py-2 pr-4 align-bottom font-normal" title={x.help}>
                     {x.label}
+                    <span className="block text-xs text-muted">{x.short}</span>
                   </th>
                 ))}
               </tr>
@@ -245,6 +241,7 @@ export function CompareView({ data }: { data: AppData }) {
               {x.label}: {x.help}
             </li>
           ))}
+          <li>@10은 추천 상위 10개만 놓고 쟀다는 뜻입니다. 값은 0–1이며 클수록 좋습니다.</li>
           <li>재구매·신규 Recall은 해당 상품이 있는 고객만 포함합니다(고객 수가 다름).</li>
         </ul>
       </PageSection>

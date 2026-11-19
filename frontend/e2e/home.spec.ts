@@ -49,7 +49,7 @@ test('Top 10 expander reveals ranks 6–10', async ({ page }) => {
   await expect(more).toHaveAttribute('aria-expanded', 'false');
   await more.click();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
-  await expect(more).toHaveAccessibleName(/^접기\s?: Top 10 전체 보기 · 6–10위$/);
+  await expect(more).toHaveAccessibleName(/^접기\s?: 6–10위 더 보기$/);
   await expect(row6).toBeVisible();
   await row6.click(); // rows open the same detail panel
   await expect(page.getByRole('dialog').getByTestId('detail-reason')).toHaveText(recs.D01!.repeat.M1![5]!.reason);
@@ -84,7 +84,7 @@ test('choosing a customer type and the next customer changes profile and list', 
 
 test('side-by-side link carries customer and model to /compare', async ({ page }) => {
   await page.getByRole('group', { name: '추천 방식' }).getByRole('button', { name: /인기 상품 기반/ }).click();
-  await page.getByRole('link', { name: '기본 추천과 비교하기 →' }).click();
+  await page.getByRole('link', { name: '추천 방식 비교하기 →' }).click();
   await expect(page).toHaveURL(/\/compare\?c=D01&m=M0$/);
   await expect(page.getByRole('heading', { level: 1, name: '추천 방식 비교' })).toBeVisible();
 });

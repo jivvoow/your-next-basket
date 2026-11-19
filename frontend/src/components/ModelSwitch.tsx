@@ -16,7 +16,7 @@ interface Props {
  */
 export function ModelSwitch({ value, onChange, options = REPEAT_MODELS, label = '추천 방식' }: Props) {
   return (
-    <div className="flex w-full items-start gap-2 sm:w-auto">
+    <div className="flex w-full items-center gap-2 sm:w-auto">
       <div role="group" aria-label={label} className="flex min-w-0 flex-1 border border-sage sm:flex-none">
         {options.map((m, i) => {
           const on = m === value;

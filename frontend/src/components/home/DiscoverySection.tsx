@@ -63,7 +63,7 @@ export function DiscoverySection({ data, recs, customer, open, onToggleOpen, onO
                 <ProductCard key={r.product_id} lead={i === 0} {...itemProps(r)} />
               ))}
             </div>
-            <Expander id="disc-rest" open={open} onToggle={onToggleOpen} label={`Top ${disc.length} 전체 보기 · 6–${disc.length}위`}>
+            <Expander id="disc-rest" open={open} onToggle={onToggleOpen} label={`6–${disc.length}위 더 보기`}>
               {disc.slice(5).map((r) => (
                 <RankRow key={r.product_id} {...itemProps(r)} />
               ))}
