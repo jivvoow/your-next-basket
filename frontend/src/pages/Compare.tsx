@@ -20,10 +20,10 @@ const TARGETS: RepeatModel[] = ['M3_B', 'M0'];
 
 /** `short` sits under the column name for readers who do not know the metric; `help` is the one-line definition. */
 const METRICS: { key: MetricKey; label: string; short: string; help: string }[] = [
-  { key: 'ndcg@10', label: 'NDCG@10', short: '맞힌 상품이 얼마나 위에 있나', help: '실제로 산 상품이 추천 상위 10개 안에서 위쪽에 있을수록 높습니다 (주 지표)' },
-  { key: 'recall@10', label: 'Recall@10', short: '실제로 산 상품을 얼마나 맞혔나', help: '실제 다음 장바구니 상품 중 추천 10개에 든 비율' },
-  { key: 'recall_repeat@10', label: '재구매 Recall', short: '다시 산 상품을 얼마나 맞혔나', help: '다시 산 상품만 놓고 잰 Recall' },
-  { key: 'recall_new@10', label: '신규 Recall', short: '처음 산 상품을 얼마나 맞혔나', help: '처음 산 상품만 놓고 잰 Recall' },
+  { key: 'ndcg@10', label: '순위 정확도', short: 'NDCG@10', help: '실제로 산 상품을 추천 상위 10개 안에서 위쪽에 놓을수록 높습니다 (주 지표)' },
+  { key: 'recall@10', label: '적중률', short: 'Recall@10', help: '실제로 다음에 산 상품 중 추천 10개 안에 든 비율' },
+  { key: 'recall_repeat@10', label: '재구매 적중률', short: '재구매 Recall@10', help: '다시 산 상품만 놓고 잰 적중률' },
+  { key: 'recall_new@10', label: '신규 상품 적중률', short: '신규 Recall@10', help: '처음 산 상품만 놓고 잰 적중률' },
 ];
 
 /** Roles and evaluation purpose (D-018, D-019, D-021). Text only — no numbers. */
@@ -31,7 +31,7 @@ const ROLES: { key: ModelKey; metricsKey: string; role: string; where: string; p
   { key: 'M1', metricsKey: 'M1', role: '개인화 재구매 — 기본 방식', where: '추천 체험 · 다시 구매할 상품 (기본)', purpose: '단순한 개인화가 기준선보다 얼마나 나은가' },
   { key: 'M3_B', metricsKey: 'M3_B', role: '학습형 랭커 — 비교용', where: '추천 체험 · 방식 전환', purpose: '복잡한 모델이 기본 방식보다 추가 이득이 있는가' },
   { key: 'M0', metricsKey: 'M0', role: '인기순 — 기준선', where: '추천 체험 · 방식 전환, 추천 보충', purpose: '개인화 없이 얻는 성능의 바닥' },
-  { key: 'M2_cosine', metricsKey: 'M2_cosine_discovery', role: '함께 구매 기반 신규 상품 발견', where: '추천 체험 · 함께 구매하는 상품, 장바구니로 추천받기', purpose: '사 본 적 없는 상품을 얼마나 찾아내는가 (신규 Recall)' },
+  { key: 'M2_cosine', metricsKey: 'M2_cosine_discovery', role: '함께 구매 기반 신규 상품 발견', where: '추천 체험 · 함께 구매하는 상품, 장바구니로 추천받기', purpose: '사 본 적 없는 상품을 얼마나 찾아내는가 (신규 상품 적중률)' },
 ];
 
 const VERDICT_TEXT: Record<Verdict, string> = {
@@ -228,7 +228,7 @@ export function CompareView({ data }: { data: AppData }) {
       {/* 3. metrics: plain summary first (D-031); the full tables stay, folded under "상세 지표 보기" */}
       <PageSection number="03" label="평가 결과" title={beatsPopular ? '개인화 추천은 인기순보다 더 정확했어요' : '합성 데이터 평가 결과'} id="perf"
         intro={<>합성 고객 {nUsers}명이 실제로 다음에 산 상품을 추천 상위 10개 안, 높은 순위에 넣었는지 비교했어요.</>}>
-        <ul className="m-0 flex max-w-[680px] list-none flex-col gap-3 p-0" aria-label="추천 방식별 NDCG@10" data-testid="summary-bars">
+        <ul className="m-0 flex max-w-[680px] list-none flex-col gap-3 p-0" aria-label="추천 방식별 순위 정확도" data-testid="summary-bars">
           {bars.map((b) => (
             <li key={b.key} className="grid grid-cols-[104px_minmax(0,1fr)_44px] items-center gap-3 text-sm sm:grid-cols-[128px_minmax(0,1fr)_48px]"
               title={`95% 구간 ${fmt3(b.ci.lo)}–${fmt3(b.ci.hi)}`} data-testid={`bar-${b.key}`}>
@@ -240,12 +240,12 @@ export function CompareView({ data }: { data: AppData }) {
             </li>
           ))}
         </ul>
-        <p className="m-0 mt-2 text-xs text-muted">NDCG@10 · 맞힌 상품이 얼마나 위에 있나 · 0–1, 높을수록 좋음</p>
+        <p className="m-0 mt-2 text-xs text-muted">순위 정확도 · 실제로 산 상품을 추천 목록 위쪽에 놓을수록 높아요 · 0–1, 높을수록 좋음</p>
         <ul className="m-0 mt-5 flex max-w-text list-none flex-col gap-2 p-0 text-sm leading-prose text-ink-2" data-testid="summary-text">
           {recallM1 && recallM0 && (
             <li>
               구매 습관 기반은 고객이 실제로 다음에 담은 상품 <b className="font-medium text-ink">{oneIn(recallM1.mean)}개 중 1개꼴</b>을 추천 상위 10개 안에 넣었어요. 인기순은{' '}
-              {oneIn(recallM0.mean)}개 중 1개꼴이었어요. <span className="text-xs text-muted">(Recall@10 {pct(recallM1.mean)} · {pct(recallM0.mean)})</span>
+              {oneIn(recallM0.mean)}개 중 1개꼴이었어요. <span className="text-xs text-muted">(적중률 {pct(recallM1.mean)} · {pct(recallM0.mean)})</span>
             </li>
           )}
           {aiVsHabit && <li>{AI_VS_HABIT[ciVerdict(aiVsHabit)]}</li>}
@@ -256,7 +256,7 @@ export function CompareView({ data }: { data: AppData }) {
             <h3 className="m-0 text-sm font-medium text-ink">새로운 상품 발견 · {MODEL_INFO.M2_cosine.name}</h3>
             <p className="m-0 mt-2 font-display text-subsection text-ink">{pct(discNew.mean)}</p>
             <p className="m-0 mt-2 text-sm leading-prose text-ink-2">
-              아직 사 본 적 없는 상품을 추천 10개 안에서 맞힌 비율이에요(신규 Recall).
+              아직 사 본 적 없는 상품을 추천 10개 안에서 맞힌 비율이에요(신규 상품 적중률).
               {popNew && discNew.mean >= popNew.mean * 1.5 && <> 인기순({pct(popNew.mean)})의 약 {Math.round((discNew.mean / popNew.mean) * 10) / 10}배예요.</>}{' '}
               다만 후보를 찾는 단계에서 많이 놓쳐서 아직 개선할 여지가 커요.
             </p>
@@ -289,7 +289,7 @@ export function CompareView({ data }: { data: AppData }) {
                     <tr key={r.key} className={`border-b border-line ${r.key === 'M2_cosine' ? 'bg-tile-sage' : ''}`}>
                       <th scope="row" className="py-3 pr-4 font-medium">
                         {MODEL_INFO[r.key].name}
-                        {r.key === 'M2_cosine' && <span className="block text-xs font-normal text-muted">발견 전용 — 신규 Recall로 평가</span>}
+                        {r.key === 'M2_cosine' && <span className="block text-xs font-normal text-muted">발견 전용 — 신규 상품 적중률로 평가</span>}
                       </th>
                       {METRICS.map((x) => (
                         <td key={x.key} className="py-3 pr-4 font-mono text-small" data-testid={`m-${r.metricsKey}-${x.key}`}>
@@ -305,11 +305,11 @@ export function CompareView({ data }: { data: AppData }) {
           <ul className="m-0 mt-3 list-none p-0 text-xs text-muted">
             {METRICS.map((x) => (
               <li key={x.key}>
-                {x.label}: {x.help}
+                {x.label}({x.short}): {x.help}
               </li>
             ))}
             <li>@10은 추천 상위 10개만 놓고 쟀다는 뜻입니다. 값은 0–1이며 클수록 좋습니다.</li>
-            <li>재구매·신규 Recall은 해당 상품이 있는 고객만 포함합니다(고객 수가 다름).</li>
+            <li>재구매·신규 상품 적중률은 해당 상품이 있는 고객만 포함합니다(고객 수가 다름).</li>
           </ul>
             <h3 className="m-0 mt-10 text-base font-medium text-ink" id="paired">같은 고객끼리 비교한 차이</h3>
             <p className="m-0 mb-4 mt-2 max-w-text text-sm leading-prose text-ink-2">
