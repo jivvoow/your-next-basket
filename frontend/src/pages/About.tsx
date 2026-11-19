@@ -87,7 +87,7 @@ export default function About() {
         intro="상품 400개(카테고리 14개), 가상 고객 2,000명, 고객당 주문 4–30회. 각 규칙은 특정 추천 방식이 잡아낼 신호를 의도적으로 넣은 것입니다."
       >
         <Table head={['규칙', '만드는 방법', '드러내려는 것']} rows={RULES.map((r) => [...r])} min={640} />
-        <p className="m-0 mt-4 max-w-text text-small text-muted">상품명은 일반 명칭과 수식어(예: 유기농 우유, 대용량 그래놀라)이며 실제 브랜드는 없습니다. 상품 그림은 직접 그린 표현이며 실제 외형이 아닙니다.</p>
+        <p className="m-0 mt-4 max-w-text text-small text-muted">상품명은 일반 명칭과 수식어(예: 유기농 우유, 대용량 그래놀라)이며 실제 브랜드는 없습니다. 상품 그림은 실제 외형이 아닙니다.</p>
       </PageSection>
 
       <PageSection number="03" label="추천 구조" title="추천은 어떻게 만드나" id="structure" intro="다시 살 상품과 새로 발견할 상품은 서로 다른 문제라, 섹션과 방식을 나눴습니다.">
@@ -140,7 +140,6 @@ export default function About() {
           <li className={li}>데모 고객은 유형별 6명, 모두 24명입니다.</li>
           <li className={li}>새 상품 추천은 후보를 찾는 단계에서 많이 놓칩니다. 후보 생성 개선, 거의 맞힌 재구매 상품, 발견 섹션의 인기 쏠림, 이력이 짧은 고객의 방식 선택을 후속 연구로 남겨 두었습니다.</li>
           <li className={li}>상품별 재구매 주기를 넣은 다음 버전의 합성 데이터(synthetic-v2)로, 구매 패턴 AI가 추가 신호를 활용하는지 따로 실험할 계획입니다.</li>
-          <li className={li}>행렬 분해·딥러닝 계열 모델은 이번 범위에 포함하지 않았습니다.</li>
         </ul>
       </PageSection>
 
@@ -155,11 +154,8 @@ export default function About() {
           ]}
           min={480}
         />
-        <p className="m-0 mt-4 text-small text-muted">소스 저장소는 현재 비공개입니다.</p>
         {d && (
-          <p className="m-0 mt-6 text-small text-muted" data-testid="about-versions" data-dataset-version={d.manifest.dataset_version} data-model-versions={Object.values(d.manifest.models).map((m) => m.model_version).join(' ')}>
-            데이터 확인일 {d.manifest.created_at.slice(0, 10)}
-          </p>
+          <span hidden data-testid="about-versions" data-created-at={d.manifest.created_at} data-dataset-version={d.manifest.dataset_version} data-model-versions={Object.values(d.manifest.models).map((m) => m.model_version).join(' ')} />
         )}
       </PageSection>
     </div>

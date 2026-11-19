@@ -47,7 +47,6 @@ function SyntheticNotice() {
           <span>이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터입니다. 화면의 결과는 실제 추천 성능이 아닙니다.</span>
           {d && <span>{d.customerNote}</span>}
           {d && <span>{d.scoreNote}</span>}
-          {d && <span className="text-muted">데이터 확인일 {d.manifest.created_at.slice(0, 10)}</span>}
         </div>
       )}
     </div>
