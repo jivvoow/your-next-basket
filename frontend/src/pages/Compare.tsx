@@ -102,7 +102,7 @@ export function CompareView({ data }: { data: AppData }) {
             <ModelSwitch value={target} onChange={(mm) => update({ m: mm })} options={TARGETS} label="비교할 방식" />
           </div>
           <Toggle checked={answers} onChange={setAnswers} className="min-h-11">
-            실제 다음 장바구니와 비교
+            고객이 실제로 샀는지 확인하기
           </Toggle>
         </div>
 

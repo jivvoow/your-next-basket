@@ -111,7 +111,7 @@ describe('/compare page', () => {
     await user.click(within(screen.getByRole('group', { name: '비교할 방식' })).getByRole('button', { name: /인기 상품 기반/ }));
     expect(screen.getByTestId('loc').textContent).toBe('?c=D07&m=M0');
     expect(screen.queryByTestId('sbs-hits')).toBeNull();
-    await user.click(screen.getByRole('checkbox', { name: '실제 다음 장바구니와 비교' }));
+    await user.click(screen.getByRole('checkbox', { name: '고객이 실제로 샀는지 확인하기' }));
     expect(screen.getByTestId('sbs-hits')).toBeInTheDocument();
   });
 });

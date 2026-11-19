@@ -66,7 +66,7 @@ test('discovery expander reveals ranks 6–10 (regression: rows were invisible)'
 
 test('compare-with-real-basket toggle is off by default and counts hits when on', async ({ page }) => {
   await expect(page.getByText('✓ 실제로 담았어요')).toHaveCount(0);
-  await page.getByRole('checkbox', { name: '실제 다음 장바구니와 비교' }).check();
+  await page.getByRole('checkbox', { name: '고객이 실제로 샀는지 확인하기' }).check();
   const hits = new Set(customers[0]!.next_basket.map((x) => x.product_id));
   const n = recs.D01!.repeat.M1!.filter((r) => hits.has(r.product_id)).length;
   await expect(page.getByTestId('hit-summary')).toContainText(`추천 10개 중 ${n}개`);

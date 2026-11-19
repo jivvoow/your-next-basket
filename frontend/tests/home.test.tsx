@@ -174,7 +174,7 @@ describe('Home — compare toggle', () => {
   it('is OFF by default and shows hits only when turned on', async () => {
     const user = userEvent.setup();
     renderHome();
-    const toggle = screen.getByRole('checkbox', { name: '실제 다음 장바구니와 비교' });
+    const toggle = screen.getByRole('checkbox', { name: '고객이 실제로 샀는지 확인하기' });
     expect(toggle).not.toBeChecked();
     expect(screen.queryAllByText('✓ 실제로 담았어요')).toHaveLength(0);
     await user.click(toggle);

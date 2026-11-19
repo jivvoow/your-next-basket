@@ -65,7 +65,7 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
               기본 추천과 비교하기 →
             </TextLink>
             <Toggle checked={compare} onChange={onCompare}>
-              실제 다음 장바구니와 비교
+              고객이 실제로 샀는지 확인하기
             </Toggle>
           </div>
         </div>
