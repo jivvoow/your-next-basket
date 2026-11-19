@@ -138,3 +138,17 @@ npm run test:e2e     # Playwright E2E: 운영 빌드(prebuild 게이트 포함) 
 - 배포는 업로드 폴더 사본을 **저장소 밖**에서 `vercel link` → `.env.local` 삭제 → `vercel deploy --prod` 순서로 한다(저장소 정보 미전송, Git 미연결).
 - 측정: `.venv/Scripts/python server/tools/measure_remote.py --url <배포 주소> --label <이름>` → `server/results/vercel-icn1-*.json`. 결과 요약은 `server/results/ICN1-RESULTS.md`.
 
+## 9. 정식 배포 (D-030 최종 승인, 2026-11-19)
+
+| 프로젝트 | 주소 | 내용 |
+|---|---|---|
+| `your-next-basket` | https://your-next-basket.vercel.app | 정적 사이트(합성 데이터 공개 폴더 + 빌드 결과) |
+| `your-next-basket-api` | https://your-next-basket-api.vercel.app | FastAPI 함수, 리전 icn1, 합성 서버 번들 |
+
+다시 배포할 때(둘 다 Vercel CLI, Git 연결 없음, 업로드 사본은 저장소 밖에서 배포):
+1. 서버: `.venv/Scripts/python server/tools/build_deploy.py --out .deploy/api` → `.deploy/api`를 저장소 밖으로 복사 → `vercel link --yes --project your-next-basket-api` → `.env.local` 삭제 → `vercel deploy --prod --yes`. 환경 변수 `YNB_ALLOWED_ORIGINS`(Production)는 프로젝트에 저장되어 있다.
+2. 화면: `node frontend/scripts/build-site-deploy.mjs --api https://your-next-basket-api.vercel.app` → `.deploy/site`를 저장소 밖으로 복사 → `vercel link --yes --project your-next-basket` → `.env.local`·`.gitignore` 삭제 → `vercel deploy --prod --yes`.
+   - 검사: 공개 게이트(stage + 빌드 결과 verify), 허용 파일 목록(index.html, assets/*.js|css, data/7개, vercel.json), 서버 주소 포함·로컬 주소 없음, 토큰 형식 문자열 없음, 합성 데이터.
+   - `vercel.json`: 파일이 아닌 경로는 모두 `index.html`(React Router), `assets/` 1년 캐시, `data/` no-cache.
+3. 배포 후 확인: `/api/health`의 `region: icn1`, 사이트에서 `data-live="live"`, CORS가 사이트 주소에만 열리는지.
+

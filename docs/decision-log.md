@@ -1443,4 +1443,10 @@ M3를 **어떤 데이터로 학습하고, 어떤 피처를 쓰며, 하이퍼파�
 - 업로드: `server/tools/build_deploy.py` 검사를 통과한 26개 파일(263 KB, 합성만). 업로드 사본은 저장소 밖에서 배포, `.env.local`(OIDC 토큰) 삭제 후 배포.
 - 결과(`server/results/ICN1-RESULTS.md`): 콜드 스타트 4.19–4.30초(n=2, import 2.7초), 웜 p50 117–135 ms / p95 174–193 ms, 서버 계산 약 48 ms, RSS 113–114 MB, 오류 0. 실제 화면이 배포 서버로 LIVE 전환 확인. Active CPU는 CLI로 볼 수 없어 기록하지 않음.
 - 측정 후 프로젝트 삭제(`vercel project ls` 비어 있음, URL 404 확인).
-- 본 배포는 결과 보고 후 오너 승인 대기.
+- 2026-11-19 · 오너가 대시보드 확인: Fluid Active CPU 2분 27초 / 4시간(계정 전체 최근 30일; 측정 전 1분 57초 → 측정용 배포로 약 30초 사용).
+
+### 정식 배포 (오너 최종 승인 2026-11-19: Vercel 프로젝트 2개로 분리 배포)
+- 서버 `your-next-basket-api` → https://your-next-basket-api.vercel.app (함수 리전 icn1, `YNB_ALLOWED_ORIGINS=https://your-next-basket.vercel.app`, 업로드 26개 파일·합성만)
+- 화면 `your-next-basket` → https://your-next-basket.vercel.app (정적 사이트, `VITE_API_URL`=서버 주소, `frontend/scripts/build-site-deploy.mjs` 검사 통과 19개 파일)
+- 두 프로젝트 모두 Vercel CLI 배포, Git 미연결(`vercel project inspect`), 결제 수단 요구 없음.
+- 확인: 데스크톱·모바일에서 홈이 LIVE로 전환(1.1–1.5초), 모든 페이지·404 정상, 장바구니 추천 10개, 콘솔 오류 0. CORS는 사이트 주소만 허용(localhost 불허). 설정 파일·`.env.local`·`.vercel/` 경로는 파일로 제공되지 않음(앱 화면으로 연결).
