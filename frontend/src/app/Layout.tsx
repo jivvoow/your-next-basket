@@ -60,7 +60,7 @@ function Footer() {
   return (
     <footer className="wrap">
       <div className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pb-12 pt-6 text-xs text-muted">
-        <p className="m-0 max-w-[72ch]">
+        <p className="m-0 max-w-text">
           {d ? `${d.customerNote} ${d.metricsNotes[0] ?? ''} ` : ''}
           이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터{d ? `(${d.manifest.dataset_version})` : ''}입니다.
         </p>

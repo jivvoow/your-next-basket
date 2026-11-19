@@ -44,7 +44,7 @@ export function BasketPanel({ data, basket, influence, hasRecs, full, onRemove, 
       </div>
 
       {basket.length === 0 ? (
-        <p className="m-0 border-t border-line pt-3 text-sm leading-[1.7] text-ink-2" data-testid="basket-empty">
+        <p className="m-0 border-t border-line pt-3 text-sm leading-prose text-ink-2" data-testid="basket-empty">
           비어 있어요. 상품을 찾아 담거나 예시 장바구니로 시작해 보세요.
         </p>
       ) : (

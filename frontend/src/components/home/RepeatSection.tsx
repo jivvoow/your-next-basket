@@ -48,7 +48,7 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
   const who = customerLabel(customer.demo_id);
   return (
     <section id="repeat" className="grid-12 scroll-mt-20 border-t border-ink pb-16 pt-12" aria-labelledby="repeat-title">
-      <SectionIndex number="01" label="다시 구매" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
+      <SectionIndex number="02" label="다시 구매" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
       <div className="col-span-12 min-w-0 md:col-span-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -69,7 +69,7 @@ export function RepeatSection({ data, recs: all, customer, model, prevModel, onM
             </Toggle>
           </div>
         </div>
-        <p className="m-0 mt-4 max-w-[72ch] text-sm leading-[1.7] text-ink-2" aria-live="polite" data-testid="repeat-context">
+        <p className="m-0 mt-4 max-w-text text-sm leading-prose text-ink-2" aria-live="polite" data-testid="repeat-context">
           {model === 'M0'
             ? '인기 상품 기반은 개인화 없이 모든 고객에게 같은 목록을 보여주는 기준선이에요.'
             : `${who}의 지난 주문 ${customer.n_past_orders}회 구매 이력으로 순위를 매겼어요.`}

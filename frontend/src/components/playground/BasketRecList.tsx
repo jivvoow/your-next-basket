@@ -38,13 +38,13 @@ export function BasketRecList({ data, basket, recs, onAdd, full }: Props) {
       </p>
 
       {basket.length === 0 ? (
-        <p className="m-0 border-t border-line pt-3 text-sm leading-[1.7] text-muted" data-testid="recs-empty">
+        <p className="m-0 border-t border-line pt-3 text-sm leading-prose text-muted" data-testid="recs-empty">
           장바구니에 상품을 담으면 함께 담으면 좋은 상품이 여기에 나타납니다.
         </p>
       ) : (
         <>
           {related === 0 && (
-            <p className="m-0 mb-3 border-l-2 border-line pl-3 text-small text-ink-2" role="note" data-testid="recs-no-related">
+            <p className="m-0 mb-3 border-l-2 border-line pl-3 text-small leading-prose text-ink-2" role="note" data-testid="recs-no-related">
               담은 상품과 함께 구매된 상품을 찾지 못해, 많이 팔린 상품으로 채웠습니다.
             </p>
           )}

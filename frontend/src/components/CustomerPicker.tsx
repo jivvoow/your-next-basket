@@ -1,6 +1,7 @@
 import type { AppData, Customer, Segment } from '../data/types';
 import { customerLabel, SEGMENTS } from '../lib/models';
 import { CustomerStepper } from './home/CustomerStepper';
+import { SectionIndex } from './ui/SectionHeader';
 
 interface Props {
   data: AppData;
@@ -19,11 +20,13 @@ export function CustomerPicker({ data, segment, customer, index, count, onSegmen
   const name = customerLabel(customer.demo_id);
   const frequent = customer.frequent_items.slice(0, 3).map((f) => data.products.get(f.product_id)?.name ?? String(f.product_id));
   return (
-    <section id="pick" aria-labelledby="pick-title" className="scroll-mt-20 border-t border-ink pb-10 pt-8 outline-none">
+    <section id="pick" aria-labelledby="pick-title" className="grid-12 scroll-mt-20 border-t border-ink pb-10 pt-8 outline-none">
+      <SectionIndex number="01" label="고객 선택" className="col-span-12 mb-3 md:col-span-2 md:mb-0 md:mt-1" />
+      <div className="col-span-12 min-w-0 md:col-span-10">
       <h2 id="pick-title" className="m-0 font-display text-subsection">
         어떤 고객의 추천을 볼까요?
       </h2>
-      <p className="m-0 mt-2 max-w-[68ch] text-sm text-ink-2">고객을 고르면 아래 추천이 그 고객의 지난 구매 이력에 맞춰 바뀝니다.</p>
+      <p className="m-0 mt-2 max-w-text text-sm leading-prose text-ink-2">고객을 고르면 아래 추천이 그 고객의 지난 구매 이력에 맞춰 바뀝니다.</p>
 
       <div role="group" aria-label="고객 유형" className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {SEGMENTS.map((s) => {
@@ -69,6 +72,7 @@ export function CustomerPicker({ data, segment, customer, index, count, onSegmen
           </p>
         </div>
         <CustomerStepper index={index} count={count} segmentLabel={seg.label} customerName={name} onPrev={onPrev} onNext={onNext} />
+      </div>
       </div>
     </section>
   );

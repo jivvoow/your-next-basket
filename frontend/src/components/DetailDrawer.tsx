@@ -169,14 +169,14 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
               </p>
             )}
             {issues?.length ? (
-              <p className="m-0 border-l-2 border-line bg-paper px-4 py-3 text-sm leading-[1.7] text-ink-2" role="note" data-testid="detail-reason-hidden">
+              <p className="m-0 border-l-2 border-line bg-paper px-4 py-3 text-sm leading-prose text-ink-2" role="note" data-testid="detail-reason-hidden">
                 추천 이유가 계산 결과와 일치하는지 확인하지 못해 이유와 근거 값을 표시하지 않습니다. 추천 순위는 그대로입니다.
               </p>
             ) : (
               <>
                 <div>
                   <p className="meta m-0 mb-2">추천 이유 (원문)</p>
-                  <p className="m-0 border-l-2 border-sage bg-paper px-4 py-3 text-sm leading-[1.7]" data-testid="detail-reason">
+                  <p className="m-0 border-l-2 border-sage bg-paper px-4 py-3 text-sm leading-prose" data-testid="detail-reason">
                     {item.reason}
                   </p>
                 </div>

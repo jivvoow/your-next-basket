@@ -35,7 +35,7 @@ export function DiscoverySection({ data, recs, customer, open, onToggleOpen, onO
   const who = customerLabel(customer.demo_id);
   return (
     <section id="discover" className="grid-12 border-t border-ink pb-16 pt-12" aria-labelledby="disc-title">
-      <SectionIndex number="02" label="새롭게 발견" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
+      <SectionIndex number="03" label="새롭게 발견" className="col-span-12 mb-3 mt-1.5 md:col-span-2 md:mb-0" />
       <div className="col-span-12 min-w-0 md:col-span-10">
         <div>
           <h2 id="disc-title" className="m-0 font-display text-section">
@@ -45,7 +45,7 @@ export function DiscoverySection({ data, recs, customer, open, onToggleOpen, onO
             {MODEL_INFO.M2_cosine.name} <i className="font-latin text-sage">Top {disc.length}</i>
           </p>
         </div>
-        <p className="m-0 mt-4 max-w-[72ch] text-sm leading-[1.7] text-ink-2" data-testid="disc-desc">
+        <p className="m-0 mt-4 max-w-text text-sm leading-prose text-ink-2" data-testid="disc-desc">
           {who}
           {subjectParticle(who)} 아직 사 본 적 없는 상품 중, 자주 사는 상품과 함께 담기는 상품을 골랐어요.
         </p>

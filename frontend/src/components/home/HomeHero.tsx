@@ -33,7 +33,7 @@ export function HomeHero({ customerName, segmentLabel, modelName, personalized, 
         <h1 id="hero-title" className="m-0 text-balance font-display text-display">
           다음 장바구니에 담길 상품을 찾아보세요.
         </h1>
-        <p className="m-0 max-w-[44ch] text-base leading-[1.75] text-ink-2">
+        <p className="m-0 text-base leading-prose text-ink-2">
           고객을 고르면, 그 고객의 지난 장보기로 다시 살 상품과 새로 발견할 상품을 추천해요. 모든 추천에는 고른 이유가 함께 나옵니다.
         </p>
         <div className="mt-2 flex flex-wrap gap-3">

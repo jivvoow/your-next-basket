@@ -68,6 +68,8 @@
   --text-stat-label--font-weight: 500;
 
   --text-rank: 28px;    /* rank numeral on product cards (font-latin) */
+  --text-index: 24px;   /* section index numeral in the left column (font-latin) */
+  --text-index--line-height: 1;
   --text-logo: 22px;    /* logo, mobile */
   --text-logo-lg: 26px; /* logo, >= 520px */
   --text-body: 15px;    /* product names, body copy */
@@ -77,6 +79,10 @@
   --text-caption: 12px; /* column headers */
   --text-tag: 11px;     /* card tags */
   --text-micro: 10px;   /* model codes under switch labels */
+
+  /* ---- reading rhythm (2026-11-19): ONE line-height and ONE measure for every explanatory paragraph ---- */
+  --leading-prose: 1.75;  /* leading-prose: intros, notes, list items, empty-state text */
+  --container-text: 68ch; /* max-w-text: paragraph measure on every page */
 }
 
 @layer base {

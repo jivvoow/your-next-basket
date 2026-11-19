@@ -212,6 +212,8 @@ localhost에서 `cd frontend && npm run dev` → http://localhost:5173 (저장�
 | 글자 크기·행간·자간 (제목 `text-display/page/section/subsection/status/panel/stat`, 본문 `text-body/small/note/caption/tag/micro/detail`) | `frontend/src/index.css`의 `@theme` |
 | 애니메이션 시간·곡선 (CSS와 Motion 공통) | `frontend/src/design/motion.ts` |
 | 버튼, 텍스트 링크, 토글, 섹션 번호·머리, 펼치기, ⓘ 설명 | `frontend/src/components/ui/` (`Button`, `TextLink`, `Toggle`, `SectionHeader`, `Expander`, `InfoTip`) |
+| 페이지 머리·번호 섹션(2/10 그리드) | `components/ui/Page.tsx` |
+| 설명 문단 행간·폭 | `index.css`의 `--leading-prose`, `--container-text` (클래스 `leading-prose`, `max-w-text`) |
 | 고객 넘기기(‹ 1/6 ›) | `components/home/CustomerStepper.tsx` (고객 선택 영역에서만 사용) |
 | 부드러운 섹션 이동 | `lib/scroll.ts` (동작 줄이기 설정이면 즉시 이동) |
 | 홈 섹션별 레이아웃 | `frontend/src/components/home/` (`HomeHero`, `RepeatSection`, `DiscoverySection`, `ExploreMore`) + 고객 선택 `components/CustomerPicker.tsx` |
@@ -236,6 +238,10 @@ localhost에서 `cd frontend && npm run dev` → http://localhost:5173 (저장�
 | 6 | **추천 방식 버튼:** 선택된 버튼은 세이지 배경, 이름은 medium 굵기, 기술명(M1·M3-B 등)은 muted | 모델 선택이 눈에 띄게 | `ModelSwitch.tsx` |
 | 7 | **두 추천 섹션 구조 통일:** “새롭게 발견”도 “다시 구매”와 같은 2/10 배치·제목(**고객 1**의 새로운 발견)·부제(함께 구매하는 상품 Top 10)·설명 한 줄·요약 줄·카드 5개 + 6–10위 펼치기 | 페이지 구조 일관성 | `home/DiscoverySection.tsx` |
 | 8 | **상품 그림을 상품에 맞게** (위 7절) | 계란인데 우유팩이 나오는 등 그림과 글이 맞지 않음 | `PackageGraphic.tsx`, `lib/packageKind.ts` |
+| 9 | **행간·글 폭 통일:** 설명 문단·목록·안내 문구는 모두 `leading-prose`(1.75)와 `max-w-text`(68ch). 이전에는 1.43·1.6·1.7·1.75와 44·64·68·72ch가 섞여 있었다 | 페이지마다 읽는 리듬이 달랐음 | `index.css` `@theme`(`--leading-prose`, `--container-text`) |
+| 10 | **좌우 대칭 그리드:** 모든 페이지 머리와 섹션을 홈과 같은 2/10 배치로 — 왼쪽 2칸에 섹션 번호, 오른쪽 10칸에 제목·문단·표. 고객 선택도 01 섹션이 되어 번호는 01 고객 선택 · 02 다시 구매 · 03 새롭게 발견 · 04 더 알아보기 | 제목·문단·표가 페이지마다 다른 세로선에서 시작했음 | `components/ui/Page.tsx`(`PageHeader`·`PageLead`·`PageNote`·`PageSection`), Compare·About·Playground·404 |
+| 11 | **섹션 번호 글꼴:** 11px 모노 → 번호는 세리프 숫자(카드 순위 숫자와 같은 글꼴, `text-index` 24px), 이름은 13px 본문 글꼴 | 작은 모노 한글이 읽기 어려웠음 | `ui/SectionHeader.tsx`(`SectionIndex`) |
+| 12 | **히어로 소개 문단:** 폭 제한(44ch)을 없애 데스크톱에서 2줄 | 오너 요청 | `home/HomeHero.tsx` |
 
 - 히어로 버튼 이름은 오너 결정으로 **“추천 체험하기” 유지**(2026-11-19).
 - 섹션 번호: 01 다시 구매 · 02 새롭게 발견 · 03 더 알아보기.

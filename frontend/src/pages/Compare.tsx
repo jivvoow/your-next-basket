@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { RankColumn } from '../components/compare/RankColumn';
 import { ModelSwitch } from '../components/ModelSwitch';
-import { SectionHeader } from '../components/ui/SectionHeader';
+import { PageHeader, PageLead, PageNote, PageSection } from '../components/ui/Page';
 import { TextLink } from '../components/ui/TextLink';
 import { Toggle } from '../components/ui/Toggle';
 import { VerifiedGate } from '../components/VerifiedGate';
 import type { AppData, CI, MetricKey, ModelKey, RepeatModel } from '../data/types';
 import { ciVerdict, fmt3, fmtSigned, pct, sideBySide, type Verdict } from '../lib/compare';
-import { customerLabel, MODEL_INFO, SEGMENTS } from '../lib/models';
+import { customerLabel, MODEL_INFO, PAGE_NAMES, SEGMENTS } from '../lib/models';
 import { moveAria, moveLabel } from '../lib/reasons';
 
 export default function Compare() {
@@ -66,22 +66,16 @@ export function CompareView({ data }: { data: AppData }) {
 
   return (
     <div className="wrap pb-16">
-      <header className="border-b border-line pb-8 pt-12 md:pt-16">
-        <p className="meta m-0 mb-3">추천 방식 비교</p>
-        <h1 className="m-0 font-display text-page">추천 방식 비교</h1>
-        <p className="m-0 mt-4 max-w-[68ch] text-body leading-[1.75] text-ink-2">
-          같은 고객에게 방식마다 무엇을 추천하는지 나란히 보고, 합성 데이터 평가 결과를 확인합니다.
-        </p>
-        <p className="m-0 mt-3 max-w-[68ch] border-l-2 border-sage pl-3 text-small text-ink-2" role="note">
-          {m.notes[0]} 실제 데이터 성능은 비공개로 따로 평가했으며 이 화면에는 공개하지 않습니다.
-        </p>
-      </header>
+      <PageHeader index={PAGE_NAMES.compare} title={PAGE_NAMES.compare} titleId="compare-title">
+        <PageLead>같은 고객에게 방식마다 무엇을 추천하는지 나란히 보고, 합성 데이터 평가 결과를 확인합니다.</PageLead>
+        <PageNote>{m.notes[0]} 실제 데이터 성능은 비공개로 따로 평가했으며 이 화면에는 공개하지 않습니다.</PageNote>
+      </PageHeader>
 
       {/* 1. same customer side by side */}
-      <section aria-labelledby="sbs" className="border-b border-ink py-10">
-        <SectionHeader index="01" title="같은 고객, 다른 방식" id="sbs">
+      <PageSection number="01" label="나란히 보기" title="같은 고객, 다른 방식" id="sbs"
+        intro={<>
           기본 방식(구매 습관 기반)과 다른 방식의 Top 10을 나란히 놓습니다. 표시는 기본 방식 대비 순위 변화입니다.
-        </SectionHeader>
+        </>}>
         <div className="mb-6 flex flex-wrap items-end gap-x-8 gap-y-4">
           <label className="flex flex-col gap-1.5 text-small text-ink-2">
             고객
@@ -166,13 +160,13 @@ export function CompareView({ data }: { data: AppData }) {
         <p className="m-0 mt-4 text-small">
           <TextLink to="/">추천 체험에서 이유까지 보기 →</TextLink>
         </p>
-      </section>
+      </PageSection>
 
       {/* 2. roles */}
-      <section aria-labelledby="roles" className="border-b border-ink py-10">
-        <SectionHeader index="02" title="방식별 역할과 평가 목적" id="roles">
+      <PageSection number="02" label="역할" title="방식별 역할과 평가 목적" id="roles"
+        intro={<>
           네 방식은 같은 문제를 푸는 경쟁 모델이 아닙니다. 재구매(M0·M1·M3-B)와 신규 발견(M2)은 평가 목적이 다릅니다.
-        </SectionHeader>
+        </>}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <thead>
@@ -204,13 +198,13 @@ export function CompareView({ data }: { data: AppData }) {
             </tbody>
           </table>
         </div>
-      </section>
+      </PageSection>
 
       {/* 3. metrics */}
-      <section aria-labelledby="perf" className="border-b border-ink py-10">
-        <SectionHeader index="03" title="합성 데이터 평가 결과" id="perf">
+      <PageSection number="03" label="평가 결과" title="합성 데이터 평가 결과" id="perf"
+        intro={<>
           {m.population} 기준, 고객별 평균과 고객 재표집(bootstrap) 95% 구간입니다. 값은 <code className="meta">metrics.json</code>을 그대로 표시합니다.
-        </SectionHeader>
+        </>}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm" data-testid="metrics-table">
             <caption className="sr-only">방식별 지표: 평균 [95% 구간]</caption>
@@ -253,13 +247,13 @@ export function CompareView({ data }: { data: AppData }) {
           ))}
           <li>재구매·신규 Recall은 해당 상품이 있는 고객만 포함합니다(고객 수가 다름).</li>
         </ul>
-      </section>
+      </PageSection>
 
       {/* 4. paired */}
-      <section aria-labelledby="paired" className="border-b border-ink py-10">
-        <SectionHeader index="04" title="같은 고객끼리 비교한 차이" id="paired">
+      <PageSection number="04" label="짝지은 차이" title="같은 고객끼리 비교한 차이" id="paired"
+        intro={<>
           같은 고객에서 두 방식의 차이를 재표집한 95% 구간입니다. 구간이 0을 포함하면 차이가 있다고 말하지 않습니다.
-        </SectionHeader>
+        </>}>
         <div className="flex flex-col gap-6">
           {Object.entries(m.paired).map(([k, per]) => (
             <div key={k} className="border-t border-line pt-4">
@@ -280,16 +274,16 @@ export function CompareView({ data }: { data: AppData }) {
             </div>
           ))}
         </div>
-        <p className="m-0 mt-6 max-w-[68ch] text-small text-ink-2">
+        <p className="m-0 mt-6 max-w-text text-small leading-prose text-ink-2">
           {m.notes[1]} {m.notes[2]}
         </p>
-      </section>
+      </PageSection>
 
       {/* 5. diversity */}
-      <section aria-labelledby="div" className="py-10">
-        <SectionHeader index="05" title="다양성과 인기 편향" id="div">
+      <PageSection number="05" label="다양성" title="다양성과 인기 편향" id="div" last
+        intro={<>
           정확도만으로는 보이지 않는 차이입니다. 카탈로그 커버리지는 평가 고객 전체에 추천된 서로 다른 상품의 비율, 인기 상위 1% 비중은 추천 중 가장 많이 팔린 1% 상품의 비율입니다.
-        </SectionHeader>
+        </>}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[480px] border-collapse text-left text-sm">
             <thead>
@@ -316,7 +310,7 @@ export function CompareView({ data }: { data: AppData }) {
             </tbody>
           </table>
         </div>
-      </section>
+      </PageSection>
     </div>
   );
 }

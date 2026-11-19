@@ -59,7 +59,7 @@ export function ProductSearch({ data, query, onQuery, department, onDepartment, 
         {results.length ? `${results.length}개 중 ${shown.length}개 · 많이 팔린 순` : '검색 결과 없음'}
       </p>
       {results.length === 0 ? (
-        <p className="m-0 border-t border-line pt-3 text-sm text-ink-2" data-testid="search-empty">
+        <p className="m-0 border-t border-line pt-3 text-sm leading-prose text-ink-2" data-testid="search-empty">
           {query ? `‘${query}’에 맞는 상품이 없어요.` : '이 카테고리에 상품이 없어요.'} 다른 이름이나 카테고리로 찾아보세요.
         </p>
       ) : (

@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react';
 
-/** Two-line section number in mono ("01 / 다시 구매"). Margins come from `className`.
- *  `tight` keeps the inherited line-height (used by the short "03 더 알아보기" row). */
-export function SectionIndex({ number, label, className = '', tight = false }: { number: string; label: string; className?: string; tight?: boolean }) {
+/** Section index in the left column: serif numeral (same family as the card rank numerals) over a
+ *  plain-text label ("01 / 다시 구매"). Margins come from `className`. (2026-11-19: was 11px mono for both.) */
+export function SectionIndex({ number, label, className = '' }: { number: string; label: string; className?: string }) {
   return (
-    <p className={`meta m-0${tight ? '' : ' leading-[1.7]'}${className ? ` ${className}` : ''}`}>
-      {number}
-      <br />
-      {label}
+    <p className={`m-0 flex flex-col gap-1${className ? ` ${className}` : ''}`}>
+      <span className="font-latin text-index text-ink">{number}</span>
+      <span className="text-small text-ink-2">{label}</span>
     </p>
   );
 }
@@ -20,7 +19,7 @@ export function SectionHeader({ index, title, id, children }: { index: string; t
       <h2 id={id} className="m-0 font-display text-subsection">
         {title}
       </h2>
-      {children && <div className="mt-3 max-w-[68ch] text-sm leading-[1.7] text-ink-2">{children}</div>}
+      {children && <div className="mt-3 max-w-text text-sm leading-prose text-ink-2">{children}</div>}
     </div>
   );
 }
