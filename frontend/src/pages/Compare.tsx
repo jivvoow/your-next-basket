@@ -68,7 +68,7 @@ export function CompareView({ data }: { data: AppData }) {
   return (
     <div className="wrap pb-16">
       <PageHeader title={PAGE_NAMES.compare} titleId="compare-title">
-        <PageLead>같은 고객에게 방식마다 무엇을 추천하는지 나란히 보고, 합성 데이터 평가 결과를 확인합니다.</PageLead>
+        <PageLead>같은 고객에게 추천 방식마다 무엇을 추천하는지 비교해 보고, 합성 데이터로 평가한 결과도 확인해 보세요.</PageLead>
         <PageNote>{m.notes[0]} 실제 데이터 성능은 비공개로 따로 평가했으며 이 화면에는 공개하지 않습니다.</PageNote>
       </PageHeader>
 

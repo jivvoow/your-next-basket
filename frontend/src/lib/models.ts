@@ -10,7 +10,7 @@ export const MODEL_INFO: Record<ModelKey, { name: string; code: string; desc: st
   },
   M3_B: {
     name: '구매 패턴 AI',
-    code: 'M3-B · LightGBM',
+    code: 'M3-B · LightGBM 모델',
     short: '구매 습관에 재구매율·함께 구매·주문 주기 같은 여러 신호를 결합해 학습한 모델이 추천해요.',
     desc: '구매 습관에 상품의 재구매율, 함께 구매하는 상품, 주문 주기 같은 신호를 더해 학습한 모델이 순서를 다시 매깁니다. 이유는 점수를 높인 요인으로 보여줍니다.',
   },

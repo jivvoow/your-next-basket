@@ -32,7 +32,7 @@ export function BasketPanel({ data, basket, influence, hasRecs, full, onRemove, 
       </div>
 
       <div className="mb-5 flex flex-col gap-2">
-        <span className="meta">예시 장바구니로 시작</span>
+        <span className="text-caption text-muted">예시 장바구니로 시작</span>
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => (
             <button
