@@ -122,7 +122,7 @@ export function CompareView({ data }: { data: AppData }) {
           <RankColumn
             caption={
               <>
-                기준 · {MODEL_INFO.M1.name} ({MODEL_INFO.M1.code}) · {recs.M1[0]?.model_version}
+                기준 · {MODEL_INFO.M1.name} ({MODEL_INFO.M1.code})
               </>
             }
             label={`${MODEL_INFO.M1.name} Top 10`}
@@ -137,7 +137,7 @@ export function CompareView({ data }: { data: AppData }) {
           <RankColumn
             caption={
               <>
-                비교 · {MODEL_INFO[target].name} ({MODEL_INFO[target].code}) · {recs[target][0]?.model_version}
+                비교 · {MODEL_INFO[target].name} ({MODEL_INFO[target].code})
               </>
             }
             label={`${MODEL_INFO[target].name} Top 10`}
@@ -203,7 +203,7 @@ export function CompareView({ data }: { data: AppData }) {
       {/* 3. metrics */}
       <PageSection number="03" label="평가 결과" title="합성 데이터 평가 결과" id="perf"
         intro={<>
-          {m.population} 기준, 고객별 평균과 고객 재표집(bootstrap) 95% 구간입니다. 값은 <code className="meta">metrics.json</code>을 그대로 표시합니다.
+          {m.population} 기준, 고객별 평균과 고객 재표집(bootstrap) 95% 구간입니다.
         </>}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm" data-testid="metrics-table">

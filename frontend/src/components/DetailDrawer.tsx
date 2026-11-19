@@ -196,11 +196,11 @@ export function DetailDrawer({ target, products, compare, hits, issues, onClose 
               </dd>
               <dt className="text-muted">출처</dt>
               <dd className="m-0">
-                {PROVENANCE_TEXT[item.provenance]} <span className="meta">({item.provenance})</span>
+                {PROVENANCE_TEXT[item.provenance]}
               </dd>
-              <dt className="text-muted">모델 버전</dt>
-              <dd className="meta m-0 text-ink" data-testid="detail-version">
-                {item.model_version} ✓
+              <dt className="text-muted">검증</dt>
+              <dd className="m-0" data-testid="detail-version" data-provenance={item.provenance} data-model-version={item.model_version}>
+                모델과 데이터 확인 완료
               </dd>
             </dl>
           </m.div>

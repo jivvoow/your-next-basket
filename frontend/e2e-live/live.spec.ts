@@ -26,7 +26,7 @@ test('real server: M1 / M2 LIVE, M3-B PRECOMPUTED, M0 LIVE; switching customer a
   // the detail panel shows the record's provenance
   await modelButton(page, /구매 습관 기반/).click();
   await page.locator('#repeat [aria-label$="이유 자세히 보기"]').first().click();
-  await expect(page.getByRole('dialog')).toContainText('LIVE');
+  await expect(page.getByRole('dialog').getByTestId('detail-version')).toHaveAttribute('data-provenance', 'LIVE');
 });
 
 for (const [name, handler] of [

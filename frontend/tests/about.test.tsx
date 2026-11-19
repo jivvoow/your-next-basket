@@ -24,14 +24,15 @@ describe('/about — data and evaluation page (wireframe §6)', () => {
   it('explains the three provenance labels and links to the synthetic metrics', async () => {
     renderAbout();
     const sec = (await screen.findByRole('heading', { name: '추천은 어떻게 만드나' })).closest('section')!;
-    for (const p of ['LIVE', 'PRECOMPUTED', 'BROWSER']) expect(within(sec).getByText(p)).toBeInTheDocument();
+    for (const p of ['서버에서 방금 계산했어요', '미리 계산해 두었어요', '브라우저에서 바로 계산했어요']) expect(within(sec).getByText(p)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /합성 데이터 평가 수치 보기/ })).toHaveAttribute('href', '/compare');
   });
 
   it('shows the verified manifest versions once the data is loaded', async () => {
     renderAbout();
     const v = await screen.findByTestId('about-versions');
-    expect(v).toHaveTextContent('synthetic-v1');
-    expect(v).toHaveTextContent(/M1-[0-9a-f]{12}/);
+    expect(v).toHaveAttribute('data-dataset-version', 'synthetic-v1');
+    expect(v.getAttribute('data-model-versions')).toMatch(/M1-[0-9a-f]{12}/);
+    expect(v.textContent).not.toMatch(/M1-|manifest|synthetic-v/);
   });
 });

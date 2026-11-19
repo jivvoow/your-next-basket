@@ -18,9 +18,9 @@ const RULES: [string, string, string][] = [
 ];
 
 const PROVENANCE: [string, string, string][] = [
-  ['LIVE', '서버가 요청 시점에 실제 모델 코드로 계산', '구매 습관 기반 · 인기 상품 기반 · 함께 구매하는 상품 (서버 연결 시)'],
-  ['PRECOMPUTED', '같은 모델로 미리 계산해 둔 결과 (버전 표시)', '구매 패턴 AI, 그리고 서버가 없거나 응답이 검증되지 않을 때의 모든 목록'],
-  ['BROWSER', '브라우저에서 함께 구매 이웃 표로 계산', PAGE_NAMES.playground],
+  ['서버에서 방금 계산했어요', '요청할 때마다 서버가 실제 추천 모델로 계산', '구매 습관 기반 · 인기 상품 기반 · 함께 구매하는 상품 (서버 연결 시)'],
+  ['미리 계산해 두었어요', '같은 모델로 미리 계산해 둔 결과', '구매 패턴 AI, 그리고 서버가 없거나 응답이 검증되지 않을 때의 모든 목록'],
+  ['브라우저에서 바로 계산했어요', '브라우저가 함께 구매 이웃 표로 바로 계산', PAGE_NAMES.playground],
 ];
 
 const ul = 'm-0 flex max-w-text list-none flex-col gap-2 p-0 text-sm leading-prose text-ink-2';
@@ -103,11 +103,11 @@ export default function About() {
           min={640}
         />
         <h3 className="m-0 mb-3 mt-8 text-body font-medium">출처 표시의 의미</h3>
-        <Table head={['표시', '뜻', '쓰이는 곳']} rows={PROVENANCE.map(([a, b, c]) => [<span key="p" className="font-mono text-tag">{a}</span>, b, c])} />
+        <Table head={['표시', '뜻', '쓰이는 곳']} rows={PROVENANCE.map(([a, b, c]) => [<span key="p">{a}</span>, b, c])} />
         <ul className={`${ul} mt-4`}>
           <li className={li}>추천 이유는 점수 계산에 실제로 쓰인 값으로만 만듭니다. 화면은 이유 문장을 계산값과 다시 대조하고, 맞지 않으면 이유를 숨깁니다.</li>
           <li className={li}>점수는 순서를 정하기 위한 추천 점수이며 구매 확률이 아닙니다.</li>
-          <li className={li}>모든 데이터 파일은 빌드 때 기록한 지문(SHA-256)과 대조한 뒤에만 화면에 나옵니다. 하나라도 다르면 추천을 하나도 보여주지 않습니다.</li>
+          <li className={li}>모든 데이터 파일은 미리 기록해 둔 지문과 대조한 뒤에만 화면에 나옵니다. 하나라도 다르면 추천을 하나도 보여주지 않습니다.</li>
         </ul>
       </PageSection>
 
@@ -151,14 +151,14 @@ export default function About() {
             ['데이터·모델', 'Python · pandas · SciPy(희소 행렬) · LightGBM(LambdaRank, TreeSHAP 이유)'],
             ['서버', 'FastAPI — 구매 습관 기반 · 인기 상품 기반 · 함께 구매하는 상품을 요청마다 계산'],
             ['화면', 'React · TypeScript · Vite · Tailwind CSS · Motion · React Router'],
-            ['검증', 'pytest · Vitest · Playwright, 데이터 지문(SHA-256)·모델 버전·이유 정합성 검사'],
+            ['검증', 'pytest · Vitest · Playwright, 데이터 지문·모델 버전·추천 이유 검사'],
           ]}
           min={480}
         />
         <p className="m-0 mt-4 text-small text-muted">소스 저장소는 현재 비공개입니다.</p>
         {d && (
-          <p className="meta m-0 mt-6" data-testid="about-versions">
-            {d.manifest.dataset_version} · manifest {d.manifest.created_at.slice(0, 10)} · {Object.values(d.manifest.models).map((m) => m.model_version).join(' · ')}
+          <p className="m-0 mt-6 text-small text-muted" data-testid="about-versions" data-dataset-version={d.manifest.dataset_version} data-model-versions={Object.values(d.manifest.models).map((m) => m.model_version).join(' ')}>
+            데이터 확인일 {d.manifest.created_at.slice(0, 10)}
           </p>
         )}
       </PageSection>

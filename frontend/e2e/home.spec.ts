@@ -35,7 +35,7 @@ for (const [key, label] of [['M3_B', /구매 패턴 AI/], ['M0', /인기 상품 
     await repeatButtons(page).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByTestId('detail-reason')).toHaveText(list[0]!.reason);
-    await expect(dialog.getByTestId('detail-version')).toContainText(list[0]!.model_version);
+    await expect(dialog.getByTestId('detail-version')).toHaveAttribute('data-model-version', list[0]!.model_version);
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(repeatButtons(page).first()).toBeFocused();

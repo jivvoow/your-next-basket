@@ -29,10 +29,11 @@ export function VerificationFailedScreen({ message }: { message: string }) {
           추천 데이터를 확인할 수 없어 화면을 표시하지 않습니다.
         </h1>
         <p className="mt-5 text-body leading-prose text-ink-2">
-          받은 데이터가 빌드 때 기록된 manifest와 일치하지 않습니다. 검증되지 않은 추천은 하나도 보여주지 않습니다.
+          받은 데이터가 미리 기록해 둔 내용과 일치하지 않습니다. 검증되지 않은 추천은 하나도 보여주지 않습니다.
           새로고침으로 해결되지 않는다면 배포된 데이터 파일이 바뀌었거나 손상된 것입니다.
         </p>
-        <p className="meta mt-6 border-l-2 border-line pl-3 text-ink-2">{message}</p>
+        {/* technical detail stays out of the visible text (owner, 2026-11-19); kept for debugging */}
+        <span hidden data-testid="status-detail" data-detail={message} />
       </div>
     </div>
   );
@@ -47,7 +48,7 @@ export function LoadErrorScreen({ message, onRetry }: { message: string; onRetry
           데이터를 불러오지 못했습니다.
         </h1>
         <p className="mt-5 text-body leading-prose text-ink-2">네트워크 상태를 확인한 뒤 다시 시도해 주세요.</p>
-        <p className="meta mt-4">{message}</p>
+        <span hidden data-testid="status-detail" data-detail={message} />
         <Button onClick={onRetry} className="mt-8">
           다시 시도
         </Button>

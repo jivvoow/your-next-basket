@@ -47,7 +47,7 @@ function SyntheticNotice() {
           <span>이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터입니다. 화면의 결과는 실제 추천 성능이 아닙니다.</span>
           {d && <span>{d.customerNote}</span>}
           {d && <span>{d.scoreNote}</span>}
-          {d && <span className="meta">{d.manifest.dataset_version} · manifest {d.manifest.created_at.slice(0, 10)}</span>}
+          {d && <span className="text-muted">데이터 확인일 {d.manifest.created_at.slice(0, 10)}</span>}
         </div>
       )}
     </div>
@@ -62,11 +62,11 @@ function Footer() {
       <div className="flex flex-wrap justify-between gap-x-8 gap-y-3 border-t border-line pb-12 pt-6 text-xs text-muted">
         <p className="m-0 max-w-text">
           {d ? `${d.customerNote} ${d.metricsNotes[0] ?? ''} ` : ''}
-          이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터{d ? `(${d.manifest.dataset_version})` : ''}입니다.
+          이 사이트의 고객·상품·주문은 규칙으로 만든 합성 데이터입니다.
         </p>
         {d && (
-          <p className="meta m-0">
-            manifest {d.manifest.created_at.slice(0, 10)} · {Object.values(d.manifest.models).map((m) => m.model_version).join(' · ')}
+          <p className="m-0" data-testid="footer-versions" data-dataset-version={d.manifest.dataset_version} data-model-versions={Object.values(d.manifest.models).map((m) => m.model_version).join(' ')}>
+            데이터 확인일 {d.manifest.created_at.slice(0, 10)}
           </p>
         )}
       </div>

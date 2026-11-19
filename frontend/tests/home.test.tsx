@@ -45,7 +45,7 @@ describe('Home — model switch keeps list, reasons and version in sync', () => 
       await user.click(card);
       const dialog = await screen.findByRole('dialog');
       expect(within(dialog).getByTestId('detail-reason').textContent).toBe(r.reason);
-      expect(within(dialog).getByTestId('detail-version')).toHaveTextContent(version);
+      expect(within(dialog).getByTestId('detail-version')).toHaveAttribute('data-model-version', version);
       await user.keyboard('{Escape}');
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
       expect(card).toHaveFocus(); // focus returns to the card that opened the panel

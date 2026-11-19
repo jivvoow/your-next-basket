@@ -141,8 +141,8 @@ describe('detail panel: score note, provenance and version for every model', () 
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByTestId('detail-reason').textContent).toBe(it0.reason);
     expect(within(dialog).getByTestId('score-note')).toHaveTextContent('살 확률을 뜻하지 않습니다');
-    expect(within(dialog).getByText('(PRECOMPUTED)')).toBeInTheDocument();
+    expect(within(dialog).getByTestId('detail-version')).toHaveAttribute('data-provenance', 'PRECOMPUTED');
     expect(within(dialog).getByText(/미리 계산해 두었어요/)).toBeInTheDocument();
-    expect(within(dialog).getByTestId('detail-version')).toHaveTextContent(data.manifest.models.M2_cosine!.model_version);
+    expect(within(dialog).getByTestId('detail-version')).toHaveAttribute('data-model-version', data.manifest.models.M2_cosine!.model_version);
   });
 });
