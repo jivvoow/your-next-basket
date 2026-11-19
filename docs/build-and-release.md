@@ -152,3 +152,5 @@ npm run test:e2e     # Playwright E2E: 운영 빌드(prebuild 게이트 포함) 
    - `vercel.json`: 파일이 아닌 경로는 모두 `index.html`(React Router), `assets/` 1년 캐시, `data/` no-cache.
 3. 배포 후 확인: `/api/health`의 `region: icn1`, 사이트에서 `data-live="live"`, CORS가 사이트 주소에만 열리는지.
 
+**배포 기록**
+- 2026-11-19 화면만 재배포(서버는 그대로): 커밋 `1bd30ea`까지의 화면 수정(D-031 평가 요약, 지표 쉬운 이름, 접기 위치 고정, 문구·글씨체 정리). 업로드 18개 파일, 검사 통과, 결제 요구 없음. 실제 주소에서 데스크톱·모바일 LIVE, 콘솔 오류 0건, 설정·토큰 경로는 파일 대신 `index.html`.
