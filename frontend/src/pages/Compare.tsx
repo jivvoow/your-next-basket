@@ -73,7 +73,7 @@ export function CompareView({ data }: { data: AppData }) {
           같은 고객에게 방식마다 무엇을 추천하는지 나란히 보고, 합성 데이터 평가 결과를 확인합니다.
         </p>
         <p className="m-0 mt-3 max-w-[68ch] border-l-2 border-sage pl-3 text-small text-ink-2" role="note">
-          {m.notes[0]} 실제 데이터 성능은 공개하지 않으며, 프로젝트의 최종 평가는 아직 진행 전입니다.
+          {m.notes[0]} 실제 데이터 성능은 비공개로 따로 평가했으며 이 화면에는 공개하지 않습니다.
         </p>
       </header>
 

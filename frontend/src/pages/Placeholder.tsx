@@ -1,7 +1,7 @@
 import { TextLink } from '../components/ui/TextLink';
 
 /** Route skeleton for pages implemented in later phases (4-6 ~ 4-8). Shows no data. */
-export function Placeholder({ index, title, phase, children }: { index: string; title: string; phase: string; children: React.ReactNode }) {
+export function Placeholder({ index, title, phase, children }: { index: string; title: string; phase?: string; children: React.ReactNode }) {
   return (
     <div className="wrap">
       <section className="grid-12 border-b border-line pb-16 pt-12 md:pt-16" aria-labelledby="page-title">
@@ -11,7 +11,7 @@ export function Placeholder({ index, title, phase, children }: { index: string; 
             {title}
           </h1>
           <div className="mt-6 max-w-[64ch] text-body leading-[1.75] text-ink-2">{children}</div>
-          <p className="meta mt-10 border-t border-line pt-4">준비 중 · {phase}에서 구현 예정</p>
+          {phase && <p className="meta mt-10 border-t border-line pt-4">준비 중 · {phase}에서 구현 예정</p>}
           <TextLink to="/" className="mt-6 inline-block text-sm">
             ← 추천 체험으로 돌아가기
           </TextLink>
