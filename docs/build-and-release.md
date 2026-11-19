@@ -130,3 +130,11 @@ npm run test:e2e     # Playwright E2E: 운영 빌드(prebuild 게이트 포함) 
 
 - 빌드 크기(최소화): 변경 전 단일 570 KB → 변경 후 첫 화면 index 346 KB + 공용 lib 94 KB + jsx 9 KB, 나중에 받는 청크 motionFeatures 101 KB, Compare 14 KB, Playground 13 KB 등. 500 KB 경고는 사라졌다.
 - **남은 병목:** 프로파일 결과 첫 카드 표시까지의 시간 대부분은 JS 실행이 아니라 브라우저의 스타일·레이아웃·페인트(약 1초, CPU 4배 감속 기준)다. 데이터 내려받기·검증은 약 0.45초(시작 약 0.85초 → 검증 완료 약 1.3초). 패키지 그래픽 그림자의 SVG 블러 필터 등 그리기 비용을 줄이면 더 빨라질 수 있지만, 화면 모양에 영향을 줄 수 있어 디자인 확인이 필요하다(이번 범위에서 제외).
+
+## 8. Phase 6 측정용 배포 (D-030 A ①, 2026-11-19)
+
+- 업로드 폴더: `.venv/Scripts/python server/tools/build_deploy.py` → `.deploy/api-spike/`(git 제외). 허용 목록 외 파일, 검증 안 된 번들, 공개 합성 카탈로그·데모 고객이 아닌 내용, 비밀 문자열, 비공개 경로 참조, 1 MB 초과 파일이 있으면 폴더를 지우고 멈춘다. 파일별 SHA-256은 `.deploy/api-spike.upload-manifest.json`.
+- `vercel.json`: `framework: fastapi`, `regions: ["icn1"]`. 진입점 `main.py`(`from server.app import app`). uvicorn은 넣지 않는다.
+- 배포는 업로드 폴더 사본을 **저장소 밖**에서 `vercel link` → `.env.local` 삭제 → `vercel deploy --prod` 순서로 한다(저장소 정보 미전송, Git 미연결).
+- 측정: `.venv/Scripts/python server/tools/measure_remote.py --url <배포 주소> --label <이름>` → `server/results/vercel-icn1-*.json`. 결과 요약은 `server/results/ICN1-RESULTS.md`.
+

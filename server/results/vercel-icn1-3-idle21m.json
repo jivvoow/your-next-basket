@@ -1,0 +1,65 @@
+{
+ "label": "3-idle21m",
+ "url": "https://ynb-api-spike-icn1.vercel.app",
+ "started_utc": "2026-11-19T06:37:54+00:00",
+ "idle_before": "약 21분 무요청",
+ "region": "icn1",
+ "edge": "icn1",
+ "dataset": "synthetic",
+ "model_versions": {
+  "M0": "M0-327d8e99223f",
+  "M1": "M1-64be4cde9e72",
+  "M2_cosine": "M2_cosine-ab253fe17e59"
+ },
+ "first_request": {
+  "status": 200,
+  "total_ms": 4189.6,
+  "ttfb_ms": 4189.5,
+  "server_ms": 96.17,
+  "instance": "1f260d69",
+  "new_instance": true,
+  "instance_startup_ms": {
+   "import": 2715.2,
+   "load": 17.8
+  }
+ },
+ "warm": {
+  "requests": 60,
+  "errors": {},
+  "total_ms": {
+   "n": 60,
+   "p50": 134.9,
+   "p95": 193.1,
+   "max": 227.0,
+   "mean": 139.5
+  },
+  "ttfb_ms": {
+   "n": 60,
+   "p50": 126.7,
+   "p95": 193.0,
+   "max": 226.5,
+   "mean": 136.2
+  },
+  "server_compute_ms": {
+   "n": 60,
+   "p50": 47.9,
+   "p95": 50.5,
+   "max": 93.8,
+   "mean": 48.7
+  },
+  "m2_ms": {
+   "n": 60,
+   "p50": 28.7,
+   "p95": 30.5,
+   "max": 74.8,
+   "mean": 29.5
+  }
+ },
+ "burst": null,
+ "memory_mb_after": 113.5,
+ "memory_instance": "1f260d69",
+ "instances_seen": [
+  "1f260d69"
+ ],
+ "note": "client = this PC in Korea; every request opens a new TLS connection (worst case, like a first visit)"
+}
