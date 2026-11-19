@@ -29,6 +29,7 @@
 # 0) Python 환경 (최초 1회)
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-lock.txt   # macOS/Linux: .venv/bin/python
+.venv/Scripts/python -m pip install -e .                       # src/ynb 패키지 (편집 모드)
 
 # 1) 합성 데이터 생성 + 파이프라인 (data/synthetic/, reports/synthetic/ — git 제외)
 .venv/Scripts/python -u scripts/run_synthetic_pipeline.py
