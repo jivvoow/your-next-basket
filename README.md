@@ -7,7 +7,7 @@
 - **Live Demo:** https://your-next-basket.vercel.app
 - **API Server:** https://your-next-basket-api.vercel.app/api/health (Seoul Region)
 
-> 공개 데모는 규칙 기반으로 생성한 합성 데이터만 사용합니다. Instacart 실데이터 실험은 로컬에서만 진행했으며, 원본 데이터와 실험 결과는 공개하지 않습니다.
+> 공개 데모는 규칙 기반으로 생성한 합성 데이터만 사용합니다. Instacart 실데이터 실험은 로컬에서만 진행했습니다.
 
 ---
 
